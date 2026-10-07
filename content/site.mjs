@@ -8,5 +8,5 @@ export default {
     linkedin: '', // ← paste your LinkedIn URL here
     cv: '/cv/Uliana-Hontar-CV.pdf',
   },
-  url: 'https://uliana-hontar.vercel.app',
+  url: 'https://hontaarr.vercel.app',
 };
