@@ -110,7 +110,7 @@ ${footer(L)}
 // ---------- Home ----------
 function caseCard(L, c, i) {
   const t = L.t.cases[c.slug];
-  return `<article class="case-card" style="--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line};--i:${i}">
+  return `<article class="case-card" style="--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line};--i:${i}${c.glow ? `;--glow:${c.glow}` : ''}">
     <a class="card-link" href="${L.prefix}/work/${c.slug}/" aria-label="${esc(t.title)} — ${esc(L.t.ui.viewCase)}"></a>
     <div class="card-text">
       <p class="card-meta">${esc(t.meta)}</p>
@@ -119,7 +119,7 @@ function caseCard(L, c, i) {
       <ul class="tags">${t.tags.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
       <span class="btn on-card">${esc(L.t.ui.viewCase)} ${arrow}</span>
     </div>
-    <span class="outline-num" aria-hidden="true">${c.num}</span>
+    <span class="outline-num" aria-hidden="true" data-n="${c.num}">${c.num}</span>
     <div class="card-visual" style="view-transition-name: v-${c.slug}">${visual(c.card, t.title)}</div>
   </article>`;
 }
@@ -166,7 +166,7 @@ function about(L) {
   </section>
   <section class="sec soft"><div class="wrap">
     ${label(a.bringLabel)}<h2 class="h2">${esc(a.bringTitle)}</h2>
-    <div class="grid3">${a.bring.map((b, i) => `<div class="bring"><span class="outline-num sm" aria-hidden="true">0${i + 1}</span><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
+    <div class="grid3">${a.bring.map((b, i) => `<div class="bring"><span class="outline-num sm" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
   </div></section>
   <section class="sec dark"><div class="wrap">
     ${label(a.skillsLabel, 'on-dark')}<h2 class="h2">${esc(a.skillsTitle)}</h2>
@@ -175,7 +175,7 @@ function about(L) {
   </div></section>
   <section class="sec"><div class="wrap">
     ${label(a.processLabel)}<h2 class="h2">${esc(a.processTitle)}</h2>
-    <ol class="steps">${a.process.map((s, i) => `<li><span class="n outline-num st" aria-hidden="true">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
+    <ol class="steps">${a.process.map((s, i) => `<li><span class="n outline-num st" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
   </div></section>
   <section class="sec soft"><div class="wrap">
     ${label(a.timelineLabel)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
@@ -196,7 +196,7 @@ function casePage(L, c, idx) {
     ? `<div class="more"><h3 class="more-title">${esc(f.more.title)}</h3>
       <p class="more-k">${esc(f.more.desktopLabel)}</p>
       <div class="more-desk n${f.more.desktop.length}">${f.more.desktop.map(([im, cap]) => `<div>${laptop(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
-      <p class="more-k">${esc(f.more.mobileLabel)} <span class="hint">↕ ${esc(f.more.mobileHint)}</span></p>
+      <p class="more-k">${esc(f.more.mobileLabel)} <span class="hint"><svg class="scroll-ic" viewBox="0 0 16 26" aria-hidden="true"><rect x="1" y="1" width="14" height="24" rx="7"/><circle class="wheel" cx="8" cy="8" r="2"/></svg>${esc(f.more.mobileHint)}</span></p>
       <div class="more-mob">${f.more.mobile.map(([im, cap, st]) => `<div>${webPhone(im, cap, st)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>`
     : '';
   const featureBlock = f.laptop
@@ -204,7 +204,7 @@ function casePage(L, c, idx) {
     : `<div class="feat-phones">${f.items.map((it) => `<div>${phone(it[0], it[1])}<h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>`;
   const dec = t.decisions.items.map((d, i) => `
     <article class="decision">
-      <div class="dec-head"><span class="outline-num md" aria-hidden="true">0${i + 1}</span><h3>${esc(d.title)}</h3></div>
+      <div class="dec-head"><span class="outline-num md" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(d.title)}</h3></div>
       <dl class="dec-body">
         <div><dt>${esc(u.problem)}</dt><dd>${esc(d.problem)}</dd></div>
         <div><dt>${esc(u.hypothesis)}</dt><dd>${esc(d.hypothesis)}</dd></div>
@@ -271,14 +271,14 @@ function casePage(L, c, idx) {
   <section class="sec next-sec"><div class="wrap">
     <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}${next.glow ? `;--glow:${next.glow}` : ''}${next.halo ? `;--halo:${next.halo}` : ''}">
       <span class="k">${esc(u.nextCase)}</span><span class="next-title">${esc(nt.title)} ${arrow}</span><span class="next-meta">${esc(nt.meta)}</span>
-      <span class="outline-num" aria-hidden="true">${next.num}</span>
+      <span class="outline-num" aria-hidden="true" data-n="${next.num}">${next.num}</span>
     </a>
   </div></section>`;
   return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
 }
 
 function notFound(L) {
-  const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
+  const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true" data-n="404">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
   return layout(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '', path: '/', body });
 }
 

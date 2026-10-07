@@ -332,7 +332,6 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .phone.web .scr::-webkit-scrollbar { display: none; }
 .phone.web .scr img { width: 100%; margin: 0; border-radius: 0; }
 .phone.web::after { top: 6.2cqw; z-index: 2; }
-.hint { font-weight: 400; color: var(--muted); margin-left: 10px; }
 .feat-txt .n { font-size: 14px; font-weight: 500; color: var(--accent); }
 .feat-txt h3 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin-top: 12px; }
 .feat-txt p { font-size: 17px; color: var(--muted); margin-top: 14px; max-width: 34ch; }
@@ -356,32 +355,29 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 @keyframes ripple { to { transform: scale(60); opacity: 0; } }
 
 /* ---------- Decorative numerals ---------- */
-/* Watermark numerals; on hover a thin neon line lights up along their edge.
-   On the case cards the neon is the case colour, on light sections it is lime. */
-.case-card .outline-num, .next-card .outline-num { color: color-mix(in srgb, var(--nc) 13%, transparent); }
-.case-card .outline-num { --nc: var(--accent); }
-.next-card .outline-num { --nc: var(--glow, var(--accent)); }
-.outline-num { --nc: #9ACD1F; --ng: var(--lime); transition: -webkit-text-stroke-color .7s ease, filter .7s ease; }
-.case-card .outline-num, .next-card .outline-num { --ng: var(--nc); }
+/* Watermark numerals. The neon line lives on a copy of the numeral (::after) that is always rendered
+   and only fades in — the glow is never recalculated mid-animation, so it does not flicker. */
+.outline-num { position: relative; --nc: #9ACD1F; --ng: var(--lime); }
+.case-card .outline-num, .next-card .outline-num { --nc: var(--glow, var(--accent)); --ng: var(--nc); color: color-mix(in srgb, var(--accent) 13%, transparent); }
+.outline-num::after { content: attr(data-n); position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.5px var(--nc); filter: drop-shadow(0 0 6px var(--ng)) drop-shadow(0 0 22px color-mix(in srgb, var(--ng) 60%, transparent)); opacity: 0; transition: opacity .8s ease; will-change: opacity; pointer-events: none; }
+.steps .outline-num::after { -webkit-text-stroke-color: var(--ink); filter: none; }
 @media (hover: hover) {
-  .case-card:hover .outline-num, .next-card:hover .outline-num, .decision:hover .outline-num, .bring:hover .outline-num {
-    -webkit-text-stroke-color: var(--nc);
-    filter: drop-shadow(0 0 6px var(--ng)) drop-shadow(0 0 22px color-mix(in srgb, var(--ng) 60%, transparent));
-  }
-  /* on the lime row the line turns black, no glow */
-  .steps li:hover .outline-num { -webkit-text-stroke-color: var(--ink); }
+  .case-card:hover .outline-num::after, .next-card:hover .outline-num::after, .decision:hover .outline-num::after, .bring:hover .outline-num::after, .steps li:hover .outline-num::after { opacity: 1; }
 }
-/* phones and tablets (no hover): the same neon switches on for the block that is in the middle of the screen */
+/* phones and tablets (no hover): the block in the middle of the screen lights up */
 @media (hover: none) {
-  .case-card.lit .outline-num, .next-card.lit .outline-num, .decision.lit .outline-num, .bring.lit .outline-num {
-    -webkit-text-stroke-color: var(--nc);
-    filter: drop-shadow(0 0 6px var(--ng)) drop-shadow(0 0 22px color-mix(in srgb, var(--ng) 60%, transparent));
-  }
+  .case-card.lit .outline-num::after, .next-card.lit .outline-num::after, .decision.lit .outline-num::after, .bring.lit .outline-num::after, .steps li.lit .outline-num::after { opacity: 1; }
   .next-card.lit { box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 45%, transparent); }
   .steps li.lit::before { transform: scaleX(1); }
-  .steps li.lit .outline-num { -webkit-text-stroke-color: var(--ink); }
   .steps li.lit p { color: var(--ink); }
 }
+
+/* "scroll inside the screens" icon: a small phone-like pill with a dot that slides down */
+.hint { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--muted); margin-left: 12px; }
+.scroll-ic { width: 13px; height: 21px; flex: none; }
+.scroll-ic rect { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.scroll-ic .wheel { fill: var(--accent); animation: wheel 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(9px); opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
@@ -391,9 +387,11 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .more-mob { grid-template-columns: repeat(2, minmax(0, 220px)); row-gap: 40px; }
 }
 @media (max-width: 900px) {
-  .case-card { grid-template-columns: 1fr; min-height: 0; position: relative; top: auto; }
+  /* phones keep the stacking: each card slides over the previous one */
+  .case-card { grid-template-columns: 1fr; min-height: 0; top: calc(76px + var(--i) * 16px); }
   .card-visual { padding: 0 20px; order: -1; height: 300px; overflow: hidden; align-items: flex-start; padding-top: 24px; }
-  .case-card .outline-num { left: auto; right: 12px; bottom: auto; top: 220px; font-size: 150px; }
+  /* watermark tucked into the bottom-right corner, beside the button, cut by the card edge */
+  .case-card .outline-num { left: auto; right: -.02em; bottom: -.17em; top: auto; font-size: 150px; }
   .card-text { padding-top: 28px; }
   .teaser, .ctx, .about-row, .cover-grid, .decision { grid-template-columns: 1fr; }
   .teaser-text { padding-top: 0; }
@@ -424,7 +422,7 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .card-visual { height: 240px; }
   .pills.big .pill { font-size: 19px; padding: .45em .85em; }
   .pills { gap: 6px; }
-  .case-card .outline-num { top: 170px; font-size: 120px; }
+  .case-card .outline-num { font-size: 124px; }
   .next-card .outline-num { font-size: 140px; right: 8px; }
 }
 
@@ -432,3 +430,5 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   @view-transition { navigation: none; }
 }
+/* very short screens (landscape phones): cards are taller than the screen, so no stacking */
+@media (max-width: 900px) and (max-height: 640px) { .case-card { position: relative; top: auto; } }
