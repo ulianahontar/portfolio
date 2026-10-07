@@ -69,7 +69,7 @@ export default {
       ['Structure', ['Information architecture', 'Sitemaps', 'User flows', 'Task flows', 'Navigation', 'Content hierarchy']],
       ['Interface', ['Sketching', 'Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
       ['Systems & collaboration', ['Components & variants', 'Auto Layout', 'Styles', 'UI kits', 'Design rationale', 'Design reviews & feedback', 'Team coordination', 'Presentations']],
-      ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research', 'UX audit', 'Figma Make', 'Claude / ChatGPT', 'Midjourney'], 'accent'],
+      ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research', 'AI-assisted UX audit', 'Figma Make', 'Claude / ChatGPT', 'Midjourney'], 'accent'],
       ['Tools', ['Figma', 'FigJam', 'Figma plugins', 'Notion']],
     ],
     learningLabel: 'Currently learning',
@@ -189,11 +189,11 @@ export default {
 
     'rc-pto': {
       title: 'RC PTO No.1',
-      meta: 'Website redesign · Course project · 2026',
+      meta: 'Website redesign · Course project · Real client · 2026',
       tags: ['UX audit', 'Information architecture', 'Responsive design'],
       summary: 'Restructuring a content-heavy vocational centre website so applicants find what they need fast.',
       lead: 'Redesign of a regional vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
-      facts: { role: 'UX/UI Designer', format: 'Course project · real client', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
+      facts: { role: 'UX/UI Designer', format: 'Course project · Real client', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
       context: {
         title: 'Everything is there. Nothing can be found.',
         text: 'The centre’s website holds a lot of mandatory, reporting and archive information. Key visitors get lost in a multi-level menu, and even people who know a document is published struggle to find it. The brief came from the centre: a group kick-off call at the start and a presentation of results at the end.',

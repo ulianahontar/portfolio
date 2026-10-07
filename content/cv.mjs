@@ -12,7 +12,7 @@ export default {
     profile: 'Junior UI/UX designer who came to design from working with people. I listen first, structure second — and turn messy briefs into clear flows and calm, usable interfaces in Figma, using AI to move faster and checking every result myself.',
     projects: [
       ['Parking App', 'Mobile app · 2026', 'One map-first app to find, pay for and control city parking.', 'parking-app'],
-      ['RC PTO No.1', 'Website redesign · Real client · 2026', 'From an overloaded vocational centre site to a clear structure.', 'rc-pto'],
+      ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', 'From an overloaded vocational centre site to a clear structure.', 'rc-pto'],
       ['NOVA Sweets', 'B2B landing page · 2026', 'A landing page that names the offer and the buyer in one line.', 'nova-sweets'],
     ],
     experience: [
@@ -24,7 +24,7 @@ export default {
       ['2025 — now', 'Finance, Banking, Insurance and Stock Market', 'Odesa I. I. Mechnikov National University'],
     ],
     skills: [
-      ['UX & structure', ['Brief analysis', 'UX audit', 'Information architecture', 'User flows', 'Usability tests']],
+      ['UX & structure', ['Brief analysis', 'AI-assisted UX audit', 'Information architecture', 'User flows', 'Usability tests']],
       ['Interface', ['Wireframing', 'Prototyping', 'Visual hierarchy', 'Typography', 'Responsive design']],
       ['Systems', ['Components & variants', 'Auto Layout', 'UI kits']],
       ['AI workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research'], 'accent'],
@@ -41,7 +41,7 @@ export default {
     profile: 'Junior UI/UX дизайнерка, яка прийшла в дизайн з роботи з людьми. Спершу слухаю, потім структурую: перетворюю хаотичні брифи на зрозумілі сценарії й спокійні інтерфейси у Figma, а AI допомагає рухатися швидше.',
     projects: [
       ['Parking App', 'Мобільний застосунок · 2026', 'Один застосунок, щоб знайти, оплатити й контролювати паркування.', 'parking-app'],
-      ['РЦ ПТО №1', 'Редизайн сайту · Реальний замовник · 2026', 'Від перевантаженого сайту центру профтехосвіти до ясної структури.', 'rc-pto'],
+      ['РЦ ПТО №1', 'Редизайн сайту · Курсовий проєкт · Реальний замовник · 2026', 'Від перевантаженого сайту центру профтехосвіти до ясної структури.', 'rc-pto'],
       ['NOVA Sweets', 'B2B лендинг · 2026', 'Лендинг, який одним рядком каже, що пропонує і кому.', 'nova-sweets'],
     ],
     experience: [
@@ -53,7 +53,7 @@ export default {
       ['2025 — зараз', 'Фінанси, банківська справа, страхування та фондовий ринок', 'ОНУ ім. І. І. Мечникова'],
     ],
     skills: [
-      ['UX і структура', ['Аналіз брифу', 'UX-аудит', 'Інформаційна архітектура', 'User flows', 'Юзабіліті-тести']],
+      ['UX і структура', ['Аналіз брифу', 'UX-аудит з AI', 'Інформаційна архітектура', 'User flows', 'Юзабіліті-тести']],
       ['Інтерфейс', ['Wireframing', 'Прототипування', 'Візуальна ієрархія', 'Типографіка', 'Адаптивний дизайн']],
       ['Системи', ['Компоненти й варіанти', 'Auto Layout', 'UI-кіти']],
       ['AI-воркфлоу', ['AI-прототипування', 'Vibe coding', 'Дослідження з AI'], 'accent'],
