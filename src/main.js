@@ -172,3 +172,29 @@ document.addEventListener('click', (e) => {
     setTimeout(() => { jump(); requestAnimationFrame(() => [m, f].forEach((x) => (x.style.cssText = 'transition:opacity .6s ease;opacity:1'))); }, 300);
   }
 });
+
+// Decorative numerals and letters: wipe in once, then drift with the scroll
+const decos = [...document.querySelectorAll('.outline-num, .outline-letter')];
+if (document.documentElement.classList.contains('motion') && decos.length) {
+  if ('IntersectionObserver' in window) {
+    decos.forEach((d) => d.classList.add('deco'));
+    const dio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('drawn'); dio.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -5% 0px' });
+    decos.forEach((d) => dio.observe(d));
+  }
+  let ticking = false;
+  const drift = () => {
+    ticking = false;
+    const h = innerHeight;
+    decos.forEach((d) => {
+      const r = d.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > h + 200) return;
+      const k = ((r.top + r.height / 2) - h / 2) / h; // -0.5 … 0.5 while on screen
+      const amp = Math.min(70, r.height * 0.35);
+      d.style.setProperty('--py', `${(k * -amp).toFixed(1)}px`);
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  drift();
+}
