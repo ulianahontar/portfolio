@@ -72,7 +72,7 @@ function footer(L) {
   </div></footer>`;
 }
 
-function layout(L, { title, description, page, path, body, theme = '' }) {
+function layout(L, { title, description, page, path, body, theme = '', head = '' }) {
   const other = LANGS.find((x) => x !== L);
   return `<!doctype html>
 <html lang="${L.t.lang}">
@@ -80,7 +80,7 @@ function layout(L, { title, description, page, path, body, theme = '' }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(description)}">${head}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
@@ -277,6 +277,53 @@ function casePage(L, c, idx) {
   return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
 }
 
+// ---------- Lab: numeral experiments (not linked anywhere, not indexed) ----------
+function lab(L) {
+  const steps = L.t.about.process.map((x) => x[0]);
+  const row = (v) => `<div class="lab-row ${v}">${steps.map((t, i) => `<div class="lab-item"><span class="lnum" data-n="0${i + 1}" aria-hidden="true">0${i + 1}</span><p>${esc(t)}</p></div>`).join('')}</div>`;
+  const block = (v, n, title, text) => `<section class="lab-block" id="${v}"><p class="lab-k">${n}</p><h2 class="h2">${esc(title)}</h2><p class="lead narrow">${esc(text)}</p>${row(v)}</section>`;
+  const body = `
+  <section class="sec"><div class="wrap">
+    ${label('Lab · numerals')}
+    <h1 class="h2">Три варіанти цифр‖ для тесту.</h1>
+    <p class="lead narrow">Тестова сторінка: на сайті її ніде не видно. Наведи мишку на номери й прокрути сторінку назад-вперед, щоб побачити появу ще раз.</p>
+    ${block('v5', 'Варіант 5', 'Від тонкого до жирного', 'Цифра з’являється тонкою, а при наведенні плавно набирає вагу шрифту й стає суцільною чорною. Працює на змінній товщині Onest.')}
+    ${block('v7', 'Варіант 7', 'Ліхтарик під курсором', 'Контур сірий, а там, де проходить мишка, він підсвічується лаймом, наче під ліхтариком. Тільки для десктопа — на телефоні лишається звичайний контур.')}
+    ${block('v3', 'Варіант 3', 'Дешифрування', 'Перед тим як стати на місце, цифри секунду перебирають випадкові значення, наче розшифровуються. При наведенні — ще раз.')}
+  </div></section>
+  <script>
+  (() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle('in', e.isIntersecting);
+      if (e.isIntersecting && e.target.classList.contains('v3')) e.target.querySelectorAll('.lnum').forEach((n, i) => setTimeout(() => scramble(n), i * 120));
+    }), { threshold: 0.4 });
+    document.querySelectorAll('.lab-row').forEach((r) => io.observe(r));
+    // 7: spotlight follows the cursor
+    const v7 = document.querySelector('.lab-row.v7');
+    v7.addEventListener('pointermove', (e) => v7.querySelectorAll('.lnum').forEach((n) => {
+      const r = n.getBoundingClientRect();
+      n.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      n.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+    v7.addEventListener('pointerleave', () => v7.querySelectorAll('.lnum').forEach((n) => { n.style.removeProperty('--mx'); n.style.removeProperty('--my'); }));
+    // 3: decode
+    function scramble(n) {
+      if (n.dataset.busy) return; n.dataset.busy = 1;
+      const fin = n.dataset.n, t0 = performance.now(), dur = 900;
+      const tick = (now) => {
+        const p = (now - t0) / dur;
+        n.innerHTML = [...fin].map((ch, i) => p > 0.45 + i * 0.3 ? '<b>' + ch + '</b>' : '<i>' + Math.floor(Math.random() * 10) + '</i>').join('');
+        if (p < 1.1) requestAnimationFrame(tick); else { n.textContent = fin; delete n.dataset.busy; }
+      };
+      requestAnimationFrame(tick);
+    }
+    document.querySelectorAll('.v3 .lab-item').forEach((it) => it.addEventListener('pointerenter', () => scramble(it.querySelector('.lnum'))));
+  })();
+  </script>`;
+  return layout(L, { title: `Lab — ${site.name}`, description: 'Numeral experiments', page: '', path: '/lab/', body,
+    head: '\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap">' });
+}
+
 function notFound(L) {
   const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
   return layout(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '', path: '/', body });
@@ -298,5 +345,6 @@ for (const L of LANGS) {
   await out(`${L.prefix}/about/`, about(L));
   for (const [i, c] of cases.entries()) await out(`${L.prefix}/work/${c.slug}/`, casePage(L, c, i));
 }
+await out('/lab/', lab(LANGS[0]));
 await writeFile(`${OUT}/404.html`, notFound(LANGS[0]));
 console.log('Built', (await readFile(`${OUT}/index.html`, 'utf8')).length, 'bytes home');
