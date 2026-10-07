@@ -92,8 +92,10 @@ function layout(L, { title, description, page, path, body, theme = '' }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<script>document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion')</script>
+<script>document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');
+addEventListener('pagereveal',function(){var h=location.hash,t=h.length>1&&document.getElementById(h.slice(1)),r=document.documentElement;if(t){r.style.scrollBehavior='auto';t.scrollIntoView();r.style.scrollBehavior=''}})</script>
 <link rel="stylesheet" href="/styles.css">
+<link rel="expect" href="#contact" blocking="render">
 <script src="/main.js" defer></script>
 </head>
 <body class="${theme}" id="top">
@@ -268,7 +270,7 @@ function casePage(L, c, idx) {
   </div></section>
 
   <section class="sec next-sec"><div class="wrap">
-    <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}">
+    <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}${next.glow ? `;--glow:${next.glow}` : ''}">
       <span class="k">${esc(u.nextCase)}</span><span class="next-title">${esc(nt.title)} ${arrow}</span><span class="next-meta">${esc(nt.meta)}</span>
       <span class="outline-num" aria-hidden="true">${next.num}</span>
     </a>
