@@ -176,7 +176,7 @@ function about(L) {
   </div></section>
   <section class="sec"><div class="wrap">
     ${label(a.processLabel)}<h2 class="h2">${esc(a.processTitle)}</h2>
-    <ol class="steps">${a.process.map((s, i) => `<li><span class="n">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
+    <ol class="steps">${a.process.map((s, i) => `<li><span class="n outline-num st" aria-hidden="true">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
   </div></section>
   <section class="sec soft"><div class="wrap">
     ${label(a.timelineLabel)}<h2 class="h2">${esc(a.timelineTitle)}</h2>

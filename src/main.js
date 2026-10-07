@@ -193,6 +193,8 @@ if (document.documentElement.classList.contains('motion') && decos.length) {
       const k = ((r.top + r.height / 2) - h / 2) / h; // -0.5 … 0.5 while on screen
       const amp = Math.min(70, r.height * 0.35);
       d.style.setProperty('--py', `${(k * -amp).toFixed(1)}px`);
+      const fill = Math.max(0, Math.min(100, (0.5 - k) * 100));
+      d.style.setProperty('--fill', `${fill.toFixed(1)}%`);
     });
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
