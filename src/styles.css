@@ -361,15 +361,15 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .motion .deco { clip-path: inset(100% -25% -25% -25%); transform: translateY(35%); opacity: 0; transition: clip-path 1.6s cubic-bezier(.16, 1, .3, 1) .15s, transform 1.8s cubic-bezier(.16, 1, .3, 1) .15s, opacity 1s ease .15s, -webkit-text-stroke-color .6s ease, color .6s ease; }
 .motion .deco.drawn { clip-path: inset(-25% -25% -25% -25%); transform: none; opacity: 1; }
 .case-card:hover .outline-num, .next-card:hover .outline-num { -webkit-text-stroke-color: var(--accent); color: color-mix(in srgb, var(--accent) 8%, transparent); }
-/* hover: the numeral switches on like a neon sign — a short flicker, then a slow breathing glow */
+/* hover: the numeral's glow fades in smoothly, then slowly breathes */
 .case-card .outline-num { --nc: var(--accent); }
 .next-card .outline-num { --nc: var(--glow, var(--accent)); }
 @media (hover: hover) {
-  .motion .case-card:hover .outline-num, .motion .next-card:hover .outline-num { animation: neon-on .9s steps(1, end) both, neon-breathe 2.6s ease-in-out .9s infinite alternate; }
+  .motion .case-card:hover .outline-num, .motion .next-card:hover .outline-num { animation: neon-on .8s ease-out both, neon-breathe 2.6s ease-in-out .8s infinite alternate; }
 }
 @keyframes neon-on {
-  0%, 18%, 30%, 52% { filter: drop-shadow(0 0 0 transparent); }
-  10%, 24%, 40%, 100% { filter: drop-shadow(0 0 6px var(--nc)) drop-shadow(0 0 22px color-mix(in srgb, var(--nc) 70%, transparent)); }
+  from { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent); }
+  to { filter: drop-shadow(0 0 6px var(--nc)) drop-shadow(0 0 22px color-mix(in srgb, var(--nc) 70%, transparent)); }
 }
 @keyframes neon-breathe {
   from { filter: drop-shadow(0 0 6px var(--nc)) drop-shadow(0 0 22px color-mix(in srgb, var(--nc) 70%, transparent)); }
