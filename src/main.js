@@ -197,3 +197,16 @@ if (stack.length > 1) {
   addEventListener('resize', layer);
   layer();
 }
+
+// Touch screens have no hover: light up the block that crosses the middle of the screen instead
+if (matchMedia('(hover: none)').matches) {
+  const els = [...document.querySelectorAll('.case-card, .next-card, .decision, .bring, .steps li')];
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const mid = innerHeight / 2;
+    els.forEach((el) => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', r.top <= mid && r.bottom >= mid); });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+}

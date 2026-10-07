@@ -371,6 +371,17 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   /* on the lime row the line turns black, no glow */
   .steps li:hover .outline-num { -webkit-text-stroke-color: var(--ink); }
 }
+/* phones and tablets (no hover): the same neon switches on for the block that is in the middle of the screen */
+@media (hover: none) {
+  .case-card.lit .outline-num, .next-card.lit .outline-num, .decision.lit .outline-num, .bring.lit .outline-num {
+    -webkit-text-stroke-color: var(--nc);
+    filter: drop-shadow(0 0 6px var(--ng)) drop-shadow(0 0 22px color-mix(in srgb, var(--ng) 60%, transparent));
+  }
+  .next-card.lit { box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--glow, var(--accent)) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--glow, var(--accent)) 45%, transparent); }
+  .steps li.lit::before { transform: scaleX(1); }
+  .steps li.lit .outline-num { -webkit-text-stroke-color: var(--ink); }
+  .steps li.lit p { color: var(--ink); }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
