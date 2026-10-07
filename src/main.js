@@ -187,18 +187,21 @@ if (document.documentElement.classList.contains('motion') && decos.length) {
   });
   if ('IntersectionObserver' in window) {
     decos.filter(cardNum).forEach((d) => d.classList.add('deco'));
+    // card numerals are clipped while hidden, so watch their card instead of the numeral itself
     const dio = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
-      e.target.classList.add(e.target.classList.contains('odo-on') ? 'rolled' : 'drawn');
+      const d = e.target.matches('.outline-num') ? e.target : e.target.querySelector('.outline-num');
+      d.classList.add(d.classList.contains('odo-on') ? 'rolled' : 'drawn');
       dio.unobserve(e.target);
-    }), { rootMargin: '0px 0px -10% 0px' });
-    decos.forEach((d) => dio.observe(d));
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.25 });
+    decos.forEach((d) => dio.observe(cardNum(d) || d));
   } else decos.forEach((d) => d.classList.add('rolled', 'drawn'));
   let ticking = false;
   const drift = () => {
     ticking = false;
     const h = innerHeight;
     decos.forEach((d) => {
+      if (cardNum(d)) return;
       const r = d.getBoundingClientRect();
       if (r.bottom < -200 || r.top > h + 200) return;
       const k = ((r.top + r.height / 2) - h / 2) / h;
@@ -208,4 +211,29 @@ if (document.documentElement.classList.contains('motion') && decos.length) {
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
   drift();
+}
+
+// Work cards: while the next card slides over, the one underneath shrinks a little and dims,
+// so at the end the three cards sit as a visible stack instead of merging into one
+const stack = [...document.querySelectorAll('.case-card')];
+if (stack.length > 1) {
+  let busy = false;
+  const layer = () => {
+    busy = false;
+    if (getComputedStyle(stack[0]).position !== 'sticky') { stack.forEach((c) => { c.style.removeProperty('--s'); c.style.removeProperty('--b'); }); return; }
+    const rects = stack.map((c) => c.getBoundingClientRect());
+    stack.forEach((c, i) => {
+      let depth = 0;
+      for (let j = i + 1; j < stack.length; j++) {
+        const stuckTop = parseFloat(getComputedStyle(stack[j]).top);
+        const p = 1 - (rects[j].top - stuckTop) / rects[i].height;
+        depth += Math.max(0, Math.min(1, p));
+      }
+      c.style.setProperty('--s', (1 - depth * 0.045).toFixed(4));
+      c.style.setProperty('--b', (1 - depth * 0.12).toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(layer); } }, { passive: true });
+  addEventListener('resize', layer);
+  layer();
 }
