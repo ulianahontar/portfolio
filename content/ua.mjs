@@ -335,7 +335,7 @@ export default {
         more: { title: 'Більше екранів', desktopLabel: 'Десктоп', mobileLabel: 'Мобайл',
           desktop: [['nova-contact', 'Форма партнерства']],
           mobileHint: 'екрани можна гортати',
-          mobile: [['nova-m-landing', 'Hero', 0], ['nova-m-landing', 'Колекції', 760], ['nova-m-landing', 'Форма звʼязку', 6030], ['nova-m-menu', 'Меню']] },
+          mobile: [['nova-m-top', 'Hero і колекції'], ['nova-m-story', 'Про бренд і кастомізація'], ['nova-m-contact', 'Форма звʼязку'], ['nova-m-menu', 'Меню']] },
       },
       decisions: {
         title: 'Проблема → гіпотеза →‖ рішення → підтвердження.',

@@ -335,7 +335,7 @@ export default {
         more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
           desktop: [['nova-contact', 'Partnership form']],
           mobileHint: 'scroll inside the screens',
-          mobile: [['nova-m-landing', 'Hero', 0], ['nova-m-landing', 'Collections', 760], ['nova-m-landing', 'Contact form', 6030], ['nova-m-menu', 'Menu']] },
+          mobile: [['nova-m-top', 'Hero & collections'], ['nova-m-story', 'About & custom gifts'], ['nova-m-contact', 'Contact form'], ['nova-m-menu', 'Menu']] },
       },
       decisions: {
         title: 'Problem → hypothesis →‖ solution → proof.',

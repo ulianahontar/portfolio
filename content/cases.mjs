@@ -6,7 +6,9 @@ export const screens = {
   'rc-m-catalog': { h: 3748, sb: '#062653', light: true },
   'rc-m-filters': { h: 852, sb: '#062653', light: true, start: 54 },
   'rc-m-form': { h: 3014, sb: '#062653', light: true },
-  'nova-m-landing': { h: 7256, sb: '#F5ECE4', light: false },
+  'nova-m-top': { h: 2758, sb: '#F5ECE4', light: false },
+  'nova-m-story': { h: 2963, sb: '#FFFAF6', light: false },
+  'nova-m-contact': { h: 1534, sb: '#FFFAF6', light: false },
   'nova-m-menu': { h: 852, sb: '#362110', light: true },
 };
 

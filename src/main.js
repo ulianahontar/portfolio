@@ -83,7 +83,7 @@ document.querySelectorAll('.case-card .card-link').forEach((a) => {
     dot.style.top = `${e.clientY - r.top}px`;
     card.appendChild(dot);
     card.classList.add('leaving');
-    setTimeout(() => (location.href = a.href), 280);
+    setTimeout(() => (location.href = a.href), 520);
   });
 });
 // Coming back with the browser's Back button: undo the pressed state
@@ -113,11 +113,11 @@ if (!calm && 'IntersectionObserver' in window) {
 
 // Sections ease in as they enter the screen
 if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
-  const sel = '.sec .label, .sec .h2, .sec .lead, .ctx-card, .approach li, .process li, .feat-row, .feat-phones > div, .more-desk > div, .more-mob > div, .decision, .result > div, .quote, .nexts li, .next-card, .bring, .skill-group, .steps li, .timeline li, .teaser > div, .work .h2';
+  const sel = '.sec .label, .sec .h2, .sec .lead, .ctx-card, .approach li, .process li, .feat-row, .feat-phones > div, .more-desk > div, .more-mob > div, .decision, .result > div, .quote, .nexts li, .bring, .skill-group, .steps li, .timeline li, .teaser > div, .work .h2';
   const els = [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().top > innerHeight * 0.9);
   els.forEach((el) => {
     const sibs = [...el.parentElement.children].filter((x) => x.matches(sel));
-    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.07}s`);
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.1}s`);
     el.classList.add('rv');
   });
   const rio = new IntersectionObserver((es) => es.forEach((e) => {
@@ -139,3 +139,31 @@ if (document.documentElement.classList.contains('no-vt') && !calm) {
   });
   addEventListener('pageshow', (e) => e.persisted && document.body.classList.remove('leaving-page'));
 }
+
+// In-page links (Work, Contacts, See work, Back to top) use the same fade as moving between pages
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href*="#"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
+  const target = u.hash === '#top' ? document.body : document.getElementById(u.hash.slice(1));
+  if (!target) return;
+  e.preventDefault();
+  const jump = () => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (target === document.body) scrollTo(0, 0); else target.scrollIntoView();
+    document.documentElement.style.scrollBehavior = '';
+    history.pushState(null, '', u.hash === '#top' ? location.pathname : u.hash);
+  };
+  if (calm) return jump();
+  if (document.startViewTransition) {
+    const root = document.documentElement;
+    root.classList.add('vt-local');
+    document.startViewTransition(jump).finished.finally(() => root.classList.remove('vt-local'));
+  }
+  else {
+    const m = document.querySelector('main'), f = document.querySelector('footer');
+    [m, f].forEach((x) => (x.style.cssText = 'transition:opacity .3s ease;opacity:0'));
+    setTimeout(() => { jump(); requestAnimationFrame(() => [m, f].forEach((x) => (x.style.cssText = 'transition:opacity .6s ease;opacity:1'))); }, 300);
+  }
+});
