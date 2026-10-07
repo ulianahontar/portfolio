@@ -173,46 +173,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Decorative numerals
-const decos = [...document.querySelectorAll('.outline-num')];
-if (document.documentElement.classList.contains('motion') && decos.length) {
-  const cardNum = (d) => d.closest('.case-card, .next-card');
-  // odometer markup for every numeral outside the case cards
-  decos.filter((d) => !cardNum(d)).forEach((d) => {
-    const txt = d.textContent.trim();
-    d.innerHTML = [...txt].map((ch, i) => /\d/.test(ch)
-      ? `<span class="odo"><span style="--n:${ch};--i:${i}">${'01234567890123456789'.split('').map((x) => `<i>${x}</i>`).join('')}</span></span>`
-      : ch).join('');
-    d.classList.add('odo-on');
-  });
-  if ('IntersectionObserver' in window) {
-    decos.filter(cardNum).forEach((d) => d.classList.add('deco'));
-    // card numerals are clipped while hidden, so watch their card instead of the numeral itself
-    const dio = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const d = e.target.matches('.outline-num') ? e.target : e.target.querySelector('.outline-num');
-      d.classList.add(d.classList.contains('odo-on') ? 'rolled' : 'drawn');
-      dio.unobserve(e.target);
-    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.25 });
-    decos.forEach((d) => dio.observe(cardNum(d) || d));
-  } else decos.forEach((d) => d.classList.add('rolled', 'drawn'));
-  let ticking = false;
-  const drift = () => {
-    ticking = false;
-    const h = innerHeight;
-    decos.forEach((d) => {
-      if (cardNum(d)) return;
-      const r = d.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > h + 200) return;
-      const k = ((r.top + r.height / 2) - h / 2) / h;
-      const amp = Math.min(70, r.height * 0.35);
-      d.style.setProperty('--py', `${(k * -amp).toFixed(1)}px`);
-    });
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
-  drift();
-}
-
 // Work cards: while the next card slides over, the one underneath shrinks a little and dims,
 // so at the end the three cards sit as a visible stack instead of merging into one
 const stack = [...document.querySelectorAll('.case-card')];
