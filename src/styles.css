@@ -73,6 +73,8 @@ ul, ol { padding: 0; list-style: none; }
 /* buttons: springy lift on hover, white with a black outline while pressed */
 .btn:hover { transform: translateY(-4px); }
 .btn:not(.on-card):hover { background: #FFFFFF; color: #0B0B0B; border-color: #0B0B0B; box-shadow: inset 0 0 0 1px #0B0B0B; }
+/* black buttons turn plain white, without an outline */
+.btn.dark:hover { border-color: transparent; box-shadow: none; }
 /* white buttons do the opposite: turn black */
 .btn.light:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); box-shadow: none; }
 .btn .arr { transition: transform .25s var(--ease); }
