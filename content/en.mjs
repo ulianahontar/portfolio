@@ -361,7 +361,7 @@ export default {
             problem: 'Small secondary text and the form failed WCAG 2.2 AA.',
             hypothesis: 'Darkening only the failing pairs fixes accessibility without changing the look.',
             solution: 'Raised placeholders, field borders, labels and the “Sugar-Free · Natural” line.',
-            proof: 'Form placeholders 3.98 → 4.88 : 1, field borders 1.62 → 3.10 : 1, labels 3.82 → 7.16 : 1.',
+            proof: 'Contrast ratio before → after (WCAG AA needs 4.5 : 1 for text, 3 : 1 for field borders): placeholders 3.98 → 4.88, field borders 1.62 → 3.10, labels 3.82 → 7.16. All pairs now pass.',
             validated: true,
           },
         ],

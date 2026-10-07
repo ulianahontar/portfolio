@@ -4,6 +4,7 @@ import site from './content/site.mjs';
 import en from './content/en.mjs';
 import ua from './content/ua.mjs';
 import cases, { screens } from './content/cases.mjs';
+import cv, { phone as cvPhone } from './content/cv.mjs';
 
 const OUT = 'dist';
 const LANGS = [
@@ -67,7 +68,7 @@ function footer(L) {
     ${label(u.nav.contact, 'on-dark')}
     <h2 class="foot-title">${two(u.footerTitle)}</h2>
     <div class="mail"><a href="mailto:${site.email}" class="mail-link">${site.email}</a><button class="copy" type="button" data-copy="${site.email}" data-done="${esc(u.copied)}">${esc(u.copy)}</button></div>
-    <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="${site.links.cv}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
+    <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
     <div class="foot-bottom"><span>© 2026 ${site.name}</span><a href="#top">${esc(u.backToTop)} ↑</a></div>
   </div></footer>`;
 }
@@ -133,7 +134,7 @@ function home(L) {
     <h1 class="name">${site.name}</h1>
     <div class="hero-row">
       <p class="intro">${two(h.intro)}</p>
-      <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="${site.links.cv}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
+      <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
     </div>
     <div class="hero-foot"><p class="status"><span class="dot green"></span>${esc(h.status)}</p><span class="mute small">${esc(u.scroll)} ↓</span></div>
   </section>
@@ -161,7 +162,7 @@ function about(L) {
     <h1 class="h1">${two(a.headline)}</h1>
     <div class="about-row">
       <div class="story">${a.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      <div class="row"><a class="btn dark" href="${site.links.cv}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
+      <div class="row"><a class="btn dark" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
     </div>
   </section>
   <section class="sec soft"><div class="wrap">
@@ -277,6 +278,55 @@ function casePage(L, c, idx) {
   return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
 }
 
+// ---------- CV (A4 page; the PDF is printed from it) ----------
+function cvPage(key) {
+  const c = cv[key], lang = key === 'ua' ? 'uk' : 'en', pre = key === 'ua' ? '/ua' : '';
+  const host = site.url.replace('https://', '');
+  const li = site.links.linkedin.replace('https://www.', '');
+  const pill = c.pills.map((p, i) => `<span class="cp p${i}">${esc(p)}</span>`).join('');
+  const proj = c.projects.map(([t, m, d, slug], i) => {
+    const k = cases.find((x) => x.slug === slug);
+    return `<a class="cv-card" href="${site.url}${pre}/work/${slug}/" style="--bg:${k.bg};--fg:${k.fg};--muted:${k.muted};--accent:${k.accent}">
+      <span class="cv-num" aria-hidden="true">${k.num}</span>
+      <span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></a>`;
+  }).join('');
+  const row = (when, title, place, note, list) => `<div class="cv-row"><span class="cv-when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="cv-place">${esc(place)}</p>${note ? `<p class="cv-note">${esc(note)}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — ${site.name}</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/cv.css"></head>
+<body><main class="sheet">
+  <header class="cv-head">
+    <div>
+      <p class="cv-label"><span class="dot"></span>${esc(c.role)} · ${esc(c.location)}</p>
+      <h1>${site.name}</h1>
+      <div class="cv-pills">${pill}</div>
+    </div>
+    <ul class="cv-contacts">
+      <li><a href="mailto:${site.email}">${site.email}</a></li>
+      <li>${esc(cvPhone)}</li>
+      <li><a href="${site.links.telegram}">Telegram · @hontaarr</a></li>
+      <li><a href="${site.links.linkedin}">${esc(li)}</a></li>
+      <li class="pf"><a href="${site.url}${pre}/">${host} ↗</a></li>
+    </ul>
+  </header>
+  <section class="cv-profile"><h2>${esc(c.labels.profile)}</h2><p>${esc(c.profile)}</p></section>
+  <section><h2>${esc(c.labels.projects)}</h2><div class="cv-cards">${proj}</div></section>
+  <div class="cv-cols">
+    <div>
+      <section><h2>${esc(c.labels.experience)}</h2>${c.experience.map((e) => row(e[0], e[1], e[2], '', e[3])).join('')}</section>
+      <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[2], e[3])).join('')}</section>
+    </div>
+    <div>
+      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>
+      <section><h2>${esc(c.labels.languages)}</h2><ul class="cv-langs">${c.languages.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></section>
+    </div>
+  </div>
+</main></body></html>`;
+}
+
 function notFound(L) {
   const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true" data-n="404">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
   return layout(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '', path: '/', body });
@@ -298,5 +348,8 @@ for (const L of LANGS) {
   await out(`${L.prefix}/about/`, about(L));
   for (const [i, c] of cases.entries()) await out(`${L.prefix}/work/${c.slug}/`, casePage(L, c, i));
 }
+await out('/cv/', cvPage('en'));
+await out('/ua/cv/', cvPage('ua'));
+await cp('src/cv.css', `${OUT}/cv.css`);
 await writeFile(`${OUT}/404.html`, notFound(LANGS[0]));
 console.log('Built', (await readFile(`${OUT}/index.html`, 'utf8')).length, 'bytes home');
