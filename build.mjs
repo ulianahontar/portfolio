@@ -44,9 +44,9 @@ function nav(L, page, path) {
   const link = (key, href, txt) =>
     `<a href="${L.prefix}${href}" class="${page === key ? 'on' : ''}"${page === key ? ' aria-current="page"' : ''}>${esc(txt)}</a>`;
   return `<header class="nav-wrap"><nav class="nav" aria-label="Main">
-    ${link('home', '/#work', n.work)}${link('about', '/about/', n.about)}<a href="#contact">${esc(n.contact)}</a>
+    ${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
     <span class="sep" aria-hidden="true"></span>
-    <span class="langs"><span class="lang on" aria-current="true">${L.code}</span><a class="lang" href="${other.prefix}${path}" hreflang="${other.t.lang}" lang="${other.t.lang}">${other.code}</a></span>
+    <span class="langs"><span class="lang on" aria-current="true">${L.code}</span><a class="lang" data-lang href="${other.prefix}${path}" hreflang="${other.t.lang}" lang="${other.t.lang}">${other.code}</a></span>
   </nav></header>`;
 }
 

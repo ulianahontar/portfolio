@@ -23,9 +23,9 @@ export default {
     problem: 'Problem', hypothesis: 'Hypothesis', solution: 'Solution', proof: 'Proof',
     notFound: 'This page doesn’t exist.',
     notFoundLink: 'Go to my work',
-    sec: ['Context', 'Approach', 'Process', 'Key features', 'Key decisions', 'Result', 'Looking back'],
+    sec: ['Context', 'Approach', 'Process', 'Key features', 'Key decisions', 'Result', 'Next steps'],
     skipLink: 'Skip to content',
-    footerTitle: 'Let’s make‖ something clear.',
+    footerTitle: 'Have a project in mind?‖ Let’s talk.',
   },
 
   meta: {
@@ -50,7 +50,7 @@ export default {
   about: {
     title: 'About — Uliana Hontar',
     label: 'About',
-    headline: 'I came to UX from‖ working with people.',
+    headline: 'I came to UI/UX from‖ working with people.',
     story: [
       'I’m a junior UI/UX designer from Lviv. Before design I worked in online communication and SMM: I talked to users every day, answered their questions and objections, and coordinated a team for nine months.',
       'That taught me to listen first and structure second. In 2026 I turned that habit into a design process at Projector Institute — three projects, each reviewed by a curator and reworked on feedback.',
@@ -111,10 +111,10 @@ export default {
         ],
       },
       approach: {
-        title: 'From 30 screens to one journey.',
+        title: 'From 60 screens to one journey.',
         text: 'The brief described a whole parking ecosystem. I mapped all of it, then focused the high-fidelity work on one journey — and kept the rest as wireframes.',
         steps: [
-          ['Brief', '30+ screens', 'Onboarding, search, filters, payment, reminders, receipts, history, fines and profile.'],
+          ['Brief', '60+ screens', 'Onboarding, search, filters, payment, reminders, receipts, history, fines and profile.'],
           ['Early flow', 'Pay after parking', 'Start, end, then see the cost. The final price stayed unknown until the end.'],
           ['Final', 'Pay before parking', 'Vehicle, duration and price come first. The session starts already paid.'],
         ],
@@ -175,12 +175,12 @@ export default {
           ['One action to start', 'Vehicle, time, method and total on one screen, then Pay & Start parking.'],
           ['Extend, don’t restart', 'Extra time joins the running session, with the price shown first.'],
         ],
-        quote: 'Narrowing the scope made the main journey deeper: one path designed in detail instead of thirty screens in outline.',
+        quote: 'Narrowing the scope made the main journey deeper: one path designed in detail instead of sixty screens in outline.',
       },
       next: {
         title: 'What I’d do next.',
         items: [
-          ['Test with real drivers', 'Watch where they hesitate in the core journey — not just friends.'],
+          ['States for every screen', 'Design loading, empty and error states for the core journey.'],
           ['Geo-reminder', 'Design the brief’s key feature: a reminder to stop the meter when the driver leaves.'],
           ['Close the gaps', 'Bring history, receipts and fines to high fidelity in the same system.'],
         ],
@@ -193,7 +193,7 @@ export default {
       tags: ['UX audit', 'Information architecture', 'Responsive design'],
       summary: 'Restructuring a content-heavy vocational centre website so applicants find what they need fast.',
       lead: 'Redesign of a regional vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
-      facts: { role: 'UX/UI Designer', format: 'Course project · real client', tools: 'Figma, FigJam, Claude', year: '2026' },
+      facts: { role: 'UX/UI Designer', format: 'Course project · real client', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
       context: {
         title: 'Everything is there. Nothing can be found.',
         text: 'The centre’s website holds a lot of mandatory, reporting and archive information. Key visitors get lost in a multi-level menu, and even people who know a document is published struggle to find it. The brief came from the centre: a group kick-off call at the start and a presentation of results at the end.',
@@ -208,7 +208,7 @@ export default {
         title: 'Audit first, interface second.',
         text: 'My first version polished the old structure. I went back and started again from a UX audit: rethink structure and scenarios — and only then draw a new UI.',
         steps: [
-          ['First version', 'A polished copy', 'A full set of pages, but an overloaded hero and six identical cards.'],
+          ['First version', 'A polished copy', 'Home, For applicants, Transparency & documents and two more pages — but an overloaded hero and many identical cards.'],
           ['UX audit', 'Problem → evidence', 'Navigation, professions, admission info and documents — each with evidence and impact.'],
           ['Redesign', 'A clear system', '7 sections, one primary action, a profession catalog and direct links to documents.'],
         ],
@@ -275,8 +275,8 @@ export default {
       next: {
         title: 'What I’d do next.',
         items: [
-          ['Usability testing', 'Test the admission path with real applicants.'],
-          ['Real content', 'Real photos, statistics and texts instead of illustrative ones.'],
+          ['Finish the motion', 'Build the news strip, scroll-reveal and the filter bottom sheet into the prototype.'],
+          ['Document the system', 'Usage rules for every component, so the site can grow without me.'],
           ['Accessibility check', 'Contrast, keyboard navigation and screen readers.'],
         ],
       },
@@ -370,8 +370,8 @@ export default {
       next: {
         title: 'What I’d do next.',
         items: [
-          ['Test with buyers', 'Check if corporate buyers find the offer and the form.'],
-          ['Real photography', 'Replace generated product images with real ones.'],
+          ['Form states', 'Design focus, error and success states for the inquiry form.'],
+          ['Keyboard & focus', 'Take accessibility beyond contrast: focus order and visible focus.'],
           ['Mobile polish', 'Refine the oversized type for small screens.'],
         ],
       },

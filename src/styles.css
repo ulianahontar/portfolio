@@ -252,9 +252,8 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .dec-body dt { font-size: 13px; font-weight: 600; color: var(--grey); padding-top: 3px; }
 .dec-body dd { font-size: 17px; line-height: 1.5; color: var(--text); }
 .proof { border-radius: 12px; padding: 14px 16px; margin-inline: -16px; }
-.proof.yes { background: #EAF7C9; }
-.proof.yes dt { color: #4B6B00; }
-.proof.no { background: var(--soft); }
+.proof { background: #EAF7C9; }
+.proof dt { color: #4B6B00; }
 
 .result h3 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; border-top: 1px solid var(--ink); padding-top: 20px; }
 .result p { color: var(--grey); margin-top: 10px; }

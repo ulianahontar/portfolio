@@ -5,7 +5,7 @@ export default {
   email: 'hontar.ulyana@gmail.com',
   links: {
     telegram: 'https://t.me/hontaarr',
-    linkedin: '', // ← paste your LinkedIn URL here
+    linkedin: 'https://www.linkedin.com/in/uliana-hontar-466703417',
     cv: '/cv/Uliana-Hontar-CV.pdf',
   },
   url: 'https://hontaarr.vercel.app',
