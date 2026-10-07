@@ -83,7 +83,7 @@ document.querySelectorAll('.case-card .card-link').forEach((a) => {
     dot.style.top = `${e.clientY - r.top}px`;
     card.appendChild(dot);
     card.classList.add('leaving');
-    setTimeout(() => (location.href = a.href), 520);
+    setTimeout(() => (location.href = a.href), 280);
   });
 });
 // Coming back with the browser's Back button: undo the pressed state
@@ -140,30 +140,39 @@ if (document.documentElement.classList.contains('no-vt') && !calm) {
   addEventListener('pageshow', (e) => e.persisted && document.body.classList.remove('leaving-page'));
 }
 
-// In-page links (Work, Contacts, See work, Back to top) use the same fade as moving between pages
+// In-page links (Work, Contacts, See work, Back to top): a slow, eased scroll instead of a jump
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href*="#"]');
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
-  const target = u.hash === '#top' ? document.body : document.getElementById(u.hash.slice(1));
-  if (!target) return;
+  const target = u.hash === '#top' ? null : document.getElementById(u.hash.slice(1));
+  if (u.hash !== '#top' && !target) return;
   e.preventDefault();
-  const jump = () => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    if (target === document.body) scrollTo(0, 0); else target.scrollIntoView();
-    document.documentElement.style.scrollBehavior = '';
-    history.pushState(null, '', u.hash === '#top' ? location.pathname : u.hash);
-  };
-  if (calm) return jump();
-  if (document.startViewTransition) {
-    const root = document.documentElement;
-    root.classList.add('vt-local');
-    document.startViewTransition(jump).finished.finally(() => root.classList.remove('vt-local'));
-  }
-  else {
-    const m = document.querySelector('main'), f = document.querySelector('footer');
-    [m, f].forEach((x) => (x.style.cssText = 'transition:opacity .3s ease;opacity:0'));
-    setTimeout(() => { jump(); requestAnimationFrame(() => [m, f].forEach((x) => (x.style.cssText = 'transition:opacity .6s ease;opacity:1'))); }, 300);
-  }
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const to = Math.min(max, target ? target.getBoundingClientRect().top + scrollY - pad : 0);
+  history.pushState(null, '', u.hash === '#top' ? location.pathname : u.hash);
+  smoothTo(to);
 });
+function smoothTo(to) {
+  const root = document.documentElement;
+  const from = scrollY, dist = to - from;
+  if (calm || Math.abs(dist) < 2) { root.style.scrollBehavior = 'auto'; scrollTo(0, to); root.style.scrollBehavior = ''; return; }
+  const dur = Math.min(2800, Math.max(1500, Math.abs(dist) * 0.8));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let start = null, stop = false;
+  const cancel = () => (stop = true);
+  addEventListener('wheel', cancel, { once: true, passive: true });
+  addEventListener('touchstart', cancel, { once: true, passive: true });
+  root.style.scrollBehavior = 'auto';
+  const step = (now) => {
+    if (stop) { root.style.scrollBehavior = ''; return; }
+    start ??= now;
+    const t = Math.min(1, (now - start) / dur);
+    scrollTo(0, from + dist * ease(t));
+    if (t < 1) requestAnimationFrame(step);
+    else { root.style.scrollBehavior = ''; removeEventListener('wheel', cancel); removeEventListener('touchstart', cancel); }
+  };
+  requestAnimationFrame(step);
+}
