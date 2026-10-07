@@ -277,6 +277,34 @@ function casePage(L, c, idx) {
   return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
 }
 
+// ---------- Lab: numeral styles to choose from (not linked anywhere, not indexed) ----------
+function lab(L) {
+  const styles = [
+    ['a', 'A · Суцільні жирні', 'Без контуру: щільні жирні цифри Onest. На світлому — чорні, на картках — кольором кейсу.'],
+    ['b', 'B · Ледь помітний водяний знак', 'Величезні суцільні цифри майже в тон фону, частково виходять за край блоку. Тихий фон, а не акцент.'],
+    ['c', 'C · Курсивний serif', 'Редакційний акцент: тонкий курсив з засічками (Instrument Serif) у парі з гротеском Onest.'],
+    ['d', 'D · Моно-лічильник', 'Технічний стиль, як в інтерфейсі: моноширинний шрифт, номер і загальна кількість — 01 / 05.'],
+    ['e', 'E · Точкова матриця', 'Цифри з крапок, як на табло (шрифт Doto). Перегукується з лаймовими крапками в мітках секцій.'],
+    ['f', 'F · Лаймова плашка', 'Цифра всередині лаймової «пігулки», як pills на сайті. Найбільш графічний варіант.'],
+  ];
+  const nums = ['01', '02', '03'];
+  const cards = [['#141414', '#FF8E39'], ['#062653', '#FFD600'], ['#362110', '#E9C9A6']];
+  const n = (st, x, i) => st === 'd' ? `<span class="ln ${st}">${x}<small> / 0${nums.length}</small></span>` : `<span class="ln ${st}">${x}</span>`;
+  const body = `
+  <section class="sec"><div class="wrap">
+    ${label('Lab · numerals')}
+    <h1 class="h2">Як можуть виглядати‖ великі цифри.</h1>
+    <p class="lead narrow">Тестова сторінка, на сайті її не видно. Тут тільки вигляд, без анімацій — спершу обираємо стиль, потім рух.</p>
+    ${styles.map(([st, t, d]) => `<section class="lab-block">
+      <h2 class="lab-t">${esc(t)}</h2><p class="lab-d">${esc(d)}</p>
+      <div class="lab-light">${nums.map((x, i) => `<div>${n(st, x, i)}<p>${esc(L.t.about.process[i][0])}</p></div>`).join('')}</div>
+      <div class="lab-dark">${cards.map(([bg, ac], i) => `<div style="--cbg:${bg};--cac:${ac}">${n(st, nums[i], i)}</div>`).join('')}</div>
+    </section>`).join('')}
+  </div></section>`;
+  return layout(L, { title: `Lab — ${site.name}`, description: 'Numeral styles', page: '', path: '/lab/', body,
+    head: '\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;500&display=swap">' });
+}
+
 function notFound(L) {
   const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
   return layout(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '', path: '/', body });
@@ -298,5 +326,6 @@ for (const L of LANGS) {
   await out(`${L.prefix}/about/`, about(L));
   for (const [i, c] of cases.entries()) await out(`${L.prefix}/work/${c.slug}/`, casePage(L, c, i));
 }
+await out('/lab/', lab(LANGS[0]));
 await writeFile(`${OUT}/404.html`, notFound(LANGS[0]));
 console.log('Built', (await readFile(`${OUT}/index.html`, 'utf8')).length, 'bytes home');

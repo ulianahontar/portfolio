@@ -389,6 +389,37 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .steps li:hover .outline-num { color: var(--ink); -webkit-text-stroke-color: var(--ink); }
 }
 
+/* ---------- Lab page (numeral styles) ---------- */
+.lab-block { margin-top: clamp(64px, 8vw, 112px); padding-top: 36px; border-top: 1px solid var(--line); }
+.lab-t { font-size: clamp(26px, 3vw, 40px); font-weight: 500; letter-spacing: -.03em; }
+.lab-d { color: var(--grey); margin-top: 8px; max-width: 60ch; }
+.lab-light, .lab-dark { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.lab-light > div { padding: 28px; background: var(--soft); border-radius: 22px; overflow: hidden; }
+.lab-light p { margin-top: 14px; font-size: 15px; color: var(--grey); }
+.lab-dark > div { position: relative; height: 220px; padding: 28px; border-radius: 22px; background: var(--cbg); overflow: hidden; display: flex; align-items: flex-end; }
+.ln { display: inline-block; line-height: .9; color: var(--ink); }
+.lab-dark .ln { color: var(--cac); }
+/* A solid bold */
+.ln.a { font-size: clamp(80px, 9vw, 140px); font-weight: 700; letter-spacing: -.06em; }
+/* B tone-on-tone watermark */
+.ln.b { font-size: clamp(170px, 20vw, 300px); font-weight: 700; letter-spacing: -.07em; color: #E4E4E0; margin: -.12em 0 -.22em -.06em; }
+.lab-light .ln.b + p { position: relative; margin-top: -24px; }
+.lab-dark .ln.b { position: absolute; right: -.08em; bottom: -.24em; color: color-mix(in srgb, var(--cac) 13%, var(--cbg)); }
+/* C italic serif */
+.ln.c { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(96px, 11vw, 170px); letter-spacing: -.02em; color: var(--grey); }
+.lab-dark .ln.c { color: var(--cac); }
+/* D mono counter */
+.ln.d { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 300; font-size: clamp(64px, 7vw, 104px); letter-spacing: -.04em; }
+.ln.d small { font-size: .28em; font-weight: 500; letter-spacing: 0; color: var(--grey); vertical-align: top; position: relative; top: .35em; }
+.lab-dark .ln.d small { color: color-mix(in srgb, var(--cac) 55%, transparent); }
+/* E dot matrix */
+.ln.e { font-family: 'Doto', ui-monospace, monospace; font-weight: 900; font-size: clamp(88px, 10vw, 150px); letter-spacing: -.02em; }
+.lab-light .ln.e { color: var(--ink); }
+/* F lime pill */
+.ln.f { font-size: clamp(56px, 6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: 1; padding: .12em .42em .16em; border-radius: 999px; background: var(--lime); color: var(--ink); }
+.lab-dark .ln.f { background: var(--cac); color: var(--cbg); }
+@media (max-width: 900px) { .lab-light, .lab-dark { grid-template-columns: 1fr; } .lab-dark > div { height: 180px; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .process { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
