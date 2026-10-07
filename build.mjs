@@ -281,13 +281,11 @@ function casePage(L, c, idx) {
 // ---------- CV (A4 page; the PDF is printed from it) ----------
 function cvPage(key) {
   const c = cv[key], lang = key === 'ua' ? 'uk' : 'en', pre = key === 'ua' ? '/ua' : '';
-  const host = site.url.replace('https://', '');
-  const li = site.links.linkedin.replace('https://www.', '');
   const pill = c.pills.map((p, i) => `<span class="cp p${i}">${esc(p)}</span>`).join('');
   const proj = c.projects.map(([t, m, d, slug], i) => {
     const k = cases.find((x) => x.slug === slug);
-    return `<a class="cv-card" href="${site.url}${pre}/work/${slug}/" style="--bg:${k.bg};--fg:${k.fg};--muted:${k.muted};--accent:${k.accent}">
-      <span class="cv-num" aria-hidden="true">${k.num}</span>
+    return `<a class="cv-card" href="${site.url}${pre}/work/${slug}/" style="--case:${k.slug === 'nova-sweets' ? '#C9A27A' : k.accent}">
+      <span class="cv-num" aria-hidden="true">${k.num}</span><span class="cv-dot" aria-hidden="true"></span>
       <span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></a>`;
   }).join('');
   const row = (when, title, place, note, list) => `<div class="cv-row"><span class="cv-when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="cv-place">${esc(place)}</p>${note ? `<p class="cv-note">${esc(note)}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
@@ -307,9 +305,7 @@ function cvPage(key) {
     <ul class="cv-contacts">
       <li><a href="mailto:${site.email}">${site.email}</a></li>
       <li>${esc(cvPhone)}</li>
-      <li><a href="${site.links.telegram}">Telegram · @hontaarr</a></li>
-      <li><a href="${site.links.linkedin}">${esc(li)}</a></li>
-      <li class="pf"><a href="${site.url}${pre}/">${host} ↗</a></li>
+      <li class="cv-links"><a class="lk" href="${site.links.telegram}">Telegram <i>↗</i></a><a class="lk" href="${site.links.linkedin}">LinkedIn <i>↗</i></a><a class="lk pf" href="${site.url}${pre}/">Portfolio <i>↗</i></a></li>
     </ul>
   </header>
   <section class="cv-profile"><h2>${esc(c.labels.profile)}</h2><p>${esc(c.profile)}</p></section>
@@ -317,7 +313,7 @@ function cvPage(key) {
   <div class="cv-cols">
     <div>
       <section><h2>${esc(c.labels.experience)}</h2>${c.experience.map((e) => row(e[0], e[1], e[2], '', e[3])).join('')}</section>
-      <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[2], e[3])).join('')}</section>
+      <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[2])).join('')}</section>
     </div>
     <div>
       <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>
