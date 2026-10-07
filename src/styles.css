@@ -298,7 +298,7 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 /* next-case card: tilts and glows in the case's accent colour */
 .next-card { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), box-shadow .6s ease; }
 @media (hover: hover) {
-  .next-card:hover { transform: rotate(1.5deg) scale(1.01); box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--glow, var(--accent)) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--glow, var(--accent)) 45%, transparent); }
+  .next-card:hover { transform: rotate(1.5deg) scale(1.01); box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 45%, transparent); }
 }
 
 .result h3 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; border-top: 1px solid var(--ink); padding-top: 20px; }
@@ -377,7 +377,7 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
     -webkit-text-stroke-color: var(--nc);
     filter: drop-shadow(0 0 6px var(--ng)) drop-shadow(0 0 22px color-mix(in srgb, var(--ng) 60%, transparent));
   }
-  .next-card.lit { box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--glow, var(--accent)) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--glow, var(--accent)) 45%, transparent); }
+  .next-card.lit { box-shadow: 0 0 0 2px var(--glow, var(--accent)), 0 0 28px 2px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 80%, transparent), 0 0 90px 18px color-mix(in srgb, var(--halo, var(--glow, var(--accent))) 45%, transparent); }
   .steps li.lit::before { transform: scaleX(1); }
   .steps li.lit .outline-num { -webkit-text-stroke-color: var(--ink); }
   .steps li.lit p { color: var(--ink); }
