@@ -14,7 +14,7 @@ export default [
     num: '02',
     bg: '#062653', fg: '#FFFFFF', muted: '#B9C2E8', accent: '#FFD600', line: '#2B4A86',
     card: { type: 'browser', images: ['rc-home'] },
-    cover: { type: 'browser', images: ['rc-home'] },
+    cover: { type: 'laptop', images: ['rc-home'] },
     prototype: '',
   },
   {
@@ -22,7 +22,7 @@ export default [
     num: '03',
     bg: '#362110', fg: '#FFF7EE', muted: '#C9B3A0', accent: '#E9C9A6', line: '#5A4130',
     card: { type: 'browser', images: ['nova-home'] },
-    cover: { type: 'browser', images: ['nova-home'] },
+    cover: { type: 'laptop', images: ['nova-home'] },
     prototype: '',
   },
 ];

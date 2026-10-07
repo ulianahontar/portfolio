@@ -32,7 +32,11 @@ function phone(img, alt, cls = '') {
 function browser(img, alt) {
   return `<figure class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/img/${img}.webp" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure>`;
 }
+function laptop(img, alt) {
+  return `<figure class="laptop"><div class="screen"><img src="/img/${img}.webp" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></div><div class="base" aria-hidden="true"></div></figure>`;
+}
 function visual(v, title) {
+  if (v.type === 'laptop') return laptop(v.images[0], `${title} website`);
   if (v.type === 'phones')
     return `<div class="phones n${v.images.length}">${v.images.map((im, i) => phone(im, `${title} screen`, `ph${i}`)).join('')}</div>`;
   return browser(v.images[0], `${title} website`);
@@ -180,8 +184,15 @@ function casePage(L, c, idx) {
   const nt = L.t.cases[next.slug];
   const vars = `--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line}`;
   const f = t.features;
-  const featureBlock = f.image
-    ? `<div class="feat-browser">${browser(f.image, t.title)}</div><div class="feat-grid">${f.items.map((it) => `<div><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>`
+  const more = f.more
+    ? `<div class="more"><h3 class="more-title">${esc(f.more.title)}</h3>
+      <p class="more-k">${esc(f.more.desktopLabel)}</p>
+      <div class="more-desk n${f.more.desktop.length}">${f.more.desktop.map(([im, cap]) => `<div>${laptop(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
+      <p class="more-k">${esc(f.more.mobileLabel)}</p>
+      <div class="more-mob">${f.more.mobile.map(([im, cap]) => `<div>${phone(im, cap, 'web')}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>`
+    : '';
+  const featureBlock = f.laptop
+    ? `<div class="feat-rows">${f.items.map((it, i) => `<div class="feat-row${i % 2 ? ' rev' : ''}">${laptop(it[0], it[1])}<div class="feat-txt"><span class="n">0${i + 1}</span><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div></div>`).join('')}</div>${more}`
     : `<div class="feat-phones">${f.items.map((it) => `<div>${phone(it[0], it[1])}<h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>`;
   const dec = t.decisions.items.map((d, i) => `
     <article class="decision">

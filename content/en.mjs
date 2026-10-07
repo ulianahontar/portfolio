@@ -5,7 +5,7 @@
 export default {
   lang: 'en',
   ui: {
-    nav: { work: 'Work', about: 'About', contact: 'Contact' },
+    nav: { work: 'Work', about: 'About', contact: 'Contacts' },
     allWork: 'All work',
     viewCase: 'View case',
     moreAbout: 'More about me',
@@ -226,13 +226,16 @@ export default {
       },
       features: {
         title: 'Two entrances, one clear action.',
-        image: 'rc-home',
+        laptop: true,
         items: [
-          [null, 'A focused home', 'Name → positioning → “Apply” → “Choose a profession”. Two large entrances: applicants and students.'],
-          [null, 'Profession catalog', 'Rows with name, admission basis and duration; filters by field and admission basis.'],
-          [null, 'Application in 5 groups', 'Errors beside fields, data is kept, the chosen profession is passed into the form.'],
-          [null, 'Documents with direct links', 'Search, category chips and a table; every document has its own page and link.'],
+          ['rc-home', 'A focused home', 'Name → positioning → “Apply” → “Choose a profession”. Two large entrances: applicants and students.'],
+          ['rc-catalog', 'Profession catalog', 'Rows with name, admission basis and duration; filters by field and admission basis.'],
+          ['rc-form', 'Application in 5 groups', 'Errors beside fields, data is kept, the chosen profession is passed into the form.'],
+          ['rc-docs', 'Documents with direct links', 'Search, category chips and a table; every document has its own page and link.'],
         ],
+        more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
+          desktop: [['rc-profession', 'Profession page'], ['rc-pdf', 'Document page']],
+          mobile: [['rc-m-home', 'Home'], ['rc-m-catalog', 'Catalog'], ['rc-m-filters', 'Filters'], ['rc-m-form', 'Form errors']] },
       },
       decisions: {
         title: 'Problem → hypothesis →‖ solution → proof.',
@@ -321,13 +324,16 @@ export default {
       },
       features: {
         title: 'Discover. Explore. Customize. Contact.',
-        image: 'nova-home',
+        laptop: true,
         items: [
-          [null, 'One offer, one action', 'The hero names the offer; “Become a Partner” is the only button on the first screen.'],
-          [null, 'A curated collection', 'Four numbered product lines in large type — not a shop grid.'],
-          [null, 'Customization converts', 'Branding options with their own action: Request a Custom Quote.'],
-          [null, 'Trust before the form', 'Brand story and partner quotes answer doubts on the way down.'],
+          ['nova-home', 'One offer, one action', 'The hero names the offer; “Become a Partner” is the only button on the first screen.'],
+          ['nova-products', 'A curated collection', 'Four numbered product lines in large type — not a shop grid.'],
+          ['nova-custom', 'Customization converts', 'Branding options with their own action: Request a Custom Quote.'],
+          ['nova-about', 'Trust before the form', 'Brand story and partner quotes answer doubts on the way down.'],
         ],
+        more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
+          desktop: [['nova-contact', 'Partnership form']],
+          mobile: [['nova-m-home', 'Hero'], ['nova-m-products', 'Collections'], ['nova-m-form', 'Contact form']] },
       },
       decisions: {
         title: 'Problem → hypothesis →‖ solution → proof.',

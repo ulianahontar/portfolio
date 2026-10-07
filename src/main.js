@@ -1,3 +1,17 @@
+// First visit always starts at the top: no remembered scroll, no jump to an old #section from a shared link
+try {
+  const nav = performance.getEntriesByType('navigation')[0];
+  const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  const fresh = !fromSite && (!nav || nav.type === 'navigate' || nav.type === 'reload');
+  if (fresh && !sessionStorage.getItem('scrollRatio')) {
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    const top = () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; };
+    top();
+    addEventListener('load', top, { once: true });
+  }
+} catch {}
+
 // Copy e-mail button
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-copy]');
@@ -54,3 +68,25 @@ if (sections.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '-40% 0px -40% 0px' });
   sections.forEach((s) => io.observe(s));
 }
+
+// Card click: short press + ripple, then go to the case (the view transition takes over)
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.case-card .card-link').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    if (calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const card = a.closest('.case-card');
+    const r = card.getBoundingClientRect();
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.left = `${e.clientX - r.left}px`;
+    dot.style.top = `${e.clientY - r.top}px`;
+    card.appendChild(dot);
+    card.classList.add('leaving');
+    setTimeout(() => (location.href = a.href), 320);
+  });
+});
+// Coming back with the browser's Back button: undo the pressed state
+addEventListener('pageshow', (e) => {
+  if (e.persisted) document.querySelectorAll('.case-card.leaving').forEach((c) => { c.classList.remove('leaving'); c.querySelector('.ripple')?.remove(); });
+});
