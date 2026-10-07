@@ -173,16 +173,27 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Decorative numerals and letters: wipe in once, then drift with the scroll
-const decos = [...document.querySelectorAll('.outline-num, .outline-letter')];
+// Decorative numerals
+const decos = [...document.querySelectorAll('.outline-num')];
 if (document.documentElement.classList.contains('motion') && decos.length) {
+  const cardNum = (d) => d.closest('.case-card, .next-card');
+  // odometer markup for every numeral outside the case cards
+  decos.filter((d) => !cardNum(d)).forEach((d) => {
+    const txt = d.textContent.trim();
+    d.innerHTML = [...txt].map((ch, i) => /\d/.test(ch)
+      ? `<span class="odo"><span style="--n:${ch};--i:${i}">${'01234567890123456789'.split('').map((x) => `<i>${x}</i>`).join('')}</span></span>`
+      : ch).join('');
+    d.classList.add('odo-on');
+  });
   if ('IntersectionObserver' in window) {
-    decos.forEach((d) => d.classList.add('deco'));
+    decos.filter(cardNum).forEach((d) => d.classList.add('deco'));
     const dio = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('drawn'); dio.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -5% 0px' });
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.classList.contains('odo-on') ? 'rolled' : 'drawn');
+      dio.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px' });
     decos.forEach((d) => dio.observe(d));
-  }
+  } else decos.forEach((d) => d.classList.add('rolled', 'drawn'));
   let ticking = false;
   const drift = () => {
     ticking = false;
@@ -190,11 +201,9 @@ if (document.documentElement.classList.contains('motion') && decos.length) {
     decos.forEach((d) => {
       const r = d.getBoundingClientRect();
       if (r.bottom < -200 || r.top > h + 200) return;
-      const k = ((r.top + r.height / 2) - h / 2) / h; // -0.5 … 0.5 while on screen
+      const k = ((r.top + r.height / 2) - h / 2) / h;
       const amp = Math.min(70, r.height * 0.35);
       d.style.setProperty('--py', `${(k * -amp).toFixed(1)}px`);
-      const fill = Math.max(0, Math.min(100, (0.5 - k) * 100));
-      d.style.setProperty('--fill', `${fill.toFixed(1)}%`);
     });
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });

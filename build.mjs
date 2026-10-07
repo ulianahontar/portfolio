@@ -159,7 +159,6 @@ function about(L) {
   <section class="about-hero wrap">
     ${label(a.label)}
     <h1 class="h1">${two(a.headline)}</h1>
-    <span class="outline-letter" aria-hidden="true">A</span>
     <div class="about-row">
       <div class="story">${a.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="row"><a class="btn dark" href="${site.links.cv}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
