@@ -405,6 +405,13 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .ln.b { font-size: clamp(170px, 20vw, 300px); font-weight: 700; letter-spacing: -.07em; color: #E4E4E0; margin: -.12em 0 -.22em -.06em; }
 .lab-light .ln.b + p { position: relative; margin-top: -24px; }
 .lab-dark .ln.b { position: absolute; right: -.08em; bottom: -.24em; color: color-mix(in srgb, var(--cac) 13%, var(--cbg)); }
+/* B + neon on hover */
+.lab-sub { margin-top: 36px; font-size: 15px; font-weight: 500; color: var(--grey); }
+.ln.b { transition: color .8s ease, -webkit-text-stroke-color .8s ease, filter .8s ease; -webkit-text-stroke: 1.5px transparent; }
+.lab-light .ln.b { --cac: #9ACD1F; }
+.glow1 > div:hover .ln.b { -webkit-text-stroke-color: var(--cac); filter: drop-shadow(0 0 6px var(--cac)) drop-shadow(0 0 22px color-mix(in srgb, var(--cac) 60%, transparent)); }
+.lab-light.glow1 > div:hover .ln.b { filter: drop-shadow(0 0 5px var(--lime)) drop-shadow(0 0 16px color-mix(in srgb, var(--lime) 70%, transparent)); }
+.glow2 > div:hover .ln.b { color: color-mix(in srgb, var(--cac) 55%, var(--cbg)); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--cac) 70%, transparent)) drop-shadow(0 0 50px color-mix(in srgb, var(--cac) 40%, transparent)); }
 /* C italic serif */
 .ln.c { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(96px, 11vw, 170px); letter-spacing: -.02em; color: var(--grey); }
 .lab-dark .ln.c { color: var(--cac); }

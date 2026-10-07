@@ -299,6 +299,12 @@ function lab(L) {
       <h2 class="lab-t">${esc(t)}</h2><p class="lab-d">${esc(d)}</p>
       <div class="lab-light">${nums.map((x, i) => `<div>${n(st, x, i)}<p>${esc(L.t.about.process[i][0])}</p></div>`).join('')}</div>
       <div class="lab-dark">${cards.map(([bg, ac], i) => `<div style="--cbg:${bg};--cac:${ac}">${n(st, nums[i], i)}</div>`).join('')}</div>
+      ${st === 'b' ? `<p class="lab-sub">Неон при наведенні · варіант 1: по краю знака загорається тонка неонова лінія</p>
+      <div class="lab-dark glow1">${cards.map(([bg, ac], i) => `<div style="--cbg:${bg};--cac:${ac}">${n(st, nums[i], i)}</div>`).join('')}</div>
+      <p class="lab-sub">Неон при наведенні · варіант 2: сам знак розгоряється кольором зсередини</p>
+      <div class="lab-dark glow2">${cards.map(([bg, ac], i) => `<div style="--cbg:${bg};--cac:${ac}">${n(st, nums[i], i)}</div>`).join('')}</div>
+      <p class="lab-sub">На світлому фоні · варіант 1</p>
+      <div class="lab-light glow1">${nums.map((x, i) => `<div>${n(st, x, i)}<p>${esc(L.t.about.process[i][0])}</p></div>`).join('')}</div>` : ''}
     </section>`).join('')}
   </div></section>`;
   return layout(L, { title: `Lab — ${site.name}`, description: 'Numeral styles', page: '', path: '/lab/', body,
