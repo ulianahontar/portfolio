@@ -32,7 +32,7 @@ export default [
   {
     slug: 'nova-sweets',
     num: '03',
-    bg: '#362110', fg: '#FFF7EE', muted: '#C9B3A0', accent: '#E9C9A6', glow: '#E9B65C', line: '#5A4130',
+    bg: '#362110', fg: '#FFF7EE', muted: '#C9B3A0', accent: '#E9C9A6', glow: '#FFEFD6', line: '#5A4130',
     card: { type: 'browser', images: ['nova-home'] },
     cover: { type: 'laptop', images: ['nova-home'] },
     prototype: '',
