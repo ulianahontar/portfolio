@@ -83,10 +83,59 @@ document.querySelectorAll('.case-card .card-link').forEach((a) => {
     dot.style.top = `${e.clientY - r.top}px`;
     card.appendChild(dot);
     card.classList.add('leaving');
-    setTimeout(() => (location.href = a.href), 320);
+    setTimeout(() => (location.href = a.href), 280);
   });
 });
 // Coming back with the browser's Back button: undo the pressed state
 addEventListener('pageshow', (e) => {
   if (e.persisted) document.querySelectorAll('.case-card.leaving').forEach((c) => { c.classList.remove('leaving'); c.querySelector('.ripple')?.remove(); });
 });
+
+// Phones with full pages inside: open each at its section, and give a small hint that it scrolls
+const scrs = [...document.querySelectorAll('.phone.web .scr')];
+const place = (s) => { s.scrollTop = Number(s.dataset.start || 0) * (s.clientWidth / 393); };
+scrs.forEach((s) => {
+  const img = s.querySelector('img');
+  if (img.complete) place(s); else img.addEventListener('load', () => place(s), { once: true });
+  s.addEventListener('scroll', () => (s.dataset.touched = '1'), { once: true, passive: true });
+});
+addEventListener('resize', () => scrs.forEach((s) => !s.dataset.touched && place(s)));
+if (!calm && 'IntersectionObserver' in window) {
+  const nudge = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    nudge.unobserve(e.target);
+    const s = e.target, from = s.scrollTop;
+    if (s.scrollHeight - s.clientHeight < 200 || s.dataset.touched) return;
+    setTimeout(() => { s.scrollTo({ top: from + 160, behavior: 'smooth' }); setTimeout(() => s.scrollTo({ top: from, behavior: 'smooth' }), 900); }, 300 + Math.random() * 400);
+  }), { threshold: 0.7 });
+  scrs.forEach((s) => nudge.observe(s));
+}
+
+// Sections ease in as they enter the screen
+if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
+  const sel = '.sec .label, .sec .h2, .sec .lead, .ctx-card, .approach li, .process li, .feat-row, .feat-phones > div, .more-desk > div, .more-mob > div, .decision, .result > div, .quote, .nexts li, .next-card, .bring, .skill-group, .steps li, .timeline li, .teaser > div, .work .h2';
+  const els = [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().top > innerHeight * 0.9);
+  els.forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((x) => x.matches(sel));
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.07}s`);
+    el.classList.add('rv');
+  });
+  const rio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => rio.observe(el));
+}
+
+// Without cross-page transitions: fade the page out before leaving
+if (document.documentElement.classList.contains('no-vt') && !calm) {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || a.target || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault();
+    document.body.classList.add('leaving-page');
+    setTimeout(() => (location.href = u.href), 260);
+  });
+  addEventListener('pageshow', (e) => e.persisted && document.body.classList.remove('leaving-page'));
+}

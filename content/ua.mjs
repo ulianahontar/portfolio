@@ -235,6 +235,7 @@ export default {
         ],
         more: { title: 'Більше екранів', desktopLabel: 'Десктоп', mobileLabel: 'Мобайл',
           desktop: [['rc-profession', 'Сторінка професії'], ['rc-pdf', 'Сторінка документа']],
+          mobileHint: 'екрани можна гортати',
           mobile: [['rc-m-home', 'Головна'], ['rc-m-catalog', 'Каталог'], ['rc-m-filters', 'Фільтри'], ['rc-m-form', 'Помилки у формі']] },
       },
       decisions: {
@@ -333,7 +334,8 @@ export default {
         ],
         more: { title: 'Більше екранів', desktopLabel: 'Десктоп', mobileLabel: 'Мобайл',
           desktop: [['nova-contact', 'Форма партнерства']],
-          mobile: [['nova-m-home', 'Hero'], ['nova-m-products', 'Колекції'], ['nova-m-form', 'Форма звʼязку']] },
+          mobileHint: 'екрани можна гортати',
+          mobile: [['nova-m-landing', 'Hero', 0], ['nova-m-landing', 'Колекції', 760], ['nova-m-landing', 'Форма звʼязку', 6030], ['nova-m-menu', 'Меню']] },
       },
       decisions: {
         title: 'Проблема → гіпотеза →‖ рішення → підтвердження.',

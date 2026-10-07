@@ -235,6 +235,7 @@ export default {
         ],
         more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
           desktop: [['rc-profession', 'Profession page'], ['rc-pdf', 'Document page']],
+          mobileHint: 'scroll inside the screens',
           mobile: [['rc-m-home', 'Home'], ['rc-m-catalog', 'Catalog'], ['rc-m-filters', 'Filters'], ['rc-m-form', 'Form errors']] },
       },
       decisions: {
@@ -333,7 +334,8 @@ export default {
         ],
         more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
           desktop: [['nova-contact', 'Partnership form']],
-          mobile: [['nova-m-home', 'Hero'], ['nova-m-products', 'Collections'], ['nova-m-form', 'Contact form']] },
+          mobileHint: 'scroll inside the screens',
+          mobile: [['nova-m-landing', 'Hero', 0], ['nova-m-landing', 'Collections', 760], ['nova-m-landing', 'Contact form', 6030], ['nova-m-menu', 'Menu']] },
       },
       decisions: {
         title: 'Problem → hypothesis →‖ solution → proof.',

@@ -3,7 +3,7 @@ import { mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
 import site from './content/site.mjs';
 import en from './content/en.mjs';
 import ua from './content/ua.mjs';
-import cases from './content/cases.mjs';
+import cases, { screens } from './content/cases.mjs';
 
 const OUT = 'dist';
 const LANGS = [
@@ -31,6 +31,12 @@ function phone(img, alt, cls = '') {
 }
 function browser(img, alt) {
   return `<figure class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="/img/${img}.webp" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></figure>`;
+}
+// A real-feeling phone: status bar + the full-length page that scrolls inside the screen
+function webPhone(img, alt, start = 0) {
+  const sc = screens[img] || { h: 852, sb: '#fff', light: false };
+  const sb = `<div class="sb${sc.light ? ' light' : ''}" style="background:${sc.sb}" aria-hidden="true"><b>9:41</b><i></i></div>`;
+  return `<figure class="phone web">${sb}<div class="scr" tabindex="0" data-start="${start || sc.start || 0}" aria-label="${esc(alt)}"><img src="/img/${img}.webp" alt="${esc(alt)}" width="393" height="${sc.h}" loading="lazy" decoding="async"></div></figure>`;
 }
 function laptop(img, alt) {
   return `<figure class="laptop"><div class="screen"><img src="/img/${img}.webp" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></div><div class="base" aria-hidden="true"></div></figure>`;
@@ -86,6 +92,7 @@ function layout(L, { title, description, page, path, body, theme = '' }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<script>document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion')</script>
 <link rel="stylesheet" href="/styles.css">
 <script src="/main.js" defer></script>
 </head>
@@ -188,8 +195,8 @@ function casePage(L, c, idx) {
     ? `<div class="more"><h3 class="more-title">${esc(f.more.title)}</h3>
       <p class="more-k">${esc(f.more.desktopLabel)}</p>
       <div class="more-desk n${f.more.desktop.length}">${f.more.desktop.map(([im, cap]) => `<div>${laptop(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
-      <p class="more-k">${esc(f.more.mobileLabel)}</p>
-      <div class="more-mob">${f.more.mobile.map(([im, cap]) => `<div>${phone(im, cap, 'web')}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>`
+      <p class="more-k">${esc(f.more.mobileLabel)} <span class="hint">↕ ${esc(f.more.mobileHint)}</span></p>
+      <div class="more-mob">${f.more.mobile.map(([im, cap, st]) => `<div>${webPhone(im, cap, st)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>`
     : '';
   const featureBlock = f.laptop
     ? `<div class="feat-rows">${f.items.map((it, i) => `<div class="feat-row${i % 2 ? ' rev' : ''}">${laptop(it[0], it[1])}<div class="feat-txt"><span class="n">0${i + 1}</span><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div></div>`).join('')}</div>${more}`

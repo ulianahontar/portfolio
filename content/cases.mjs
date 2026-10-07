@@ -1,5 +1,15 @@
 // Order, colours and images of the case studies (same for both languages).
 // Texts live in en.mjs / ua.mjs under `cases`.
+// Full-length mobile screens: height in px (at 393 wide) and status-bar colours.
+export const screens = {
+  'rc-m-home': { h: 3877, sb: '#062653', light: true },
+  'rc-m-catalog': { h: 3748, sb: '#062653', light: true },
+  'rc-m-filters': { h: 852, sb: '#062653', light: true, start: 54 },
+  'rc-m-form': { h: 3014, sb: '#062653', light: true },
+  'nova-m-landing': { h: 7256, sb: '#F5ECE4', light: false },
+  'nova-m-menu': { h: 852, sb: '#362110', light: true },
+};
+
 export default [
   {
     slug: 'parking-app',

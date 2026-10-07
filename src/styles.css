@@ -23,7 +23,20 @@
 }
 
 @view-transition { navigation: auto; }
-::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease); }
+/* page change: old page fades out quickly, new one rises in; shared mockups morph slowly */
+::view-transition-group(*) { animation-duration: .75s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; object-position: top; }
+::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .7s .12s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+/* browsers without cross-page transitions get a simple fade instead */
+.no-vt.motion main { animation: rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+.no-vt.motion body { transition: opacity .28s ease; }
+.no-vt body.leaving-page { opacity: 0; }
+/* sections ease in as they scroll into view */
+.motion .rv { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0s); }
+.motion .rv.in { opacity: 1; transform: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
@@ -285,7 +298,16 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .feat-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
 .feat-row.rev { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 .feat-row.rev .laptop { order: 2; }
-.phone.web::after { display: none; }
+.phone.web { background: #050505; }
+.phone.web .sb, .phone.web .scr { margin-inline: 3cqw; }
+.phone.web .sb { position: relative; display: flex; justify-content: space-between; align-items: center; height: 13cqw; margin-top: 3cqw; padding: 1cqw 8cqw 0 9cqw; border-radius: 12.5cqw 12.5cqw 0 0; color: #111; font-size: 4cqw; }
+.phone.web .sb.light { color: #fff; }
+.phone.web .sb i { width: 13cqw; height: 3.4cqw; background: linear-gradient(90deg, currentColor 0 30%, transparent 30% 38%, currentColor 38% 56%, transparent 56% 64%, currentColor 64%); border-radius: 1cqw; opacity: .9; }
+.phone.web .scr { position: relative; aspect-ratio: 393 / 798; margin-bottom: 3cqw; overflow-y: auto; scrollbar-width: none; border-radius: 0 0 12.5cqw 12.5cqw; }
+.phone.web .scr::-webkit-scrollbar { display: none; }
+.phone.web .scr img { width: 100%; margin: 0; border-radius: 0; }
+.phone.web::after { top: 6.2cqw; z-index: 2; }
+.hint { font-weight: 400; color: var(--muted); margin-left: 10px; }
 .feat-txt .n { font-size: 14px; font-weight: 500; color: var(--accent); }
 .feat-txt h3 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin-top: 12px; }
 .feat-txt p { font-size: 17px; color: var(--muted); margin-top: 14px; max-width: 34ch; }
@@ -294,13 +316,13 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .more-k { font-size: 14px; font-weight: 500; color: var(--accent); margin-top: clamp(32px, 4vw, 48px); }
 .more-desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
 .more-desk.n1 { grid-template-columns: minmax(0, 760px); }
-.more-mob { display: grid; grid-template-columns: repeat(4, minmax(0, 220px)); gap: clamp(16px, 2.4vw, 36px); margin-top: 20px; }
+.more-mob { display: grid; max-width: 1040px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); margin-top: 20px; }
 .more-mob .phone { width: 100%; }
 .cap { font-size: 15px; color: var(--muted); margin-top: 16px; }
 .cover-visual .laptop { max-width: 640px; margin-left: auto; }
 
 /* card click: press + ripple before the page transition */
-.case-card { transition: transform .45s var(--ease); }
+.case-card { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
 .case-card .card-text, .case-card .card-visual > * { transition: transform .5s var(--ease), opacity .35s ease; }
 .case-card.leaving { transform: scale(.985); }
 .case-card.leaving .card-text { transform: translateX(-12px); opacity: .5; }
