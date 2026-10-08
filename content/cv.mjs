@@ -11,7 +11,7 @@ export default {
     labels: { profile: 'Profile', projects: 'Selected projects', experience: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', portfolio: 'Full case studies', view: 'View case' },
     profile: 'Junior UI/UX designer who came to design from working with people. I listen first, structure second — and turn messy briefs into clear flows and calm, usable interfaces in Figma, using AI to move faster and checking every result myself.',
     projects: [
-      ['Parking App', 'Mobile app · 2026', 'A whole map-first parking app, with a prototype that runs on variables.', 'parking-app'],
+      ['Parking App', 'Mobile app · 2026', 'A whole map-first parking app: a Figma prototype and a coded PWA, tested with 4 drivers.', 'parking-app'],
       ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', 'From an overloaded vocational centre site to a clear structure.', 'rc-pto'],
       ['NOVA Sweets', 'B2B landing page · 2026', 'A landing page that names the offer and the buyer in one line.', 'nova-sweets'],
     ],
@@ -40,7 +40,7 @@ export default {
     labels: { profile: 'Про мене', projects: 'Вибрані проєкти', experience: 'Досвід', education: 'Освіта', skills: 'Навички', languages: 'Мови', portfolio: 'Повні кейси', view: 'Дивитись кейс' },
     profile: 'Junior UI/UX дизайнерка, яка прийшла в дизайн з роботи з людьми. Спершу слухаю, потім структурую: перетворюю хаотичні брифи на зрозумілі сценарії й спокійні інтерфейси у Figma, а AI допомагає рухатися швидше.',
     projects: [
-      ['Parking App', 'Мобільний застосунок · 2026', 'Повний застосунок для паркування з прототипом на змінних.', 'parking-app'],
+      ['Parking App', 'Мобільний застосунок · 2026', 'Повний застосунок для паркування: прототип у Figma і PWA в коді, тест з 4 водіями.', 'parking-app'],
       ['РЦ ПТО №1', 'Редизайн сайту · Курсовий проєкт · Реальний замовник · 2026', 'Від перевантаженого сайту центру профтехосвіти до ясної структури.', 'rc-pto'],
       ['NOVA Sweets', 'B2B лендинг · 2026', 'Лендинг, який одним рядком каже, що пропонує і кому.', 'nova-sweets'],
     ],
