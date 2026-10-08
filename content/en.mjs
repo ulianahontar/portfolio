@@ -310,7 +310,7 @@ export default {
       tags: ['Value proposition', 'Visual hierarchy', 'Design iteration'],
       summary: 'A partnership-led landing page for a premium sugar-free confectionery brand.',
       lead: 'A partnership-led landing page for a premium sugar-free confectionery brand — designed, then fully redesigned.',
-      facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, Claude, ChatGPT', year: '2026' },
+      facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, FigJam, Figma Make, Claude, ChatGPT', year: '2026' },
       context: {
         title: 'Not a shop — a partnership.',
         text: 'NOVA Sweets makes sugar-free confectionery from natural ingredients for businesses — corporate gifts, hotel chains and premium cafés. The site’s job is not to sell sweets online, but to start B2B partnerships.',
