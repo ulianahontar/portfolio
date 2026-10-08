@@ -202,7 +202,7 @@ function casePage(L, c, idx) {
     : '';
   const featureBlock = f.laptop
     ? `<div class="feat-rows">${f.items.map((it, i) => `<div class="feat-row${i % 2 ? ' rev' : ''}">${laptop(it[0], it[1])}<div class="feat-txt"><span class="n">0${i + 1}</span><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div></div>`).join('')}</div>${more}`
-    : `<div class="feat-phones">${f.items.map((it) => `<div>${phone(it[0], it[1])}<h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>`;
+    : `<div class="feat-phones">${f.items.map((it) => `<div>${phone(it[0], it[1])}<h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>${f.gallery ? `<div class="more"><h3 class="more-title">${esc(f.gallery.title)}</h3><div class="more-mob gal">${f.gallery.items.map(([im, cap]) => `<div>${phone(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>` : ''}`;
   const dec = t.decisions.items.map((d, i) => `
     <article class="decision">
       <div class="dec-head"><span class="outline-num md" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(d.title)}</h3></div>

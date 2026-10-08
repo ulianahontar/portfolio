@@ -18,7 +18,7 @@ export default [
     num: '01',
     bg: '#141414', fg: '#F4F5F2', muted: '#A3A39C', accent: '#FF8E39', line: '#3A3A3A',
     card: { type: 'phones', images: ['park-map-selected', 'park-map-active', 'park-info'] },
-    cover: { type: 'phones', images: ['park-map-active', 'park-extend'] },
+    cover: { type: 'phones', images: ['park-map-selected', 'park-setup'] },
     prototype: 'https://www.figma.com/proto/ubRnj3EPWL0doV047pcigT/Parking-app-case-study?node-id=115-2980&p=f&viewport=154%2C-1331%2C0.2&t=VWJq0jOKl3OrSl0N-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=123%3A1567&page-id=115%3A2002',
   },
   {
