@@ -104,7 +104,7 @@ export default {
       tags: ['User flows', 'Interactive prototype', 'Usability testing'],
       summary: 'A whole parking app — from first launch to payment, an active session, history and fines.',
       lead: 'A map-first app to find, pay for and control city parking — one service instead of a different app in every city.',
-      facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, FigJam, Figma Make', year: '2026' },
+      facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, FigJam, Figma Make, Claude', year: '2026' },
       context: {
         title: 'Every city, a different parking app.',
         text: 'PARKING is a concept of one mobile app for paid parking across Ukrainian cities. Today every city runs its own service, and smaller cities often can’t afford one. The app brings search, payment and session control into a single map-first product.',
