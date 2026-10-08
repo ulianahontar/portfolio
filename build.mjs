@@ -261,7 +261,7 @@ function casePage(L, c, idx) {
     ${label(`06 · ${u.sec[5]}`)}<h2 class="h2">${esc(t.result.title)}</h2>
     <div class="grid3 result">${t.result.items.map((r) => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div>
     <p class="quote">${esc(t.result.quote)}</p>
-    ${c.prototype ? `<a class="btn dark" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>` : ''}
+    ${c.prototype || c.coded ? `<div class="row protos">${c.prototype ? `<a class="btn dark" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>` : ''}${c.coded ? `<a class="btn light" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>` : ''}</div>${c.coded ? `<p class="proto-note">${esc(u.codedNote)}</p>` : ''}` : ''}
   </div></section>
 
   <section class="sec"><div class="wrap">

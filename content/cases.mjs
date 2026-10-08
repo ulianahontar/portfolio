@@ -20,6 +20,7 @@ export default [
     card: { type: 'phones', images: ['park-map-selected', 'park-map-active', 'park-info'] },
     cover: { type: 'phones', images: ['park-map-selected', 'park-setup'] },
     prototype: 'https://www.figma.com/proto/ubRnj3EPWL0doV047pcigT/Parking-app-case-study?node-id=123-1567&p=f&scaling=scale-down&content-scaling=fixed&starting-point-node-id=123%3A1567&page-id=115%3A2002',
+    coded: 'https://parking-app-orpin.vercel.app/',
   },
   {
     slug: 'rc-pto',

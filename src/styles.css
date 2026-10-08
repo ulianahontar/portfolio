@@ -433,3 +433,5 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 /* very short screens (landscape phones): cards are taller than the screen, so no stacking */
 @media (max-width: 900px) and (max-height: 640px) { .case-card { position: relative; top: auto; } }
 .more-mob.gal { margin-top: 32px; }
+.protos { display: flex; flex-wrap: wrap; gap: 10px; }
+.proto-note { margin-top: 14px; font-size: 14px; color: var(--grey); }
