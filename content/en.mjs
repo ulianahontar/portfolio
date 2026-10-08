@@ -74,7 +74,7 @@ export default {
       ['Structure', ['Information architecture', 'Sitemaps', 'User flows', 'Task flows', 'Navigation', 'Content hierarchy']],
       ['Interface', ['Sketching', 'Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
       ['Systems & collaboration', ['Components & variants', 'Auto Layout', 'Styles', 'UI kits', 'Design rationale', 'Design reviews & feedback', 'Team coordination', 'Presentations']],
-      ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research', 'AI-assisted UX audit', 'Figma Make', 'Claude / ChatGPT', 'Midjourney'], 'accent'],
+      ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research', 'AI-assisted UX audit', 'Figma Make', 'Claude / ChatGPT / Gemini / Grok', 'Midjourney'], 'accent'],
       ['Tools', ['Figma', 'FigJam', 'Figma plugins', 'Notion']],
     ],
     learningLabel: 'Currently learning',
