@@ -448,3 +448,11 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 @media (hover: hover) { .to-top:hover { background: var(--lime); color: var(--ink); transform: translateY(-4px); } }
 .foot-bottom { padding-right: 76px; }
+/* phones: more air at the top of the footer */
+@media (max-width: 600px) {
+  .footer { padding-top: 96px; }
+  .foot-top { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 36px; }
+  .foot-title { margin-bottom: 8px; }
+  .footer .mail { margin-top: 40px; }
+  .foot-bottom { flex-direction: column; gap: 6px; padding-right: 72px; }
+}
