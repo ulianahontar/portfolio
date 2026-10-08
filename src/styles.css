@@ -72,9 +72,9 @@ ul, ol { padding: 0; list-style: none; }
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; border: 1px solid transparent; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .5s ease, background-color .25s ease, color .25s ease, border-color .25s ease; white-space: nowrap; }
 /* buttons: springy lift on hover, white with a black outline while pressed */
 .btn:hover { transform: translateY(-4px); }
-.btn:not(.on-card):hover { background: #FFFFFF; color: #0B0B0B; border-color: transparent; }
-/* white buttons do the opposite: turn black */
-.btn.light:hover { background: var(--ink); color: #FFFFFF; }
+/* hover: every button turns lime; the lime CV button turns white instead */
+.btn:not(.on-card):hover { background: var(--lime); color: #0B0B0B; border-color: transparent; }
+.btn.lime:hover { background: #FFFFFF; }
 .btn .arr { transition: transform .25s var(--ease); }
 .btn:hover .arr { transform: translateX(3px); }
 .btn.dark { background: var(--ink); color: #fff; }
