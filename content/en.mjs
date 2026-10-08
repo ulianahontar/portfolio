@@ -28,7 +28,7 @@ export default {
     notFoundLink: 'Go to my work',
     sec: ['Context', 'Approach', 'Process', 'Key features', 'Key decisions', 'Result', 'Next steps'],
     skipLink: 'Skip to content',
-    footerTitle: 'Have a project in mind?‖ Let’s create something meaningful.',
+    footerTitle: 'Great things start‖ with a hello.',
     footerLabel: 'GET IN TOUCH',
     available: 'AVAILABLE FOR OPPORTUNITIES',
   },
