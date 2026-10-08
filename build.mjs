@@ -65,7 +65,7 @@ function footer(L) {
   const u = L.t.ui;
   const btn = (href, txt, cls = '') => (href ? `<a class="btn ghost-d ${cls}" href="${href}" target="_blank" rel="noopener">${esc(txt)} ${ext}</a>` : '');
   return `<footer class="footer" id="contact"><div class="wrap">
-    ${label(u.nav.contact, 'on-dark')}
+    <div class="foot-top">${label(u.footerLabel, 'on-dark')}<p class="avail"><span class="pulse" aria-hidden="true"></span>${esc(u.available)}</p></div>
     <h2 class="foot-title">${two(u.footerTitle)}</h2>
     <div class="mail"><a href="mailto:${site.email}" class="mail-link">${site.email}</a><button class="copy" type="button" data-copy="${site.email}" data-done="${esc(u.copied)}">${esc(u.copy)}</button></div>
     <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
