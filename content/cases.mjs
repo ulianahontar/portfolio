@@ -19,7 +19,7 @@ export default [
     bg: '#141414', fg: '#F4F5F2', muted: '#A3A39C', accent: '#FF8E39', line: '#3A3A3A',
     card: { type: 'phones', images: ['park-map-selected', 'park-map-active', 'park-info'] },
     cover: { type: 'phones', images: ['park-map-active', 'park-extend'] },
-    prototype: 'https://www.figma.com/proto/k2rPExTPLFzhrsaNRVX4pe/Parking-app-prototype?node-id=1-1010&p=f&viewport=442%2C369%2C0.08&t=8VS2MkdC6xgjI33Z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A996&show-proto-sidebar=1&page-id=0%3A1',
+    prototype: 'https://www.figma.com/proto/k2rPExTPLFzhrsaNRVX4pe/Parking-app-prototype?node-id=1-1010&p=f&viewport=442%2C369%2C0.08&t=8VS2MkdC6xgjI33Z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A996&page-id=0%3A1',
   },
   {
     slug: 'rc-pto',
