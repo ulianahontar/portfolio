@@ -69,8 +69,9 @@ function footer(L) {
     <h2 class="foot-title">${two(u.footerTitle)}</h2>
     <div class="mail"><a href="mailto:${site.email}" class="mail-link">${site.email}</a><button class="copy" type="button" data-copy="${site.email}" data-done="${esc(u.copied)}">${esc(u.copy)}</button></div>
     <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
-    <div class="foot-bottom"><span>© 2026 ${site.name}</span><a href="#top">${esc(u.backToTop)} ↑</a></div>
-  </div></footer>`;
+    <div class="foot-bottom"><span>© 2026 ${site.name}</span><span class="sig">${esc(u.signature)}</span></div>
+  </div></footer>
+  <a class="to-top" href="#top" aria-label="${esc(u.backToTop)}"><span aria-hidden="true">↑</span></a>`;
 }
 
 function layout(L, { title, description, page, path, body, theme = '', head = '' }) {

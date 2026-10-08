@@ -16,6 +16,7 @@ export default {
     copy: 'Copy',
     copied: 'Copied',
     backToTop: 'Back to top',
+    signature: 'DESIGNED WITH INTENTION.',
     scroll: 'Scroll',
     nextCase: 'Next case',
     openPrototype: 'Figma prototype',

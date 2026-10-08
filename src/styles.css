@@ -442,3 +442,9 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: pulse 2s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+.foot-bottom .sig { letter-spacing: .08em; font-weight: 500; color: #9A9A95; }
+/* floating "back to top": appears after the first screen */
+.to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 50; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 20px; text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.18); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), background-color .25s ease, color .25s ease; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+@media (hover: hover) { .to-top:hover { background: var(--lime); color: var(--ink); transform: translateY(-4px); } }
+.foot-bottom { padding-right: 76px; }

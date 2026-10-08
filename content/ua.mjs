@@ -16,6 +16,7 @@ export default {
     copy: 'Копіювати',
     copied: 'Скопійовано',
     backToTop: 'Нагору',
+    signature: 'СТВОРЕНО УСВІДОМЛЕНО.',
     scroll: 'Гортайте',
     nextCase: 'Наступний кейс',
     openPrototype: 'Прототип у Figma',

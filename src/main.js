@@ -210,3 +210,12 @@ if (matchMedia('(hover: none)').matches) {
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   mark();
 }
+
+// Floating "back to top" button: shown once the first screen is scrolled past
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  let q = false;
+  const upd = () => { q = false; toTop.classList.toggle('show', scrollY > innerHeight * 0.9); };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+}
