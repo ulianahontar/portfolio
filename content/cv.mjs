@@ -17,7 +17,7 @@ export default {
     ],
     experience: [
       ['Apr — Sep 2026', 'UI/UX Designer · course projects', 'Projector Institute', ['Designed 3 projects end to end: a mobile app, a website redesign and a B2B landing page', 'Every stage reviewed by a curator and reworked on feedback', 'Worked from a real client brief: group kick-off call and final presentation']],
-      ['2024 — 2026', 'Online Communication & SMM Specialist', 'Independent online projects', ['Talked to users every day and handled their objections', 'Coordinated a team for 9 months: onboarding and quality control']],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Independent online projects', ['Talked to users every day and handled their objections', 'Coordinated a team for 9 months: onboarding and quality control']],
     ],
     education: [
       ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'with honours'],
@@ -46,7 +46,7 @@ export default {
     ],
     experience: [
       ['Квіт — вер 2026', 'UI/UX дизайнерка · курсові проєкти', 'Projector Institute', ['3 проєкти від брифу до прототипу: застосунок, редизайн сайту й B2B лендинг', 'Кожен етап — рев’ю кураторки й доопрацювання', 'Працювала з брифом реального замовника: кік-оф дзвінок і фінальна презентація']],
-      ['2024 — 2026', 'Спеціалістка з онлайн-комунікації та SMM', 'Незалежні онлайн-проєкти', ['Щодня спілкувалася з користувачами й відпрацьовувала заперечення', 'Координувала команду 9 місяців: онбординг і контроль якості']],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Незалежні онлайн-проєкти', ['Щодня спілкувалася з користувачами й відпрацьовувала заперечення', 'Координувала команду 9 місяців: онбординг і контроль якості']],
     ],
     education: [
       ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'з відзнакою'],

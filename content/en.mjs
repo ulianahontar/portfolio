@@ -48,7 +48,7 @@ export default {
     marquee: ['UX audit', 'User flows', 'Information architecture', 'Wireframing', 'UI design', 'Prototyping', 'Usability testing', 'AI prototyping'],
     aboutLabel: 'About',
     aboutTitle: 'From working with people‖ to designing for them.',
-    aboutText: 'Before UI/UX I worked in online communication and SMM — talking to users, handling objections and coordinating a team for nine months. Now I start every project the same way: listen first, structure second.',
+    aboutText: 'Before UI/UX I worked in sales and communication — talking to users, handling objections and coordinating a team for nine months. Now I start every project the same way: listen first, structure second.',
     aboutPills: ['Users', 'first', '→', 'always'],
   },
 
@@ -57,7 +57,7 @@ export default {
     label: 'About',
     headline: 'I came to UI/UX from‖ working with people.',
     story: [
-      'I’m a junior UI/UX designer from Lviv. Before design I worked in online communication and SMM: I talked to users every day, answered their questions and objections, and coordinated a team for nine months.',
+      'I’m a junior UI/UX designer from Lviv. Before design I worked in sales and communication: I talked to users every day, answered their questions and objections, and coordinated a team for nine months.',
       'That taught me to listen first and structure second. In 2026 I turned that habit into a design process at Projector Institute — three projects, each reviewed by a curator and reworked on feedback.',
     ],
     bringLabel: 'What I bring',
@@ -93,7 +93,7 @@ export default {
     timeline: [
       ['Apr — Sep 2026', 'UI/UX Design Beginning', 'Projector Institute · 3 course projects with curator reviews', 'Course', 'Certificate with honours'],
       ['2025 — now', 'Finance, Banking, Insurance & Stock Market', 'Odesa I. I. Mechnikov National University', 'Education'],
-      ['2024 — 2026', 'Online Communication & SMM Specialist', 'Independent online projects · users, content, team coordination', 'Work'],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Independent online projects · users, content, team coordination', 'Work'],
     ],
   },
 
