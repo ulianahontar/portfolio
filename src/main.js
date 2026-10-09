@@ -2,7 +2,7 @@
 try {
   const nav = performance.getEntriesByType('navigation')[0];
   const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
-  const fresh = !fromSite && (!nav || nav.type === 'navigate' || nav.type === 'reload');
+  const fresh = (nav && nav.type === 'reload') || (!fromSite && (!nav || nav.type === 'navigate'));
   if (fresh && !sessionStorage.getItem('scrollRatio')) {
     history.scrollRestoration = 'manual';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -160,8 +160,7 @@ document.querySelectorAll('.hero a[href="#work"]').forEach((a) => a.addEventList
   e.stopPropagation();
   const root = document.documentElement;
   const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-  const to = Math.min(root.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - pad);
-  history.pushState(null, '', '#work');
+  const to = Math.min(root.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - pad - 24);
   if (calm) { root.style.scrollBehavior = 'auto'; scrollTo(0, to); root.style.scrollBehavior = ''; return; }
   const from = scrollY, dist = to - from, dur = Math.min(1600, Math.max(900, Math.abs(dist) * 1.1));
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -193,7 +192,6 @@ document.addEventListener('click', (e) => {
     document.documentElement.style.scrollBehavior = 'auto';
     if (target === document.body) scrollTo(0, 0); else target.scrollIntoView();
     document.documentElement.style.scrollBehavior = '';
-    history.pushState(null, '', u.hash === '#top' ? location.pathname : u.hash);
   };
   if (calm) return jump();
   if (document.startViewTransition) {

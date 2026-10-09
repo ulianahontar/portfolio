@@ -94,7 +94,8 @@ function layout(L, { title, description, page, path, body, theme = '', head = ''
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<script>document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');
+<script>try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&!sessionStorage.getItem('scrollRatio')){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');
 addEventListener('pagereveal',function(){var h=location.hash,t=h.length>1&&document.getElementById(h.slice(1)),r=document.documentElement;if(t){r.style.scrollBehavior='auto';t.scrollIntoView();r.style.scrollBehavior=''}})</script>
 <link rel="stylesheet" href="/styles.css">
 <link rel="expect" href="#contact" blocking="render">
