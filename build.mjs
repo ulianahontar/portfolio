@@ -57,7 +57,7 @@ function nav(L, page, path) {
   return `<header class="nav-wrap"><nav class="nav" aria-label="Main">
     ${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
     <span class="sep" aria-hidden="true"></span>
-    <span class="langs"><span class="lang on" aria-current="true">${L.code}</span><a class="lang" data-lang href="${other.prefix}${path}" hreflang="${other.t.lang}" lang="${other.t.lang}">${other.code}</a></span>
+    <span class="langs${L.prefix ? ' is-ua' : ''}"><span class="lang-thumb" aria-hidden="true"></span>${LANGS.map((x) => x === L ? `<span class="lang on" aria-current="true">${x.code}</span>` : `<a class="lang" data-lang href="${x.prefix}${path}" hreflang="${x.t.lang}" lang="${x.t.lang}">${x.code}</a>`).join('')}</span>
   </nav></header>`;
 }
 
