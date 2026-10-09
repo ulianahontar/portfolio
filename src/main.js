@@ -251,29 +251,3 @@ if (toTop) {
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
-
-// The position is recalculated on scroll too, so the light stays under the cursor while scrolling.
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const blocks = [...document.querySelectorAll('.case-card, .next-card, .cover, .sec.themed, .sec.dark, .footer')].map((el) => {
-    const spot = document.createElement('span');
-    spot.className = 'spot';
-    spot.setAttribute('aria-hidden', 'true');
-    el.classList.add('has-spot');
-    el.prepend(spot);
-    return { el, spot };
-  });
-  let px = -9999, py = -9999, raf = 0;
-  const update = () => {
-    raf = 0;
-    blocks.forEach(({ el, spot }) => {
-      const r = el.getBoundingClientRect();
-      const inside = px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
-      el.classList.toggle('spot-on', inside);
-      if (inside) { spot.style.setProperty('--mx', `${px - r.left}px`); spot.style.setProperty('--my', `${py - r.top}px`); }
-    });
-  };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-  addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; queue(); }, { passive: true });
-  addEventListener('scroll', queue, { passive: true });
-  document.addEventListener('mouseleave', () => { px = py = -9999; queue(); });
-}
