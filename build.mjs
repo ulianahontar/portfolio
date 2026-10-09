@@ -24,7 +24,7 @@ const two = (s) => {
 };
 const nl = (s) => esc(s).replace(/\n/g, '<br>');
 const pills = (arr, cls = '') =>
-  `<div class="pills tale ${cls}" aria-hidden="true">${arr
+  `<div class="pills ${cls}" aria-hidden="true">${arr
     .map((p, i) => `<span class="pill p${i}">${esc(p)}</span>`)
     .join('')}</div><p class="sr-only">${esc(arr.join(' '))}</p>`;
 // section labels: "[02] APPROACH" — small caps, a number in brackets when there is one

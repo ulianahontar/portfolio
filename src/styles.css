@@ -90,20 +90,8 @@ ul, ol { padding: 0; list-style: none; }
 .pill.p1 { background: var(--lime); }
 .pill.p2 { background: var(--ink); color: #fff; }
 .pill.p3 { background: var(--pale); color: #A3A39E; }
-/* pills tell the slogan: scattered chaos calmly settles into a row, the arrow slides in, the result turns solid */
-.pills.tale .pill.p3 { background: var(--ink); color: #fff; }
-.motion .pills.tale:not(.play) .pill.p3 { background: var(--pale); color: #A3A39E; }
-.motion .pills.tale:not(.play) .pill.p0 { transform: translate(-14px, 22px) rotate(-9deg); }
-.motion .pills.tale:not(.play) .pill.p1 { transform: translate(16px, -16px) rotate(8deg); }
-.motion .pills.tale:not(.play) .pill.p2 { transform: translateX(-30px); opacity: 0; }
-.motion .pills.tale.play .pill.p0 { animation: pl-settle0 1s cubic-bezier(.65, 0, .35, 1) .1s both; }
-.motion .pills.tale.play .pill.p1 { animation: pl-settle1 1s cubic-bezier(.65, 0, .35, 1) .1s both; }
-.motion .pills.tale.play .pill.p2 { animation: pl-arrow .7s cubic-bezier(.22, 1, .36, 1) 1s both; }
-.motion .pills.tale.play .pill.p3 { animation: pl-solid .6s ease 1.5s both; }
-@keyframes pl-settle0 { from { transform: translate(-14px, 22px) rotate(-9deg); } to { transform: none; } }
-@keyframes pl-settle1 { from { transform: translate(16px, -16px) rotate(8deg); } to { transform: none; } }
-@keyframes pl-arrow { from { transform: translateX(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes pl-solid { from { background: var(--pale); color: #A3A39E; } to { background: var(--ink); color: #fff; } }
+.pills:hover .pill.p3 { background: var(--ink); color: #fff; }
+.pills:hover .pill.p2 { transform: translateX(4px); }
 .pills.big { justify-content: center; }
 .pills.big .pill { font-size: clamp(24px, 4.4vw, 52px); padding: .4em .95em; }
 
