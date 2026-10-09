@@ -251,3 +251,31 @@ if (toTop) {
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+// Custom cursor: a small dot plus a ring that follows with a soft lag
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
+  const root = document.documentElement;
+  const dot = document.createElement('div'); dot.className = 'cur-dot';
+  const ring = document.createElement('div'); ring.className = 'cur-ring';
+  const lbl = document.createElement('span'); lbl.textContent = document.documentElement.lang === 'uk' ? 'Дивитись' : 'View';
+  ring.appendChild(lbl);
+  document.body.append(ring, dot);
+  let x = -100, y = -100, rx = -100, ry = -100;
+  addEventListener('mousemove', (e) => {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    root.classList.add('cur-on');
+    const t = e.target;
+    root.classList.toggle('cur-view', !!t.closest('.case-card, .next-card'));
+    root.classList.toggle('cur-link', !t.closest('.case-card, .next-card') && !!t.closest('a, button, [data-copy], .scr'));
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
+  addEventListener('mousedown', () => root.classList.add('cur-down'));
+  addEventListener('mouseup', () => root.classList.remove('cur-down'));
+  const loop = () => {
+    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+}

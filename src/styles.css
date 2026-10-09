@@ -482,3 +482,20 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 @media (max-width: 600px) {
   .pills.big.work-pills .pill { font-size: 16px; padding: .5em .85em; }
 }
+
+/* ---------- Custom cursor (mouse / trackpad only) ---------- */
+.cur-dot, .cur-ring { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .3s ease; }
+.cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
+.cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #fff; mix-blend-mode: difference; }
+.cur-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border: 1.5px solid #fff; mix-blend-mode: difference; transition: opacity .3s ease, width .35s cubic-bezier(.34, 1.56, .64, 1), height .35s cubic-bezier(.34, 1.56, .64, 1), margin .35s cubic-bezier(.34, 1.56, .64, 1), background-color .3s ease, border-color .3s ease; }
+.cur-ring span { font-size: 13px; font-weight: 600; color: var(--ink); opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1); white-space: nowrap; }
+/* over links and buttons: the ring grows */
+.cur-link .cur-ring { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(255,255,255,.12); }
+/* over a case card: a lime bubble that says View */
+.cur-view .cur-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--lime); border-color: var(--lime); mix-blend-mode: normal; }
+.cur-view .cur-ring span { opacity: 1; transform: none; }
+.cur-view .cur-dot { opacity: 0; }
+.cur-down .cur-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+@media (hover: hover) and (pointer: fine) {
+  html.cur-on, html.cur-on a, html.cur-on button, html.cur-on [role="button"] { cursor: none; }
+}
