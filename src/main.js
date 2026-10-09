@@ -252,7 +252,6 @@ if (toTop) {
   upd();
 }
 
-// Dark blocks: a soft light follows the mouse (lime, or the case colour on case blocks).
 // The position is recalculated on scroll too, so the light stays under the cursor while scrolling.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const blocks = [...document.querySelectorAll('.case-card, .next-card, .cover, .sec.themed, .sec.dark, .footer')].map((el) => {

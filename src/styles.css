@@ -484,11 +484,3 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 @media (max-width: 600px) {
   .pills.big.work-pills .pill { font-size: 16px; padding: .5em .85em; }
 }
-
-/* ---------- Lime light under the cursor on dark blocks (mouse only) ---------- */
-.has-spot { isolation: isolate; }
-.has-spot:not(.case-card) { position: relative; }
-.spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .6s ease;
-  background: radial-gradient(circle 340px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--spot, var(--lime)) 22%, transparent), color-mix(in srgb, var(--spot, var(--lime)) 7%, transparent) 45%, transparent 75%); }
-.has-spot.spot-on > .spot { opacity: 1; }
-.case-card .spot, .next-card .spot, .cover .spot, .sec.themed .spot { --spot: var(--glow, var(--accent)); }
