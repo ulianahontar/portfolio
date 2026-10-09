@@ -20,7 +20,7 @@ export default {
       ['2024 — 2026', 'Online Communication & SMM Specialist', 'Independent online projects', ['Talked to users every day and handled their objections', 'Coordinated a team for 9 months: onboarding and quality control']],
     ],
     education: [
-      ['2026', 'UI/UX Design Beginning', 'Projector Institute'],
+      ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'with honours'],
       ['2025 — now', 'Finance, Banking, Insurance and Stock Market', 'Odesa I. I. Mechnikov National University'],
     ],
     skills: [
@@ -49,7 +49,7 @@ export default {
       ['2024 — 2026', 'Спеціалістка з онлайн-комунікації та SMM', 'Незалежні онлайн-проєкти', ['Щодня спілкувалася з користувачами й відпрацьовувала заперечення', 'Координувала команду 9 місяців: онбординг і контроль якості']],
     ],
     education: [
-      ['2026', 'UI/UX Design Beginning', 'Projector Institute'],
+      ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'з відзнакою'],
       ['2025 — зараз', 'Фінанси, банківська справа, страхування та фондовий ринок', 'ОНУ ім. І. І. Мечникова'],
     ],
     skills: [

@@ -91,7 +91,7 @@ export default {
     timelineLabel: 'Experience & education',
     timelineTitle: 'Where I’ve been.',
     timeline: [
-      ['Apr — Sep 2026', 'UI/UX Design Beginning', 'Projector Institute · 3 course projects with curator reviews', 'Course'],
+      ['Apr — Sep 2026', 'UI/UX Design Beginning', 'Projector Institute · 3 course projects with curator reviews', 'Course', 'Certificate with honours'],
       ['2025 — now', 'Finance, Banking, Insurance & Stock Market', 'Odesa I. I. Mechnikov National University', 'Education'],
       ['2024 — 2026', 'Online Communication & SMM Specialist', 'Independent online projects · users, content, team coordination', 'Work'],
     ],

@@ -7,6 +7,7 @@ export default {
     telegram: 'https://t.me/hontaarr',
     linkedin: 'https://www.linkedin.com/in/uliana-hontar-466703417',
     cv: '/cv/Uliana-Hontar-CV.pdf',
+    certificate: 'https://prjctr.com/certificate/01KP66F52MKC2CY9DRD7Z6Z0V9',
   },
   url: 'https://hontaarr.vercel.app',
 };

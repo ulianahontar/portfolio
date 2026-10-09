@@ -181,7 +181,7 @@ function about(L) {
   </div></section>
   <section class="sec soft"><div class="wrap">
     ${label(a.timelineLabel)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
-    <ul class="timeline">${a.timeline.map((r) => `<li><span class="when">${esc(r[0])}</span><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p></div><span class="kind">${esc(r[3])}</span></li>`).join('')}</ul>
+    <ul class="timeline">${a.timeline.map((r) => `<li><span class="when">${esc(r[0])}</span><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])} ${ext}</a>` : ''}</div><span class="kind">${esc(r[3])}</span></li>`).join('')}</ul>
   </div></section>
   <section class="sec"><div class="wrap">${pills(L.t.home.aboutPills)}</div></section>`;
   return layout(L, { title: a.title, description: L.t.meta.description, page: 'about', path: '/about/', body });
@@ -289,7 +289,7 @@ function cvPage(key) {
       <span class="cv-num" aria-hidden="true">${k.num}</span><span class="cv-dot" aria-hidden="true"></span>
       <span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></a>`;
   }).join('');
-  const row = (when, title, place, note, list) => `<div class="cv-row"><span class="cv-when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="cv-place">${esc(place)}</p>${note ? `<p class="cv-note">${esc(note)}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  const row = (when, title, place, note, list) => `<div class="cv-row"><span class="cv-when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="cv-place">${place.includes('<a ') ? place : esc(place)}</p>${note ? `<p class="cv-note">${esc(note)}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV — ${site.name}</title><meta name="robots" content="noindex">
@@ -314,7 +314,7 @@ function cvPage(key) {
   <div class="cv-cols">
     <div>
       <section><h2>${esc(c.labels.experience)}</h2>${c.experience.map((e) => row(e[0], e[1], e[2], '', e[3])).join('')}</section>
-      <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[2])).join('')}</section>
+      <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[3] ? `${esc(e[2])} · <a class="cv-hon" href="${site.links.certificate}">${esc(e[3])} ↗</a>` : e[2])).join('')}</section>
     </div>
     <div>
       <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>

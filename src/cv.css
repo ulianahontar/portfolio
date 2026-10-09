@@ -67,3 +67,4 @@ h1 { font-size: 42pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .cv-langs { display: grid; gap: 1.4mm; }
 .cv-langs li { display: flex; justify-content: space-between; font-size: 9.2pt; padding-bottom: 1.4mm; border-bottom: .25mm solid var(--line); }
 .cv-langs b { font-weight: 500; color: var(--grey); }
+.cv-hon { color: #4B6B00; font-weight: 600; }
