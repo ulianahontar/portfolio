@@ -252,19 +252,29 @@ if (toTop) {
   upd();
 }
 
-// Dark blocks: a soft light follows the mouse (lime, or the case colour on case blocks)
+// Dark blocks: a soft light follows the mouse (lime, or the case colour on case blocks).
+// The position is recalculated on scroll too, so the light stays under the cursor while scrolling.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.case-card, .next-card, .cover, .sec.themed, .sec.dark, .footer').forEach((el) => {
+  const blocks = [...document.querySelectorAll('.case-card, .next-card, .cover, .sec.themed, .sec.dark, .footer')].map((el) => {
     const spot = document.createElement('span');
     spot.className = 'spot';
     spot.setAttribute('aria-hidden', 'true');
     el.classList.add('has-spot');
     el.prepend(spot);
-    let raf = 0, mx = 0, my = 0;
-    el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; spot.style.setProperty('--mx', `${mx}px`); spot.style.setProperty('--my', `${my}px`); });
-    }, { passive: true });
+    return { el, spot };
   });
+  let px = -9999, py = -9999, raf = 0;
+  const update = () => {
+    raf = 0;
+    blocks.forEach(({ el, spot }) => {
+      const r = el.getBoundingClientRect();
+      const inside = px >= r.left && px <= r.right && py >= r.top && py <= r.bottom;
+      el.classList.toggle('spot-on', inside);
+      if (inside) { spot.style.setProperty('--mx', `${px - r.left}px`); spot.style.setProperty('--my', `${py - r.top}px`); }
+    });
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; queue(); }, { passive: true });
+  addEventListener('scroll', queue, { passive: true });
+  document.addEventListener('mouseleave', () => { px = py = -9999; queue(); });
 }

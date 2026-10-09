@@ -487,5 +487,5 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .has-spot { position: relative; isolation: isolate; }
 .spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .6s ease;
   background: radial-gradient(circle 340px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--spot, var(--lime)) 22%, transparent), color-mix(in srgb, var(--spot, var(--lime)) 7%, transparent) 45%, transparent 75%); }
-.has-spot:hover > .spot { opacity: 1; }
+.has-spot.spot-on > .spot { opacity: 1; }
 .case-card .spot, .next-card .spot, .cover .spot, .sec.themed .spot { --spot: var(--glow, var(--accent)); }
