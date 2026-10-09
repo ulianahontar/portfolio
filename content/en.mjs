@@ -48,7 +48,7 @@ export default {
     marquee: ['UX audit', 'User flows', 'Information architecture', 'Wireframing', 'UI design', 'Prototyping', 'Usability testing', 'AI prototyping'],
     aboutLabel: 'About',
     aboutTitle: 'From working with people‖ to designing for them.',
-    aboutText: 'Before UI/UX I worked in sales and communication — talking to users, handling objections and coordinating a team for nine months. Now I start every project the same way: listen first, structure second.',
+    aboutText: 'Before UI/UX I worked in sales and communication — talking to clients every day, handling objections and coordinating a team for nine months. Now I start every project the same way: listen first, structure second.',
     aboutPills: ['Users', 'first', '→', 'always'],
   },
 
@@ -57,20 +57,20 @@ export default {
     label: 'About',
     headline: 'I came to UI/UX from‖ working with people.',
     story: [
-      'I’m a junior UI/UX designer from Lviv. Before design I worked in sales and communication: I talked to users every day, answered their questions and objections, and coordinated a team for nine months.',
-      'That taught me to listen first and structure second. In 2026 I turned that habit into a design process at Projector Institute — three projects, each reviewed by a curator and reworked on feedback.',
+      'I’m a junior UI/UX designer from Lviv. Before design I worked in sales and communication: I talked to clients every day, answered their questions and objections, and coordinated a team for nine months.',
+      'That’s where my habit comes from: listen first, structure second. In 2026 I turned it into a design process — three projects, each with reviews and iterations.',
     ],
-    bringLabel: 'What I bring',
+    bringLabel: 'My strengths',
     bringTitle: 'Three things I bring to a team.',
     bring: [
-      ['People first', 'Two years of talking to users and handling objections. I’m used to hearing what people actually need, not what they say first.'],
-      ['Structure from chaos', 'Messy brief in, clear structure out: flows, information architecture and hierarchy come before any visuals.'],
-      ['AI-assisted, human-checked', 'I use AI to research and prototype faster — and check every result myself before it goes into a design.'],
+      ['People first', 'Two years of talking to clients every day and handling objections. So I can hear what people actually need, not just what they say first.'],
+      ['Structure from chaos', 'Messy brief in, clear structure out.'],
+      ['AI helps, I check', 'I use AI to research and prototype faster, but I check every result myself before it goes into a design.'],
     ],
     skillsLabel: 'Skills',
     skillsTitle: 'What I do — honestly.',
     skills: [
-      ['Research & UX', ['Brief analysis', 'Guerrilla usability testing', 'Value proposition', 'Prioritization']],
+      ['Research & UX', ['Brief analysis', 'Quick usability tests', 'Value proposition', 'Prioritization']],
       ['Structure', ['Information architecture', 'Sitemaps', 'User flows', 'Task flows', 'Navigation', 'Content hierarchy']],
       ['Interface', ['Sketching', 'Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
       ['Systems & collaboration', ['Components & variants', 'Auto Layout', 'Styles', 'UI kits', 'Design rationale', 'Design reviews & feedback', 'Team coordination', 'Presentations']],
@@ -93,7 +93,7 @@ export default {
     timeline: [
       ['Apr — Sep 2026', 'UI/UX Design Beginning', 'Projector Institute · 3 course projects with curator reviews', 'Course', 'Certificate with honours'],
       ['2025 — now', 'Finance, Banking, Insurance & Stock Market', 'Odesa I. I. Mechnikov National University', 'Education'],
-      ['2024 — 2026', 'Sales & Communication Specialist', 'Independent online projects · users, content, team coordination', 'Work'],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Online projects · clients, sales, team coordination', 'Work'],
     ],
   },
 
