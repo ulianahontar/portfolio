@@ -23,7 +23,11 @@ const pills = (arr, cls = '') =>
   `<div class="pills ${cls}" aria-hidden="true">${arr
     .map((p, i) => `<span class="pill p${i}">${esc(p)}</span>`)
     .join('')}</div><p class="sr-only">${esc(arr.join(' '))}</p>`;
-const label = (txt, cls = '') => `<p class="label ${cls}"><span class="dot"></span>${esc(txt)}</p>`;
+// section labels: "[02] APPROACH" — small caps, a number in brackets when there is one
+const label = (txt, cls = '') => {
+  const m = String(txt).match(/^(\d+)\s*·\s*(.+)$/);
+  return `<p class="label ${cls}">${m ? `<span class="lb-n">[${esc(m[1])}]</span>` : ''}<span>${esc(m ? m[2] : txt)}</span></p>`;
+};
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
 const ext = '<span class="arr" aria-hidden="true">↗</span>';
 
@@ -140,7 +144,7 @@ function home(L) {
     </div>
   </section>
   <section class="work wrap" id="work">
-    ${label(`${h.workLabel}  (0${cases.length})`)}
+    ${label(`0${cases.length} · ${h.workLabel}`)}
     ${pills(h.pills, 'big work-pills')}
     <div class="cards">${cases.map((c, i) => caseCard(L, c, i)).join('')}</div>
   </section>
