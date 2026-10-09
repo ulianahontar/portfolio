@@ -251,39 +251,3 @@ if (toTop) {
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
-
-// Custom cursor: the "→" pill from the slogans follows the mouse and turns toward where it moves
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
-  const root = document.documentElement;
-  const cur = document.createElement('div'); cur.className = 'cur';
-  const uk = root.lang === 'uk';
-  cur.innerHTML = `<div class="cur-pill"><span class="cur-txt">${uk ? 'Переглянути кейс' : 'View case'}</span><span class="cur-arr">→</span></div>`;
-  document.body.appendChild(cur);
-  const arr = cur.querySelector('.cur-arr');
-  let x = -100, y = -100, cx = -100, cy = -100, ang = 0, lx = 0, ly = 0;
-  addEventListener('mousemove', (e) => {
-    x = e.clientX; y = e.clientY;
-    const dx = x - lx, dy = y - ly; lx = x; ly = y;
-    if (dx * dx + dy * dy > 9) {
-      let target = Math.atan2(dy, dx) * 180 / Math.PI;
-      let diff = ((target - ang + 540) % 360) - 180;   // shortest turn
-      ang += diff * 0.35;
-      arr.style.setProperty('--a', `${ang.toFixed(1)}deg`);
-    }
-    root.classList.add('cur-on');
-    const t = e.target;
-    const view = !!t.closest('.case-card, .next-card');
-    root.classList.toggle('cur-view', view);
-    root.classList.toggle('cur-link', !view && !!t.closest('a, button, [data-copy]'));
-    root.classList.toggle('cur-dark', !!t.closest('.footer, .case-card, .next-card, .cover, .sec.themed, .sec.dark, .marquee, .nav'));
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
-  addEventListener('mousedown', () => root.classList.add('cur-down'));
-  addEventListener('mouseup', () => root.classList.remove('cur-down'));
-  const loop = () => {
-    cx += (x - cx) * 0.35; cy += (y - cy) * 0.35;
-    cur.style.transform = `translate(${cx}px, ${cy}px)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-}

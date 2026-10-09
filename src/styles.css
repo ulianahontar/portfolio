@@ -482,23 +482,3 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 @media (max-width: 600px) {
   .pills.big.work-pills .pill { font-size: 16px; padding: .5em .85em; }
 }
-
-/* ---------- Custom cursor: the arrow pill from the slogans, following the mouse ---------- */
-.cur { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
-.cur-on .cur { opacity: 1; }
-.cur-pill { display: flex; align-items: center; justify-content: center; gap: 8px; height: 26px; min-width: 26px; padding: 0; transform: translate(-50%, -50%); border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9); font-size: 14px; font-weight: 600; white-space: nowrap; transition: height .35s cubic-bezier(.34, 1.56, .64, 1), min-width .35s cubic-bezier(.34, 1.56, .64, 1), padding .35s cubic-bezier(.34, 1.56, .64, 1), background-color .25s ease, color .25s ease, box-shadow .25s ease; }
-.cur-arr { display: block; font-size: 15px; line-height: 1; transform: rotate(var(--a, 0deg)); transition: transform .12s linear; }
-.cur-txt { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .35s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease; }
-/* on dark blocks the pill turns lime */
-.cur-dark .cur-pill { background: var(--lime); color: var(--ink); box-shadow: none; }
-/* over links and buttons: bigger, the arrow points to "open" */
-.cur-link .cur-pill { height: 40px; min-width: 40px; background: var(--ink); color: #fff; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9); }
-.cur-link .cur-arr { transform: rotate(-45deg); transition-duration: .3s; }
-/* over a case card: a lime pill that says View case → */
-.cur-view .cur-pill { height: 48px; padding: 0 20px; background: var(--lime); color: var(--ink); box-shadow: none; }
-.cur-view .cur-txt { max-width: 160px; opacity: 1; }
-.cur-view .cur-arr { transform: none; transition-duration: .3s; }
-.cur-down .cur-pill { transform: translate(-50%, -50%) scale(.85); }
-@media (hover: hover) and (pointer: fine) {
-  html.cur-on, html.cur-on a, html.cur-on button { cursor: none; }
-}
