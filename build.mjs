@@ -5,6 +5,10 @@ import en from './content/en.mjs';
 import ua from './content/ua.mjs';
 import cases, { screens } from './content/cases.mjs';
 import cv, { phone as cvPhone } from './content/cv.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const ver = f => createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8);
+const V = { css: ver('src/styles.css'), js: ver('src/main.js') };
 
 const OUT = 'dist';
 const LANGS = [
@@ -20,7 +24,7 @@ const two = (s) => {
 };
 const nl = (s) => esc(s).replace(/\n/g, '<br>');
 const pills = (arr, cls = '') =>
-  `<div class="pills ${cls}" aria-hidden="true">${arr
+  `<div class="pills tale ${cls}" aria-hidden="true">${arr
     .map((p, i) => `<span class="pill p${i}">${esc(p)}</span>`)
     .join('')}</div><p class="sr-only">${esc(arr.join(' '))}</p>`;
 // section labels: "[02] APPROACH" — small caps, a number in brackets when there is one
@@ -101,9 +105,9 @@ function layout(L, { title, description, page, path, body, theme = '', head = ''
 <script>try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&!sessionStorage.getItem('scrollRatio')){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');
 addEventListener('pagereveal',function(){var h=location.hash,t=h.length>1&&document.getElementById(h.slice(1)),r=document.documentElement;if(t){r.style.scrollBehavior='auto';t.scrollIntoView();r.style.scrollBehavior=''}})</script>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=${V.css}">
 <link rel="expect" href="#contact" blocking="render">
-<script src="/main.js" defer></script>
+<script src="/main.js?v=${V.js}" defer></script>
 </head>
 <body class="${theme}" id="top">
 <a class="skip" href="#main">${esc(L.t.ui.skipLink)}</a>

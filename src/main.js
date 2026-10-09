@@ -251,3 +251,24 @@ if (toTop) {
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+// Pills play the slogan: chaos → arrow → clear result. Once on view, again on hover.
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('motion')) return;
+  const play = el => {
+    if (el.dataset.busy) return;
+    el.dataset.busy = '1';
+    el.classList.remove('play');
+    void el.offsetWidth;
+    el.classList.add('play');
+    setTimeout(() => delete el.dataset.busy, 2100);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => play(e.target), 150); }
+  }), { threshold: .6 });
+  document.querySelectorAll('.pills.tale').forEach(el => {
+    io.observe(el);
+    if (matchMedia('(hover: hover)').matches) el.addEventListener('mouseenter', () => el.classList.contains('play') && play(el));
+  });
+})();
