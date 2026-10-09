@@ -152,6 +152,34 @@ if (document.documentElement.classList.contains('no-vt') && !calm) {
   addEventListener('pageshow', (e) => e.persisted && document.body.classList.remove('leaving-page'));
 }
 
+// "See work" in the hero: a slow, eased scroll down to the work section
+document.querySelectorAll('.hero a[href="#work"]').forEach((a) => a.addEventListener('click', (e) => {
+  const t = document.getElementById('work');
+  if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const root = document.documentElement;
+  const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const to = Math.min(root.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - pad);
+  history.pushState(null, '', '#work');
+  if (calm) { root.style.scrollBehavior = 'auto'; scrollTo(0, to); root.style.scrollBehavior = ''; return; }
+  const from = scrollY, dist = to - from, dur = Math.min(1600, Math.max(900, Math.abs(dist) * 1.1));
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  let start = null, stop = false;
+  const cancel = () => (stop = true);
+  addEventListener('wheel', cancel, { once: true, passive: true });
+  addEventListener('touchstart', cancel, { once: true, passive: true });
+  root.style.scrollBehavior = 'auto';
+  const step = (now) => {
+    if (stop) { root.style.scrollBehavior = ''; return; }
+    start ??= now;
+    const k = Math.min(1, (now - start) / dur);
+    scrollTo(0, from + dist * ease(k));
+    if (k < 1) requestAnimationFrame(step); else root.style.scrollBehavior = '';
+  };
+  requestAnimationFrame(step);
+}));
+
 // In-page links (Work, Contacts, See work, Back to top) use the same fade as moving between pages
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href*="#"]');
