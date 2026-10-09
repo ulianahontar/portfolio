@@ -251,3 +251,20 @@ if (toTop) {
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+// Dark blocks: a soft light follows the mouse (lime, or the case colour on case blocks)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.case-card, .next-card, .cover, .sec.themed, .sec.dark, .footer').forEach((el) => {
+    const spot = document.createElement('span');
+    spot.className = 'spot';
+    spot.setAttribute('aria-hidden', 'true');
+    el.classList.add('has-spot');
+    el.prepend(spot);
+    let raf = 0, mx = 0, my = 0;
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; spot.style.setProperty('--mx', `${mx}px`); spot.style.setProperty('--my', `${my}px`); });
+    }, { passive: true });
+  });
+}
