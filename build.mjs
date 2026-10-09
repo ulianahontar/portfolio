@@ -137,7 +137,7 @@ function home(L) {
       <p class="intro">${two(h.intro)}</p>
       <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
     </div>
-    <div class="hero-foot"><p class="status"><span class="dot green"></span>${esc(h.status)}</p><span class="mute small">${esc(u.scroll)} ↓</span></div>
+    <div class="hero-foot"><span></span><span class="mute small">${esc(u.scroll)} ↓</span></div>
   </section>
   <section class="pills-sec wrap">${pills(h.pills, 'big')}</section>
   <section class="work wrap" id="work">
