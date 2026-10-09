@@ -148,13 +148,13 @@ function home(L) {
     </div>
   </section>
   <section class="work wrap" id="work">
-    ${label(`0${cases.length} · ${h.workLabel}`)}
+    ${label(`01 · ${h.workLabel}`)}
     ${pills(h.pills, 'big work-pills')}
     <div class="cards">${cases.map((c, i) => caseCard(L, c, i)).join('')}</div>
   </section>
   <section class="marquee" aria-label="${esc(h.marquee.join(', '))}"><div class="band"><div class="track">${marq}${marq}</div></div></section>
   <section class="teaser wrap">
-    <div>${label(h.aboutLabel)}<h2 class="h2">${two(h.aboutTitle)}</h2></div>
+    <div>${label(`02 · ${h.aboutLabel}`)}<h2 class="h2">${two(h.aboutTitle)}</h2></div>
     <div class="teaser-text"><p class="lead">${esc(h.aboutText)}</p><a class="btn dark" href="${L.prefix}/about/">${esc(u.moreAbout)} ${arrow}</a></div>
     <div class="teaser-pills">${pills(h.aboutPills)}</div>
   </section>`;
@@ -174,20 +174,20 @@ function about(L) {
     </div>
   </section>
   <section class="sec soft"><div class="wrap">
-    ${label(a.bringLabel)}<h2 class="h2">${esc(a.bringTitle)}</h2>
+    ${label(`01 · ${a.bringLabel}`)}<h2 class="h2">${esc(a.bringTitle)}</h2>
     <div class="grid3">${a.bring.map((b, i) => `<div class="bring"><span class="outline-num sm" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
   </div></section>
   <section class="sec dark"><div class="wrap">
-    ${label(a.skillsLabel, 'on-dark')}<h2 class="h2">${esc(a.skillsTitle)}</h2>
+    ${label(`02 · ${a.skillsLabel}`, 'on-dark')}<h2 class="h2">${esc(a.skillsTitle)}</h2>
     <div class="skills">${a.skills.map(([g, list, acc]) => `<div class="skill-group"><h3 class="${acc ? 'acc' : ''}">${esc(g)}</h3><ul class="chips">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}</div>
     <div class="learning"><h3>${esc(a.learningLabel)}</h3><ul class="chips quiet">${a.learning.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
   </div></section>
   <section class="sec"><div class="wrap">
-    ${label(a.processLabel)}<h2 class="h2">${esc(a.processTitle)}</h2>
+    ${label(`03 · ${a.processLabel}`)}<h2 class="h2">${esc(a.processTitle)}</h2>
     <ol class="steps">${a.process.map((s, i) => `<li><span class="n outline-num st" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
   </div></section>
   <section class="sec soft"><div class="wrap">
-    ${label(a.timelineLabel)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
+    ${label(`04 · ${a.timelineLabel}`)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
     <ul class="timeline">${a.timeline.map((r) => `<li><span class="when">${esc(r[0])}</span><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])} ${ext}</a>` : ''}</div><span class="kind">${esc(r[3])}</span></li>`).join('')}</ul>
   </div></section>
   <section class="sec"><div class="wrap">${pills(L.t.home.aboutPills)}</div></section>`;
