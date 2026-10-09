@@ -466,3 +466,19 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 }
 .timeline .cert { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: #EAF7C9; color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .25s ease; }
 .timeline .cert:hover { background: var(--lime); }
+/* home: compact hero, the work section opens with the slogan pills, first card peeks on the first screen */
+.hero { padding-block: clamp(64px, 8vw, 112px) 0; }
+.work { padding-top: clamp(40px, 5vw, 72px); }
+.pills.big.work-pills { justify-content: flex-start; margin-top: 4px; }
+.pills.big.work-pills .pill { font-size: clamp(22px, 3.2vw, 40px); }
+.work .cards { margin-top: clamp(28px, 3vw, 40px); }
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero { padding-top: 40px; }
+  .hero-row { margin-top: 20px; }
+  .work { padding-top: 32px; }
+  .pills.big.work-pills .pill { font-size: 30px; }
+  .work .cards { margin-top: 24px; }
+}
+@media (max-width: 600px) {
+  .pills.big.work-pills .pill { font-size: 16px; padding: .5em .85em; }
+}

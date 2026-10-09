@@ -77,7 +77,7 @@ if (sections.length && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
     update();
-  }, { rootMargin: '-40% 0px -40% 0px' });
+  }, { rootMargin: '-30% 0px -60% 0px' });
   sections.forEach((s) => io.observe(s));
 }
 
