@@ -154,13 +154,13 @@ if (document.documentElement.classList.contains('no-vt') && !calm) {
 
 // "See work" in the hero: a slow, eased scroll down to the work section
 document.querySelectorAll('.hero a[href="#work"]').forEach((a) => a.addEventListener('click', (e) => {
-  const t = document.getElementById('work');
+  const t = document.querySelector('#work .work-pills') || document.getElementById('work');
   if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   e.stopPropagation();
   const root = document.documentElement;
   const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-  const to = Math.min(root.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - pad - 64);
+  const to = Math.min(root.scrollHeight - innerHeight, t.getBoundingClientRect().top + scrollY - 84);
   if (calm) { root.style.scrollBehavior = 'auto'; scrollTo(0, to); root.style.scrollBehavior = ''; return; }
   const from = scrollY, dist = to - from, dur = Math.min(1600, Math.max(900, Math.abs(dist) * 1.1));
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
