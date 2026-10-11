@@ -65,7 +65,7 @@ export default {
     bringTitle: 'Three things I bring to a team.',
     bring: [
       ['People first', 'Two years of talking to clients every day and handling objections. So I can hear what people actually need, not just what they say first.'],
-      ['Structure from chaos', 'Messy brief in, clear structure out.'],
+      ['Structure from chaos', 'Whatever the starting point — an overloaded menu, a long form, a brief for a whole ecosystem, copy I can’t change — I turn it into clean, structured UI.'],
       ['AI helps, I check', 'I use AI to research and prototype faster, but I check every result myself before it goes into a design.'],
     ],
     skillsLabel: 'Skills',
