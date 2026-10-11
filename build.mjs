@@ -60,7 +60,7 @@ function nav(L, page, path) {
   const link = (key, href, txt) =>
     `<a href="${L.prefix}${href}" class="${page === key ? 'on' : ''}"${page === key ? ' aria-current="page"' : ''}>${esc(txt)}</a>`;
   return `<header class="nav-wrap"><nav class="nav" aria-label="Main">
-    ${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
+    <a class="nav-home" href="/" aria-label="Home">UH</a>${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
   </nav></header>`;
 }
 
