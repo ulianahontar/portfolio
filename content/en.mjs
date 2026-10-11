@@ -69,11 +69,11 @@ export default {
       ['AI helps, I check', 'I use AI to research and prototype faster, but I check every result myself before it goes into a design.'],
     ],
     skillsLabel: 'Skills',
-    skillsTitle: 'What I do — honestly.',
+    skillsTitle: 'What I work with',
     skills: [
       ['Research & UX', ['Brief analysis', 'Audience analysis', 'Competitor analysis', 'Quick usability tests', 'Value proposition', 'Prioritization']],
       ['Structure', ['Information architecture', 'Sitemaps', 'User flows', 'Task flows', 'Navigation', 'Content hierarchy']],
-      ['Interface', ['Sketching', 'Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
+      ['Interface', ['Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
       ['Systems & collaboration', ['Components & variants', 'Auto Layout', 'Styles', 'UI kits', 'Design reviews & feedback', 'Team coordination', 'Presentations']],
       ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research', 'AI-assisted UX audit'], 'accent'],
       ['Tools', ['Figma', 'FigJam', 'Figma Make', 'Figma plugins', 'Claude / ChatGPT', 'Midjourney', 'Notion']],
