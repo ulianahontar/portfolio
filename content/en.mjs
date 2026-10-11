@@ -29,7 +29,7 @@ export default {
     testSec: 'Test',
     sec: ['Context', 'Approach', 'Process', 'Key features', 'Key decisions', 'Result', 'Next steps'],
     skipLink: 'Skip to content',
-    footerTitle: 'Great things start‖ with a hello.',
+    footerTitle: 'Great things start‖ with a hello',
     footerLabel: 'GET IN TOUCH',
     available: 'AVAILABLE FOR OPPORTUNITIES',
   },
@@ -41,14 +41,14 @@ export default {
 
   home: {
     label: 'Junior UI/UX Designer · Lviv, Ukraine',
-    intro: 'I design clear, user-centered digital products —‖ and turn messy briefs into calm, usable interfaces.',
+    intro: 'I design clear, user-centered digital products —‖ and turn messy briefs into calm, usable interfaces',
     status: 'Open to junior UI/UX roles · 2026',
     pills: ['Messy', 'brief', '→', 'clear UI'],
     workLabel: 'Selected work',
-    workTitle: 'Three projects,‖ three different problems.',
+    workTitle: 'Three projects,‖ three different problems',
     marquee: ['UX audit', 'User flows', 'Information architecture', 'Wireframing', 'UI design', 'Prototyping', 'Usability testing', 'AI prototyping'],
     aboutLabel: 'About',
-    aboutTitle: 'From working with people‖ to designing for them.',
+    aboutTitle: 'From working with people‖ to designing for them',
     aboutText: 'Before UI/UX I worked in sales and communication — talking to clients every day, handling objections and coordinating a team for nine months.',
     aboutPills: ['Users', 'first', '→', 'always'],
   },
@@ -56,13 +56,13 @@ export default {
   about: {
     title: 'About — Uliana Hontar',
     label: 'About',
-    headline: 'I came to UI/UX from‖ working with people.',
+    headline: 'I came to UI/UX from‖ working with people',
     story: [
       'I’m a junior UI/UX designer from Lviv. Before design I worked in sales and communication: I talked to clients every day, answered their questions and objections, and coordinated a team for nine months.',
       'That’s where my habit comes from: listen first, structure second. In 2026 I turned it into a design process — three projects, each with reviews and iterations.',
     ],
     bringLabel: 'My strengths',
-    bringTitle: 'Three things I bring to a team.',
+    bringTitle: 'Three things I bring to a team',
     bring: [
       ['People first', 'Two years of talking to clients every day and handling objections. So I can hear what people actually need, not just what they say first.'],
       ['Structure from chaos', 'Whatever the starting point — an overloaded menu, a long form, a brief for a whole ecosystem, copy I can’t change — I turn it into clean, structured UI.'],
@@ -90,7 +90,7 @@ export default {
       ['Prototype & check', 'Clickable prototype in Figma or in code with AI, quick tests with people, reviews, iterations.'],
     ],
     timelineLabel: 'Experience & education',
-    timelineTitle: 'Where I’ve been.',
+    timelineTitle: 'Where I’ve been',
     timeline: [
       ['Apr — Sep 2026', 'UI/UX Design Beginning', 'Projector Institute · 3 course projects with curator reviews', 'Course', 'Certificate with honours'],
       ['2025 — now', 'Finance, Banking, Insurance & Stock Market', 'Odesa I. I. Mechnikov National University', 'Education'],
@@ -206,7 +206,7 @@ export default {
         quote: 'Designing one journey in depth first gave the system its rules — the rest of the app grew out of them.',
       },
       next: {
-        title: 'What I’d do next.',
+        title: 'What I’d do next',
         items: [
           ['Bring the code back to Figma', 'Add what appeared in the coded version to the design file: the Apple Pay–style payment confirmation screen, filters, search results, geo-reminders.'],
           ['Real city data', 'Zones, prices and coverage per city, which the brief left open.'],
@@ -224,7 +224,7 @@ export default {
       lead: 'Redesign of a regional vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
       facts: { role: 'UX/UI Designer', format: 'Course project · Real client', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
       context: {
-        title: 'Everything is there. Nothing can be found.',
+        title: 'Everything is there. Nothing can be found',
         text: 'The centre’s website holds a lot of mandatory, reporting and archive information. Key visitors get lost in a multi-level menu, and even people who know a document is published struggle to find it. The brief came from the centre: a group kick-off call at the start and a presentation of results at the end.',
         cards: [
           ['Goal', 'Applicants quickly find a profession and apply, while mandatory reporting stays accessible.'],
@@ -235,7 +235,7 @@ export default {
         ],
       },
       approach: {
-        title: 'Audit first, interface second.',
+        title: 'Audit first, interface second',
         text: 'My first version polished the old structure. I went back and started again from a UX audit: rethink structure and scenarios — and only then draw a new UI.',
         steps: [
           ['First version', 'A polished copy', 'Home, For applicants, Transparency & documents and two more pages — but an overloaded hero and many identical cards.'],
@@ -244,7 +244,7 @@ export default {
         ],
       },
       process: {
-        title: 'From audit to motion.',
+        title: 'From audit to motion',
         steps: [
           ['UX audit', 'Problems, evidence and impact on each audience'],
           ['Information architecture', '23 top-level items → 7 sections'],
@@ -255,7 +255,7 @@ export default {
         ],
       },
       features: {
-        title: 'Two entrances, one clear action.',
+        title: 'Two entrances, one clear action',
         laptop: true,
         items: [
           ['rc-home', 'A focused home', 'Name → positioning → “Apply” → “Choose a profession”. Two large entrances: applicants and students.'],
@@ -269,7 +269,7 @@ export default {
           mobile: [['rc-m-home', 'Home'], ['rc-m-catalog', 'Catalog'], ['rc-m-filters', 'Filters'], ['rc-m-form', 'Form errors']] },
       },
       decisions: {
-        title: 'Problem → hypothesis →‖ solution → proof.',
+        title: 'Problem → hypothesis →‖ solution → proof',
         items: [
           {
             title: '23 menu items → 7 sections',
@@ -298,7 +298,7 @@ export default {
         ],
       },
       result: {
-        title: 'From an overloaded site to a clear system.',
+        title: 'From an overloaded site to a clear system',
         items: [
           ['A clear structure', '7 sections and one primary action instead of 23 menu items.'],
           ['A shorter path', 'Filtered catalog → profession page → application.'],
@@ -307,7 +307,7 @@ export default {
         quote: 'I stopped polishing my first version and started again from an audit — the structure changed more than the visuals.',
       },
       next: {
-        title: 'What I’d do next.',
+        title: 'What I’d do next',
         items: [
           ['Finish the motion', 'Build the news strip, scroll-reveal and the filter bottom sheet into the prototype.'],
           ['Document the system', 'Usage rules for every component, so the site can grow without me.'],
@@ -325,7 +325,7 @@ export default {
       lead: 'A partnership-led landing page for a premium sugar-free confectionery brand — designed, then fully redesigned.',
       facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, FigJam, Figma Make, Claude, ChatGPT', year: '2026' },
       context: {
-        title: 'Not a shop — a partnership.',
+        title: 'Not a shop — a partnership',
         text: 'NOVA Sweets makes sugar-free confectionery from natural ingredients for businesses — corporate gifts, hotel chains and premium cafés. The site’s job is not to sell sweets online, but to start B2B partnerships.',
         cards: [
           ['Goal', 'Take corporate buyers from a premium product to a sales inquiry.'],
@@ -335,7 +335,7 @@ export default {
         ],
       },
       approach: {
-        title: 'One line to rewrite. Everything else — layout.',
+        title: 'One line to rewrite. Everything else — layout',
         text: 'The brief fixed every line of copy except the value proposition. The hero became the only place to work with words — everything else had to be solved with layout, hierarchy and type.',
         steps: [
           ['Brief', 'Redefining Sweetness. Naturally.', 'On-brand, but it doesn’t say what is offered or to whom.'],
@@ -344,7 +344,7 @@ export default {
         ],
       },
       process: {
-        title: 'Designed, then redesigned.',
+        title: 'Designed, then redesigned',
         steps: [
           ['Brief analysis', 'Business goals, audience, fixed copy'],
           ['Value proposition', 'Three versions of the hero line'],
@@ -355,7 +355,7 @@ export default {
         ],
       },
       features: {
-        title: 'Discover. Explore. Customize. Contact.',
+        title: 'Discover. Explore. Customize. Contact',
         laptop: true,
         items: [
           ['nova-home', 'One offer, one action', 'The hero names the offer; “Become a Partner” is the only button on the first screen.'],
@@ -369,7 +369,7 @@ export default {
           mobile: [['nova-m-top', 'Hero & collections'], ['nova-m-story', 'About & custom gifts'], ['nova-m-contact', 'Contact form'], ['nova-m-menu', 'Menu']] },
       },
       decisions: {
-        title: 'Problem → hypothesis →‖ solution → proof.',
+        title: 'Problem → hypothesis →‖ solution → proof',
         items: [
           {
             title: 'A headline that names the offer',
@@ -398,7 +398,7 @@ export default {
         ],
       },
       result: {
-        title: 'A page that leads to one action.',
+        title: 'A page that leads to one action',
         items: [
           ['A clear offer', 'The rewritten headline names what is sold and to whom.'],
           ['One path down', 'Offer → products → story → customization → trust → form.'],
@@ -407,7 +407,7 @@ export default {
         quote: 'When the words are fixed, layout does the talking: scale, order and space carried the message.',
       },
       next: {
-        title: 'What I’d do next.',
+        title: 'What I’d do next',
         items: [
           ['Form states', 'Design focus, error and success states for the inquiry form.'],
           ['Keyboard & focus', 'Take accessibility beyond contrast: focus order and visible focus.'],
