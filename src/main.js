@@ -35,19 +35,6 @@ document.addEventListener('click', async (e) => {
   setTimeout(() => (btn.textContent = label), 1800);
 });
 
-// Language switch keeps the reader at the same place on the page
-document.querySelectorAll('[data-lang]').forEach((a) => {
-  a.addEventListener('click', (e) => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    try { sessionStorage.setItem('scrollRatio', String(max > 0 ? scrollY / max : 0)); } catch {}
-    // let the thumb slide to the new language before the page changes
-    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    e.preventDefault();
-    a.closest('.langs').classList.add('go');
-    setTimeout(() => (location.href = a.href), 380);
-  });
-});
-addEventListener('pageshow', (e) => { if (e.persisted) document.querySelectorAll('.langs.go').forEach((l) => l.classList.remove('go')); });
 try {
   const r = sessionStorage.getItem('scrollRatio');
   if (r !== null) {

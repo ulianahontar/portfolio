@@ -2,7 +2,6 @@
 import { mkdir, writeFile, cp, rm, readFile } from 'node:fs/promises';
 import site from './content/site.mjs';
 import en from './content/en.mjs';
-import ua from './content/ua.mjs';
 import cases, { screens } from './content/cases.mjs';
 import cv, { phone as cvPhone } from './content/cv.mjs';
 import { createHash } from 'node:crypto';
@@ -13,7 +12,6 @@ const V = { css: ver('src/styles.css'), js: ver('src/main.js') };
 const OUT = 'dist';
 const LANGS = [
   { t: en, prefix: '', code: 'EN' },
-  { t: ua, prefix: '/ua', code: 'UA' },
 ];
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -59,13 +57,10 @@ function visual(v, title) {
 
 function nav(L, page, path) {
   const n = L.t.ui.nav;
-  const other = LANGS.find((x) => x !== L);
   const link = (key, href, txt) =>
     `<a href="${L.prefix}${href}" class="${page === key ? 'on' : ''}"${page === key ? ' aria-current="page"' : ''}>${esc(txt)}</a>`;
   return `<header class="nav-wrap"><nav class="nav" aria-label="Main">
     ${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
-    <span class="sep" aria-hidden="true"></span>
-    <span class="langs${L.prefix ? ' is-ua' : ''}"><span class="lang-thumb" aria-hidden="true"></span>${LANGS.map((x) => x === L ? `<span class="lang on" aria-current="true">${x.code}</span>` : `<a class="lang" data-lang href="${x.prefix}${path}" hreflang="${x.t.lang}" lang="${x.t.lang}">${x.code}</a>`).join('')}</span>
   </nav></header>`;
 }
 
@@ -76,14 +71,13 @@ function footer(L) {
     <div class="foot-top">${label(u.footerLabel, 'on-dark')}<p class="avail"><span class="pulse" aria-hidden="true"></span>${esc(u.available)}</p></div>
     <h2 class="foot-title">${two(u.footerTitle)}</h2>
     <div class="mail"><a href="mailto:${site.email}" class="mail-link">${site.email}</a><button class="copy" type="button" data-copy="${site.email}" data-done="${esc(u.copied)}">${esc(u.copy)}</button></div>
-    <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
+    <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
     <div class="foot-bottom"><span>© 2026 ${site.name}</span><span class="sig">${esc(u.signature)}</span></div>
   </div></footer>
   <a class="to-top" href="#top" aria-label="${esc(u.backToTop)}"><span aria-hidden="true">↑</span></a>`;
 }
 
 function layout(L, { title, description, page, path, body, theme = '', head = '' }) {
-  const other = LANGS.find((x) => x !== L);
   return `<!doctype html>
 <html lang="${L.t.lang}">
 <head>
@@ -96,8 +90,6 @@ function layout(L, { title, description, page, path, body, theme = '', head = ''
 <meta property="og:type" content="website">
 <meta property="og:image" content="${site.url}/img/og.png">
 <meta name="theme-color" content="#EDEDEB">
-<link rel="alternate" hreflang="${L.t.lang}" href="${site.url}${L.prefix}${path}">
-<link rel="alternate" hreflang="${other.t.lang}" href="${site.url}${other.prefix}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +136,7 @@ function home(L) {
     <h1 class="name">${site.name}</h1>
     <div class="hero-row">
       <p class="intro">${two(h.intro)}</p>
-      <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
+      <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
     </div>
   </section>
   <section class="work wrap" id="work">
@@ -169,7 +161,7 @@ function about(L) {
     <h1 class="h1">${two(a.headline)}</h1>
     <div class="about-row">
       <div class="story">${a.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      <div class="row"><a class="btn dark" href="/cv/${L.prefix ? cv.ua.file : cv.en.file}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
+      <div class="row"><a class="btn dark" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
     </div>
   </section>
   <section class="sec soft"><div class="wrap">
@@ -360,7 +352,6 @@ for (const L of LANGS) {
   for (const [i, c] of cases.entries()) await out(`${L.prefix}/work/${c.slug}/`, casePage(L, c, i));
 }
 await out('/cv/', cvPage('en'));
-await out('/ua/cv/', cvPage('ua'));
 await cp('src/cv.css', `${OUT}/cv.css`);
 await writeFile(`${OUT}/404.html`, notFound(LANGS[0]));
 console.log('Built', (await readFile(`${OUT}/index.html`, 'utf8')).length, 'bytes home');

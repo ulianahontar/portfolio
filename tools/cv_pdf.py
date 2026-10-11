@@ -12,7 +12,7 @@ port = srv.server_address[1]
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page()
-    for path, name in [('/cv/', 'Uliana-Hontar-CV.pdf'), ('/ua/cv/', 'Uliana-Hontar-CV-UA.pdf')]:
+    for path, name in [('/cv/', 'Uliana-Hontar-CV.pdf')]:
         pg.goto(f'http://127.0.0.1:{port}{path}', wait_until='networkidle')
         pg.wait_for_timeout(800)
         over = pg.evaluate("(() => { const s = document.querySelector('.sheet'); return s.scrollHeight - s.clientHeight; })()")

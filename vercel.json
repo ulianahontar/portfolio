@@ -2,5 +2,22 @@
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "installCommand": "echo no dependencies",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/ua",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ua/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/cv/Uliana-Hontar-CV-UA.pdf",
+      "destination": "/cv/Uliana-Hontar-CV.pdf",
+      "permanent": false
+    }
+  ]
 }
