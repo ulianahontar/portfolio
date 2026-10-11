@@ -81,7 +81,7 @@ export default {
     learningLabel: 'Currently learning',
     learning: ['Variables & tokens', 'Interface states', 'WCAG & contrast', 'UX writing', 'Card sorting', 'Design rationale'],
     processLabel: 'How I work',
-    processTitle: 'Five steps, every project.',
+    processTitle: 'What happens in every project',
     process: [
       ['Understand the brief', 'Goal, audience, constraints — and what already exists.'],
       ['Map the flows', 'User flows and information architecture before any screen, in FigJam.'],
