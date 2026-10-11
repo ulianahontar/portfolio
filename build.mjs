@@ -215,7 +215,7 @@ function casePage(L, c, idx) {
       <div class="dec-head"><span class="outline-num md" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(d.title)}</h3></div>
       <dl class="dec-body">
         <div><dt>${esc(u.problem)}</dt><dd>${esc(d.problem)}</dd></div>
-        <div><dt>${esc(u.hypothesis)}</dt><dd>${esc(d.hypothesis)}</dd></div>
+        ${d.feedback ? `<div><dt>${esc(u.feedback)}</dt><dd>${esc(d.feedback)}</dd></div>` : `<div><dt>${esc(u.hypothesis)}</dt><dd>${esc(d.hypothesis)}</dd></div>`}
         <div><dt>${esc(u.solution)}</dt><dd>${esc(d.solution)}</dd></div>
         <div class="proof ${d.validated ? 'yes' : 'no'}"><dt>${esc(u.proof)}</dt><dd>${esc(d.proof)}</dd></div>
       </dl>
