@@ -9,7 +9,7 @@ export default {
     location: 'Lviv, Ukraine',
     pills: ['Messy', 'brief', '→', 'clear UI'],
     labels: { profile: 'Profile', projects: 'Selected projects', experience: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', portfolio: 'Full case studies', view: 'View case' },
-    profile: 'Junior UI/UX designer who came to design from working with people. I listen first, structure second — and turn messy briefs into clear flows and calm, usable interfaces in Figma, using AI to move faster and checking every result myself.',
+    profile: 'Junior UI/UX designer who came to design from working with people. I turn messy briefs into clear flows and interfaces in Figma, using AI to move faster and checking every result myself.',
     projects: [
       ['Parking App', 'Mobile app · 2026', 'A parking app: from 60+ wireframes to paying from one screen. Usability test with 4 drivers. My own Figma prototype; the variables version and the coded PWA built with AI.', 'parking-app'],
       ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', 'Redesign of a vocational centre website: from 23 menu items to 7 sections and a filterable profession catalog. UX audit done with AI; the structure decisions are mine.', 'rc-pto'],
@@ -17,7 +17,7 @@ export default {
     ],
     experience: [
       ['Apr — Sep 2026', 'UI/UX Designer · course projects', 'Projector Institute', ['Designed 3 projects end to end: a mobile app, a website redesign and a B2B landing page', 'Every stage reviewed by a curator and reworked on feedback', 'Worked from a real client brief: group kick-off call and final presentation']],
-      ['2024 — 2026', 'Sales & Communication Specialist', 'Independent online projects', ['Talked to users every day and handled their objections', 'Coordinated a team for 9 months: onboarding and quality control']],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Independent online projects', ['Talked to clients every day and handled their objections', 'Coordinated a team for 9 months: onboarding and quality control']],
     ],
     education: [
       ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'with honours'],
@@ -38,7 +38,7 @@ export default {
     location: 'Львів, Україна',
     pills: ['Messy', 'brief', '→', 'clear UI'],
     labels: { profile: 'Про мене', projects: 'Вибрані проєкти', experience: 'Досвід', education: 'Освіта', skills: 'Навички', languages: 'Мови', portfolio: 'Повні кейси', view: 'Дивитись кейс' },
-    profile: 'Junior UI/UX дизайнерка, яка прийшла в дизайн з роботи з людьми. Спершу слухаю, потім структурую: перетворюю хаотичні брифи на зрозумілі сценарії й спокійні інтерфейси у Figma, а AI допомагає рухатися швидше.',
+    profile: 'Junior UI/UX дизайнерка, яка прийшла в дизайн з роботи з людьми. Перетворюю хаотичні брифи на зрозумілі сценарії й інтерфейси у Figma. AI допомагає мені рухатися швидше, а кожен результат я перевіряю сама.',
     projects: [
       ['Parking App', 'Мобільний застосунок · 2026', 'Застосунок для паркування: від 60+ вайрфреймів до оплати з одного екрана. Тест з 4 водіями. Прототип у Figma мій, версія на змінних і PWA в коді — з AI.', 'parking-app'],
       ['РЦ ПТО №1', 'Редизайн сайту · Курсовий проєкт · Реальний замовник · 2026', 'Редизайн сайту центру профтехосвіти: з 23 пунктів меню до 7 розділів і каталогу професій з фільтрами. UX-аудит з допомогою AI, рішення щодо структури мої.', 'rc-pto'],
@@ -46,7 +46,7 @@ export default {
     ],
     experience: [
       ['Квіт — вер 2026', 'UI/UX дизайнерка · курсові проєкти', 'Projector Institute', ['3 проєкти від брифу до прототипу: застосунок, редизайн сайту й B2B лендинг', 'Кожен етап — рев’ю кураторки й доопрацювання', 'Працювала з брифом реального замовника: кік-оф дзвінок і фінальна презентація']],
-      ['2024 — 2026', 'Sales & Communication Specialist', 'Незалежні онлайн-проєкти', ['Щодня спілкувалася з користувачами й відпрацьовувала заперечення', 'Координувала команду 9 місяців: онбординг і контроль якості']],
+      ['2024 — 2026', 'Sales & Communication Specialist', 'Незалежні онлайн-проєкти', ['Щодня спілкувалася з клієнтами й відпрацьовувала заперечення', 'Координувала команду 9 місяців: онбординг і контроль якості']],
     ],
     education: [
       ['2026', 'UI/UX Design Beginning', 'Projector Institute', 'з відзнакою'],
