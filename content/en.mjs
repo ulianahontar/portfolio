@@ -298,7 +298,7 @@ export default {
         ],
       },
       result: {
-        title: 'What changed',
+        title: 'Built around finding a profession and applying',
         items: [
           ['A clear structure', '7 sections and one primary action instead of 23 menu items.'],
           ['A shorter path', 'Filtered catalog → profession page → application.'],
