@@ -85,9 +85,9 @@ export default {
     process: [
       ['Understand the brief', 'Goal, audience, constraints — and what already exists.'],
       ['Map the flows', 'User flows and information architecture before any screen, in FigJam.'],
-      ['Structure', 'Grayscale wireframes fix hierarchy and the main action on each screen.'],
+      ['Wireframe the screens', 'Grayscale wireframes fix hierarchy and the main action on each screen.'],
       ['Design the system', 'Visual direction, UI and components that hold the product together.'],
-      ['Prototype & check', 'A clickable prototype, quick tests with people, review, iterate.'],
+      ['Prototype & check', 'Clickable prototype in Figma or in code with AI, quick tests with people, reviews, iterations.'],
     ],
     timelineLabel: 'Experience & education',
     timelineTitle: 'Where I’ve been.',
