@@ -51,7 +51,7 @@ h1 { font-size: 42pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .cv-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10mm; flex: 1; }
 .cv-cols section + section { margin-top: 6mm; }
 .cv-row { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; padding-top: 3mm; border-top: .25mm solid var(--line); }
-.cv-row + .cv-row { margin-top: 3.4mm; }
+.cv-row + .cv-row { margin-top: 3.2mm; }
 .cv-when { font-size: 8.2pt; font-weight: 500; color: var(--grey); padding-top: .6mm; }
 .cv-row h3 { font-size: 10.2pt; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
 .cv-place { font-size: 8.6pt; color: var(--grey); margin-top: .8mm; }

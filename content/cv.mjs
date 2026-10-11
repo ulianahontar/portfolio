@@ -11,8 +11,8 @@ export default {
     labels: { profile: 'Profile', projects: 'Selected projects', experience: 'Experience', education: 'Education', skills: 'Skills', languages: 'Languages', portfolio: 'Full case studies', view: 'View case' },
     profile: 'Junior UI/UX designer who came to design from working with people. I listen first, structure second — and turn messy briefs into clear flows and calm, usable interfaces in Figma, using AI to move faster and checking every result myself.',
     projects: [
-      ['Parking App', 'Mobile app · 2026', 'A parking app. 60+ wireframes during the course. My own Figma prototype; the variables version and the coded PWA built with AI. Tested with 4 drivers on the code, two also tried Figma.', 'parking-app'],
-      ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', 'From an overloaded vocational centre site to a clear structure. UX audit done with AI; the structure decisions are mine.', 'rc-pto'],
+      ['Parking App', 'Mobile app · 2026', 'A parking app: from 60+ wireframes to paying from one screen. Usability test with 4 drivers. My own Figma prototype; the variables version and the coded PWA built with AI.', 'parking-app'],
+      ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', 'Redesign of a vocational centre website: from 23 menu items to 7 sections and a filterable profession catalog. UX audit done with AI; the structure decisions are mine.', 'rc-pto'],
       ['NOVA Sweets', 'B2B landing page · 2026', 'A landing page that names the offer and the buyer in one line.', 'nova-sweets'],
     ],
     experience: [
@@ -40,8 +40,8 @@ export default {
     labels: { profile: 'Про мене', projects: 'Вибрані проєкти', experience: 'Досвід', education: 'Освіта', skills: 'Навички', languages: 'Мови', portfolio: 'Повні кейси', view: 'Дивитись кейс' },
     profile: 'Junior UI/UX дизайнерка, яка прийшла в дизайн з роботи з людьми. Спершу слухаю, потім структурую: перетворюю хаотичні брифи на зрозумілі сценарії й спокійні інтерфейси у Figma, а AI допомагає рухатися швидше.',
     projects: [
-      ['Parking App', 'Мобільний застосунок · 2026', 'Застосунок для паркування. 60+ вайрфреймів під час курсової. Прототип у Figma мій, версія на змінних і PWA в коді — з AI. Тест з 4 водіями на коді, двоє також пробували Figma.', 'parking-app'],
-      ['РЦ ПТО №1', 'Редизайн сайту · Курсовий проєкт · Реальний замовник · 2026', 'Від перевантаженого сайту центру профтехосвіти до ясної структури. UX-аудит з допомогою AI, рішення щодо структури мої.', 'rc-pto'],
+      ['Parking App', 'Мобільний застосунок · 2026', 'Застосунок для паркування: від 60+ вайрфреймів до оплати з одного екрана. Тест з 4 водіями. Прототип у Figma мій, версія на змінних і PWA в коді — з AI.', 'parking-app'],
+      ['РЦ ПТО №1', 'Редизайн сайту · Курсовий проєкт · Реальний замовник · 2026', 'Редизайн сайту центру профтехосвіти: з 23 пунктів меню до 7 розділів і каталогу професій з фільтрами. UX-аудит з допомогою AI, рішення щодо структури мої.', 'rc-pto'],
       ['NOVA Sweets', 'B2B лендинг · 2026', 'Лендинг, який одним рядком каже, що пропонує і кому.', 'nova-sweets'],
     ],
     experience: [
