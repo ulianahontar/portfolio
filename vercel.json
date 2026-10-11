@@ -10,8 +10,8 @@
       "permanent": false
     },
     {
-      "source": "/ua/:path*",
-      "destination": "/:path*",
+      "source": "/ua/(.*)",
+      "destination": "/$1",
       "permanent": false
     },
     {
