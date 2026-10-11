@@ -156,7 +156,6 @@ function home(L) {
   <section class="teaser wrap">
     <div>${label(`02 · ${h.aboutLabel}`)}<h2 class="h2">${two(h.aboutTitle)}</h2></div>
     <div class="teaser-text"><p class="lead">${esc(h.aboutText)}</p><a class="btn dark" href="${L.prefix}/about/">${esc(u.moreAbout)} ${arrow}</a></div>
-    <div class="teaser-pills">${pills(h.aboutPills)}</div>
   </section>`;
   return layout(L, { title: L.t.meta.title, description: L.t.meta.description, page: 'home', path: '/', body });
 }
@@ -262,7 +261,11 @@ function casePage(L, c, idx) {
 
   <section class="sec"><div class="wrap">
     ${label(`05 · ${u.sec[4]}`)}<h2 class="h2">${two(t.decisions.title)}</h2>
-    <div class="decisions">${dec}</div>
+    <div class="decisions">${dec}${t.finding ? `
+    <article class="decision finding">
+      <div class="dec-head"><h3>${esc(t.finding.title)}</h3></div>
+      <dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+    </article>` : ''}</div>
   </div></section>
 
   <section class="sec soft"><div class="wrap">

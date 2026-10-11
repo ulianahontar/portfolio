@@ -304,6 +304,7 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .proof { border-radius: 12px; padding: 14px 16px; margin-inline: -16px; }
 .proof { background: #EAF7C9; }
 .proof dt { color: #4B6B00; }
+.finding .dec-head h3 { margin-top: 0; }
 /* proof and next-case cards tilt a little under the cursor */
 /* next-case card: tilts and glows in the case's accent colour */
 .next-card { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), box-shadow .6s ease; }

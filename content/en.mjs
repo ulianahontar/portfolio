@@ -48,7 +48,7 @@ export default {
     marquee: ['UX audit', 'User flows', 'Information architecture', 'Wireframing', 'UI design', 'Prototyping', 'Usability testing', 'AI prototyping'],
     aboutLabel: 'About',
     aboutTitle: 'From working with people‖ to designing for them.',
-    aboutText: 'Before UI/UX I worked in sales and communication — talking to clients every day, handling objections and coordinating a team for nine months. Now I start every project the same way: listen first, structure second.',
+    aboutText: 'Before UI/UX I worked in sales and communication — talking to clients every day, handling objections and coordinating a team for nine months.',
     aboutPills: ['Users', 'first', '→', 'always'],
   },
 
