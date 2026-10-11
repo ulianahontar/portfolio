@@ -26,6 +26,7 @@ export default {
     problem: 'Problem', hypothesis: 'Hypothesis', solution: 'Solution', proof: 'Proof', feedback: 'Curator feedback',
     notFound: 'This page doesn’t exist.',
     notFoundLink: 'Go to my work',
+    testSec: 'Test',
     sec: ['Context', 'Approach', 'Process', 'Key features', 'Key decisions', 'Result', 'Next steps'],
     skipLink: 'Skip to content',
     footerTitle: 'Great things start‖ with a hello.',

@@ -261,22 +261,26 @@ function casePage(L, c, idx) {
 
   <section class="sec"><div class="wrap">
     ${label(`05 · ${u.sec[4]}`)}<h2 class="h2">${two(t.decisions.title)}</h2>
-    <div class="decisions">${dec}${t.finding ? `
-    <article class="decision finding">
-      <div class="dec-head"><h3>${esc(t.finding.title)}</h3></div>
-      <dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
-    </article>` : ''}</div>
+    <div class="decisions">${dec}</div>
   </div></section>
 
+${t.finding ? `
+  <section class="sec"><div class="wrap">
+    ${label(`06 · ${u.testSec}`)}<h2 class="h2">${esc(t.finding.title)}</h2>
+    <div class="decisions"><article class="decision finding">
+      <dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+    </article></div>
+  </div></section>` : ''}
+
   <section class="sec soft"><div class="wrap">
-    ${label(`06 · ${u.sec[5]}`)}<h2 class="h2">${esc(t.result.title)}</h2>
+    ${label(`${t.finding ? '07' : '06'} · ${u.sec[5]}`)}<h2 class="h2">${esc(t.result.title)}</h2>
     <div class="grid3 result">${t.result.items.map((r) => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div>
     <p class="quote">${esc(t.result.quote)}</p>
     ${c.prototype || c.coded ? `<div class="row protos">${c.prototype ? `<a class="btn dark" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>` : ''}${c.coded ? `<a class="btn light" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>` : ''}</div>${c.coded ? `<p class="proto-note">${esc(u.codedNote)}</p>` : ''}` : ''}
   </div></section>
 
   <section class="sec"><div class="wrap">
-    ${label(`07 · ${u.sec[6]}`)}<h2 class="h2">${esc(t.next.title)}</h2>
+    ${label(`${t.finding ? '08' : '07'} · ${u.sec[6]}`)}<h2 class="h2">${esc(t.next.title)}</h2>
     <ol class="grid3 nexts">${t.next.items.map((r, i) => `<li><span class="n">0${i + 1}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('')}</ol>
   </div></section>
 
