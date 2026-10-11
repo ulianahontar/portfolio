@@ -224,7 +224,7 @@ export default {
       lead: 'Redesign of a regional vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
       facts: { role: 'UX/UI Designer', format: 'Course project · Real client', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
       context: {
-        title: 'Everything is there. Nothing can be found',
+        title: 'The information is there, but hard to find',
         text: 'The centre’s website holds a lot of mandatory, reporting and archive information. Key visitors get lost in a multi-level menu, and even people who know a document is published struggle to find it. The brief came from the centre: a group kick-off call at the start and a presentation of results at the end.',
         cards: [
           ['Goal', 'Applicants quickly find a profession and apply, while mandatory reporting stays accessible.'],
@@ -235,11 +235,11 @@ export default {
         ],
       },
       approach: {
-        title: 'Audit first, interface second',
+        title: 'A first redesign, then an audit',
         text: 'My first version polished the old structure. I went back and started again from a UX audit: rethink structure and scenarios — and only then draw a new UI.',
         steps: [
           ['First version', 'A polished copy', 'Home, For applicants, Transparency & documents and two more pages — but an overloaded hero and many identical cards.'],
-          ['UX audit', 'Problem → evidence', 'Navigation, professions, admission info and documents — each with evidence and impact.'],
+          ['UX audit', 'Problems with evidence', 'Navigation, professions, admission info and documents — each with evidence and impact.'],
           ['Redesign', 'A clear system', '7 sections, one primary action, a profession catalog and direct links to documents.'],
         ],
       },
@@ -255,7 +255,7 @@ export default {
         ],
       },
       features: {
-        title: 'Two entrances, one clear action',
+        title: '“Apply” is always one click away',
         laptop: true,
         items: [
           ['rc-home', 'A focused home', 'Name → positioning → “Apply” → “Choose a profession”. Two large entrances: applicants and students.'],
@@ -269,10 +269,10 @@ export default {
           mobile: [['rc-m-home', 'Home'], ['rc-m-catalog', 'Catalog'], ['rc-m-filters', 'Filters'], ['rc-m-form', 'Form errors']] },
       },
       decisions: {
-        title: 'Problem → hypothesis →‖ solution → proof',
+        title: 'Three decisions to make information easy to find',
         items: [
           {
-            title: '23 menu items → 7 sections',
+            title: 'From 23 menu items to 7 sections',
             problem: '23 top-level items, including COVID-19, Office 365 and an internal portal. Applicants don’t see the main path.',
             hypothesis: 'If the menu keeps only what main audiences look for, the admission path becomes visible.',
             solution: '7 sections and a persistent “Apply” button. Secondary items moved out of the top level, duplicates merged.',
@@ -298,13 +298,13 @@ export default {
         ],
       },
       result: {
-        title: 'From an overloaded site to a clear system',
+        title: 'What changed',
         items: [
           ['A clear structure', '7 sections and one primary action instead of 23 menu items.'],
           ['A shorter path', 'Filtered catalog → profession page → application.'],
           ['Works on a phone', 'Key scenarios at 393 px, built as a design system.'],
         ],
-        quote: 'I stopped polishing my first version and started again from an audit — the structure changed more than the visuals.',
+        quote: 'I stopped polishing my first version and started again from an audit.',
       },
       next: {
         title: 'What I’d do next',
