@@ -325,17 +325,18 @@ export default {
       lead: 'A partnership-led landing page for a premium sugar-free confectionery brand — designed, then fully redesigned.',
       facts: { role: 'UI/UX Designer', format: 'Course project · Projector', tools: 'Figma, FigJam, Figma Make, Claude, ChatGPT', year: '2026' },
       context: {
-        title: 'Not a shop — a partnership',
+        title: 'The goal is a partnership, not a sale',
         text: 'NOVA Sweets makes sugar-free confectionery from natural ingredients for businesses — corporate gifts, hotel chains and premium cafés. The site’s job is not to sell sweets online, but to start B2B partnerships.',
         cards: [
           ['Goal', 'Take corporate buyers from a premium product to a sales inquiry.'],
           ['Audience', 'Corporate buyers, HoReCa managers and gift curators, 30–50, in Europe and the USA.'],
           ['Doubts', 'Low quality or artificial taste, unreliable suppliers for bulk orders, a gift that lands badly.'],
           ['Constraints', 'All copy was fixed by the brief except the value proposition. No user testing.'],
+          ['Role of AI', 'I used AI for parts of the work: ChatGPT to generate images, Figma Make to check the clickable flow, Claude for an interactive prototype with animations. The design for desktop and mobile, the structure and the hierarchy are mine.'],
         ],
       },
       approach: {
-        title: 'One line to rewrite. Everything else — layout',
+        title: 'Fixed copy, so the work was in the layout',
         text: 'The brief fixed every line of copy except the value proposition. The hero became the only place to work with words — everything else had to be solved with layout, hierarchy and type.',
         steps: [
           ['Brief', 'Redefining Sweetness. Naturally.', 'On-brand, but it doesn’t say what is offered or to whom.'],
@@ -344,7 +345,7 @@ export default {
         ],
       },
       process: {
-        title: 'Designed, then redesigned',
+        title: 'From brief to final design',
         steps: [
           ['Brief analysis', 'Business goals, audience, fixed copy'],
           ['Value proposition', 'Three versions of the hero line'],
@@ -355,12 +356,12 @@ export default {
         ],
       },
       features: {
-        title: 'Discover. Explore. Customize. Contact',
+        title: 'Down the page to the inquiry',
         laptop: true,
         items: [
           ['nova-home', 'One offer, one action', 'The hero names the offer; “Become a Partner” is the only button on the first screen.'],
           ['nova-products', 'A curated collection', 'Four numbered product lines in large type — not a shop grid.'],
-          ['nova-custom', 'Customization converts', 'Branding options with their own action: Request a Custom Quote.'],
+          ['nova-custom', 'A separate path for custom orders', 'Branding options with their own action: Request a Custom Quote.'],
           ['nova-about', 'Trust before the form', 'Brand story and partner quotes answer doubts on the way down.'],
         ],
         more: { title: 'More screens', desktopLabel: 'Desktop', mobileLabel: 'Mobile',
@@ -369,7 +370,7 @@ export default {
           mobile: [['nova-m-top', 'Hero & collections'], ['nova-m-story', 'About & custom gifts'], ['nova-m-contact', 'Contact form'], ['nova-m-menu', 'Menu']] },
       },
       decisions: {
-        title: 'Problem → hypothesis →‖ solution → proof',
+        title: 'Three decisions to make the page clear at a glance',
         items: [
           {
             title: 'A headline that names the offer',
@@ -380,7 +381,7 @@ export default {
             validated: false,
           },
           {
-            title: 'Equal boxes → editorial hierarchy',
+            title: 'From equal boxes to editorial hierarchy',
             problem: 'In my first version equal containers gave every section the same weight. Offer, products and CTA competed.',
             hypothesis: 'Hierarchy through scale and space, not boxes, will lead the buyer down the page.',
             solution: 'Oversized type, numbered product lines, products straight after the hero, brand story after products.',
@@ -404,7 +405,7 @@ export default {
           ['One path down', 'Offer → products → story → customization → trust → form.'],
           ['Accessible text', 'All functional text passes WCAG 2.2 AA. Decorative elements don’t count.'],
         ],
-        quote: 'When the words are fixed, layout does the talking: scale, order and space carried the message.',
+        quote: 'With the copy fixed, I worked through scale, order and space.',
       },
       next: {
         title: 'What I’d do next',
