@@ -180,8 +180,7 @@ function about(L) {
   <section class="sec soft"><div class="wrap">
     ${label(`04 · ${a.timelineLabel}`)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
     <ul class="timeline">${a.timeline.map((r) => `<li><span class="when">${esc(r[0])}</span><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])} ${ext}</a>` : ''}</div><span class="kind">${esc(r[3])}</span></li>`).join('')}</ul>
-  </div></section>
-  <section class="sec"><div class="wrap">${pills(L.t.home.aboutPills)}</div></section>`;
+  </div></section>`;
   return layout(L, { title: a.title, description: L.t.meta.description, page: 'about', path: '/about/', body });
 }
 
