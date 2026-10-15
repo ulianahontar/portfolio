@@ -24,8 +24,8 @@ export default {
       ['2025 — now', 'Finance, Banking, Insurance and Stock Market', 'Odesa I. I. Mechnikov National University'],
     ],
     skills: [
-      ['UX & structure', ['Brief analysis', 'AI-assisted UX audit', 'Information architecture', 'User flows', 'Usability tests']],
-      ['Interface', ['Wireframing', 'Prototyping', 'Visual hierarchy', 'Typography', 'Responsive design']],
+      ['UX & structure', ['Brief analysis', 'UX audit', 'Information architecture', 'User flows', 'Usability tests']],
+      ['Interface', ['Sketching', 'Wireframing', 'Prototyping', 'Visual hierarchy', 'Typography', 'Responsive design']],
       ['Systems', ['Components & variants', 'Auto Layout', 'UI kits']],
       ['AI workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research'], 'accent'],
       ['Tools', ['Figma', 'FigJam', 'Figma Make', 'Claude', 'ChatGPT', 'Notion']],
