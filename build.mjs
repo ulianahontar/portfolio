@@ -324,7 +324,7 @@ function cvCards(c, set) {
 const CV_VARIANT = 'B';
 const CV_EXP = 'b';
 const CV_SK = 'a';
-const CV_DIV = 'n';
+const CV_DIV = 'l';
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
   const proj = cvCards(c, variant);
