@@ -299,12 +299,12 @@ const cvG = (() => {
     2: {
       'parking-app': svg(`<line x1="14" y1="44" x2="170" y2="44" stroke="${L}" stroke-width="1.2"/>${[14,62,110].map((x) => `<circle cx="${x}" cy="44" r="4.5" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/>`).join('')}<circle cx="170" cy="44" r="8" fill="${Y}"/><text x="170" y="70" text-anchor="middle" font-size="11" font-weight="500" fill="${K}">Pay</text>`),
       'rc-pto': svg(`${scatter.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${L}"/>`).join('')}<path d="M96 40h24m-5-5 5 5-5 5" fill="none" stroke="${K}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map((i) => `<rect x="136" y="${10 + i * 9.6}" width="${i === 0 ? 56 : 56 - (i % 3) * 8}" height="4" rx="2" fill="${i === 0 ? 'var(--case)' : L}"/>`).join('')}`),
-      'nova-sweets': svg(`<rect x="40" y="6" width="120" height="26" rx="3" fill="none" stroke="var(--case)" stroke-width="1.4"/><rect x="40" y="38" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="54" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="70" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/>`),
+      'nova-sweets': svg(`<rect x="40" y="4" width="120" height="24" rx="3" fill="none" stroke="var(--case)" stroke-width="1.4"/><rect x="40" y="34" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="50" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="66" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/>`),
     },
     3: {
       'parking-app': svg(`<rect x="76" y="3" width="48" height="74" rx="8" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/><rect x="84" y="14" width="24" height="4" rx="2" fill="${P}"/><rect x="84" y="24" width="32" height="4" rx="2" fill="${P}"/><rect x="84" y="34" width="28" height="4" rx="2" fill="${P}"/><rect x="83" y="58" width="34" height="11" rx="5.5" fill="${Y}"/>`),
       'rc-pto': svg(`<rect x="10" y="4" width="26" height="8" rx="4" fill="var(--case)"/><rect x="40" y="4" width="26" height="8" rx="4" fill="none" stroke="${L}"/><rect x="70" y="4" width="26" height="8" rx="4" fill="none" stroke="${L}"/>${[0,1,2].flatMap((c) => [0,1].map((r) => `<rect x="${10 + c * 62}" y="${22 + r * 30}" width="56" height="24" rx="3" fill="${P}"/>`)).join('')}`),
-      'nova-sweets': svg(`<rect x="10" y="4" width="180" height="76" rx="4" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="22" y="20" width="96" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="38" width="58" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="58" width="40" height="4" rx="2" fill="${L}"/><circle cx="152" cy="44" r="22" fill="var(--case)" opacity=".85"/>`),
+      'nova-sweets': svg(`<rect x="10" y="3" width="180" height="73" rx="4" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="22" y="20" width="96" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="38" width="58" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="58" width="40" height="4" rx="2" fill="${L}"/><circle cx="152" cy="44" r="22" fill="var(--case)" opacity=".85"/>`),
     },
     4: {
       'parking-app': `<svg class="g-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M15.5 28V12h6a5 5 0 0 1 0 10h-6" fill="none" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="33" cy="7" r="3" fill="var(--case)"/></svg>`,
@@ -322,14 +322,15 @@ function cvCards(c, variant) {
   return `<div class="cv-cards g${variant}">${c.projects.map(([t, m, d, slug]) => {
     const k = cases.find((x) => x.slug === slug);
     return `<a class="cv-card" href="${site.url}/work/${slug}/" style="--case:${k.slug === 'nova-sweets' ? '#C9A27A' : k.slug === 'rc-pto' ? '#FFD600' : k.accent}">
-      <span class="cv-dot" aria-hidden="true"></span>
-      <span class="cv-body"><span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></span>
       <span class="cv-g" aria-hidden="true">${cvG[variant][slug]}</span>
+      <span class="cv-body"><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></span>
+      <span class="cv-foot"><span class="cv-dot" aria-hidden="true"></span><span class="cv-meta">${esc(m)}</span></span>
       <span class="cv-view" aria-hidden="true">View case ↗</span></a>`;
   }).join('')}</div>`;
 }
 const CV_VARIANT = 1;
 const CV_EXP = 'a';
+const CV_SK = 'a';
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
   const proj = cvCards(c, variant);
@@ -344,7 +345,7 @@ function cvPage(key, variant = CV_VARIANT) {
   <header class="cv-head">
     <div class="cv-id">
       <span class="cv-photo"><img src="/cv/photo.jpg" alt="Uliana Hontar"></span>
-      <div><p class="cv-label"><span class="dot"></span>${esc(c.role)} · ${esc(c.location)}</p>
+      <div><p class="cv-label">${esc(c.role)} · ${esc(c.location)}</p>
       <h1>${site.name}</h1></div>
     </div>
     <ul class="cv-contacts">
@@ -355,14 +356,15 @@ function cvPage(key, variant = CV_VARIANT) {
   </header>
   <section class="cv-profile"><h2>${esc(c.labels.profile)}</h2><p>${esc(c.profile)}</p></section>
   <section><h2>${esc(c.labels.projects)}</h2>${proj}</section>
-  <div class="cv-cols x${CV_EXP}">
+  <div class="cv-cols x${CV_EXP} s${CV_SK}">
     <div>
       <section><h2>${esc(c.labels.experience)}</h2>${c.experience.map((e) => row(e[0], e[1], e[2], '', e[3])).join('')}</section>
       <section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => row(e[0], e[1], e[3] ? `${esc(e[2])} · <a class="cv-hon" href="${site.links.certificate}">${esc(e[3])} ↗</a>` : e[2])).join('')}</section>
+      <section><h2>${esc(c.labels.languages)}</h2><ul class="cv-langs">${c.languages.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></section>
     </div>
     <div>
-      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3><ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>
-      <section><h2>${esc(c.labels.languages)}</h2><ul class="cv-langs">${c.languages.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></section>
+      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3>${CV_SK === 'b' ? `<p class="cv-sktext">${list.map(esc).join('\u00a0· ')}</p>` : `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`).join('')}</section>
+
     </div>
   </div>
 </main>

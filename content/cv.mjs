@@ -11,7 +11,7 @@ export default {
     profile: 'Junior UI/UX designer who came to design from working with people. I turn messy briefs into clear flows and interfaces in Figma, using AI to move faster and checking every result myself.',
     projects: [
       ['Parking App', 'Mobile app · 2026', 'From 60+ wireframes to paying from one screen. Tested with 4 drivers.', 'parking-app'],
-      ['RC PTO No.1', 'Website redesign · Course project · Real client · 2026', '23 menu items → 7 clear sections and a filterable profession catalog.', 'rc-pto'],
+      ['RC PTO No.1', 'Website redesign · Real client · 2026', '23 menu items → 7 clear sections and a filterable profession catalog.', 'rc-pto'],
       ['NOVA Sweets', 'B2B landing page · 2026', 'B2B landing page for a dessert gift brand, designed end to end from a brief.', 'nova-sweets'],
     ],
     experience: [
