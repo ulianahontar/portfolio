@@ -285,15 +285,20 @@ ${t.finding ? `
 }
 
 // ---------- CV (A4 page; the PDF is printed from it) ----------
-function cvPage(key) {
-  const c = cv[key], lang = key === 'ua' ? 'uk' : 'en', pre = key === 'ua' ? '/ua' : '';
-  const pill = c.pills.map((p, i) => `<span class="cp p${i}">${esc(p)}</span>`).join('');
-  const proj = c.projects.map(([t, m, d, slug], i) => {
+function cvCards(c, variant) {
+  return `<div class="cv-cards v${variant}">${c.projects.map(([t, m, d, slug, im]) => {
     const k = cases.find((x) => x.slug === slug);
-    return `<a class="cv-card" href="${site.url}${pre}/work/${slug}/" style="--case:${k.slug === 'nova-sweets' ? '#C9A27A' : k.accent}">
-      <span class="cv-num" aria-hidden="true">${k.num}</span><span class="cv-dot" aria-hidden="true"></span>
-      <span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></a>`;
-  }).join('');
+    return `<a class="cv-card${im.mobile ? ' mob' : ''}" href="${site.url}/work/${slug}/" style="--case:${k.slug === 'nova-sweets' ? '#C9A27A' : k.accent};--pos:${im[variant]}">
+      <span class="cv-dot" aria-hidden="true"></span>
+      <span class="cv-body"><span class="cv-meta">${esc(m)}</span><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></span>
+      <span class="cv-shot"><img src="/cv/${im.img}" alt="${esc(t)} screen" loading="eager"></span>
+      <span class="cv-view" aria-hidden="true">View case ↗</span></a>`;
+  }).join('')}</div>`;
+}
+const CV_VARIANT = 'a';
+function cvPage(key, variant = CV_VARIANT) {
+  const c = cv[key], lang = 'en', pre = '';
+  const proj = cvCards(c, variant);
   const row = (when, title, place, note, list) => `<div class="cv-row"><span class="cv-when">${esc(when)}</span><div><h3>${esc(title)}</h3><p class="cv-place">${place.includes('<a ') ? place : esc(place)}</p>${note ? `<p class="cv-note">${esc(note)}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -303,10 +308,10 @@ function cvPage(key) {
 <link rel="stylesheet" href="/cv.css"></head>
 <body><main class="sheet">
   <header class="cv-head">
-    <div>
-      <p class="cv-label"><span class="dot"></span>${esc(c.role)} · ${esc(c.location)}</p>
-      <h1>${site.name}</h1>
-      <div class="cv-pills">${pill}</div>
+    <div class="cv-id">
+      <span class="cv-photo"><img src="/cv/photo.jpg" alt="Uliana Hontar"></span>
+      <div><p class="cv-label"><span class="dot"></span>${esc(c.role)} · ${esc(c.location)}</p>
+      <h1>${site.name}</h1></div>
     </div>
     <ul class="cv-contacts">
       <li><a href="mailto:${site.email}">${site.email}</a></li>
@@ -315,7 +320,7 @@ function cvPage(key) {
     </ul>
   </header>
   <section class="cv-profile"><h2>${esc(c.labels.profile)}</h2><p>${esc(c.profile)}</p></section>
-  <section><h2>${esc(c.labels.projects)}</h2><div class="cv-cards">${proj}</div></section>
+  <section><h2>${esc(c.labels.projects)}</h2>${proj}</section>
   <div class="cv-cols">
     <div>
       <section><h2>${esc(c.labels.experience)}</h2>${c.experience.map((e) => row(e[0], e[1], e[2], '', e[3])).join('')}</section>
@@ -351,6 +356,9 @@ for (const L of LANGS) {
   for (const [i, c] of cases.entries()) await out(`${L.prefix}/work/${c.slug}/`, casePage(L, c, i));
 }
 await out('/cv/', cvPage('en'));
+await out('/cv/variants/', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>CV card variants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/cv.css"></head>
+<body class="variants">${['a', 'b', 'c'].map((v) => `<section class="var"><p class="var-label">Variant ${v.toUpperCase()}</p>${cvCards(cv.en, v)}</section>`).join('')}</body></html>`);
 await cp('src/cv.css', `${OUT}/cv.css`);
 await writeFile(`${OUT}/404.html`, notFound(LANGS[0]));
 console.log('Built', (await readFile(`${OUT}/index.html`, 'utf8')).length, 'bytes home');
