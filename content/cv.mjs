@@ -1,5 +1,5 @@
-// CV content in both languages. The PDFs in public/cv/ are rendered from these pages
-// with `python3 tools/cv_pdf.py` (run it after editing this file, then rebuild).
+// CV content for the /cv/ page. NOTE: public/cv/Uliana-Hontar-CV.pdf is now exported from Figma
+// (PORTFOLIO → page CV). Do NOT run tools/cv_pdf.py unless you mean to replace it with a render of this page.
 export const phone = '+380 (68) 410 01 45';
 
 export default {
