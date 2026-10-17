@@ -111,3 +111,12 @@ h1 { font-size: 36pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .dl .cv-cols > div:first-child { --entry: 4.8mm; --in2: 2.6mm; }
 .dn .cv-cols > div:first-child { --entry: 7.2mm; --in1: 2.2mm; --in2: 3.4mm; --secgap: 6.2mm; }
 .dn .cv-cols section > .cv-row:first-of-type { border-top: 0; padding-top: 0 !important; }
+
+/* one rule: line under every section label, no lines between entries */
+.dl .cv-cols .cv-row { border-top: 0 !important; padding-top: 0 !important; }
+.dl .cv-cols section > .cv-row:first-of-type { margin-top: 3mm; }
+.dl .cv-cols .cv-row + .cv-row { margin-top: 5.8mm !important; }
+.dl .cv-langs li { border-bottom: 0; padding-bottom: 0; }
+.dl .cv-langs { gap: 1.8mm; margin-top: 3mm; }
+.tl > section > h2 { padding-bottom: 2mm; border-bottom: .25mm solid var(--line); margin-bottom: 2.6mm; }
+.sheet:not(.tl) .cv-cols > div:first-child { --in1: 2.1mm; --in2: 3.4mm; --in3: 2.6mm; }

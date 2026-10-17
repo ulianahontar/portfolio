@@ -325,6 +325,7 @@ const CV_VARIANT = 'B';
 const CV_EXP = 'b';
 const CV_SK = 'a';
 const CV_DIV = 'l';
+const CV_TOP = true;
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
   const proj = cvCards(c, variant);
@@ -335,7 +336,7 @@ function cvPage(key, variant = CV_VARIANT) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/cv.css"></head>
-<body class="d${CV_DIV}"><main class="sheet">
+<body class="d${CV_DIV}"><main class="sheet${CV_TOP ? ' tl' : ''}">
   <header class="cv-head">
     <div class="cv-id">
       <span class="cv-photo"><img src="/cv/photo.jpg" alt="Uliana Hontar"></span>
