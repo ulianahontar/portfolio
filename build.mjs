@@ -323,7 +323,7 @@ function cvCards(c, set) {
 }
 const CV_VARIANT = 'B';
 const CV_EXP = 'b';
-const CV_SK = 'b';
+const CV_SK = 'a';
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
   const proj = cvCards(c, variant);
@@ -356,7 +356,7 @@ function cvPage(key, variant = CV_VARIANT) {
       <section><h2>${esc(c.labels.languages)}</h2><ul class="cv-langs">${c.languages.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></section>
     </div>
     <div>
-      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3>${CV_SK === 'b' ? `<p class="cv-sktext">${list.map(esc).join('\u00a0· ')}</p>` : `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`).join('')}</section>
+      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}${g === 'Tools' ? ' tools' : ''}"><h3>${esc(g)}</h3>${CV_SK === 'b' ? `<p class="cv-sktext">${list.map(esc).join('\u00a0· ')}</p>` : `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`).join('')}</section>
 
     </div>
   </div>

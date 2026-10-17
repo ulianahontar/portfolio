@@ -62,6 +62,13 @@ h1 { font-size: 36pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .cv-sktext { font-size: 8.2pt; line-height: 1.65; color: var(--grey); }
 /* both columns fill the page height: extra space is shared between blocks */
 .cv-cols > div { display: flex; flex-direction: column; justify-content: space-between; gap: 6mm; }
+.cv-cols > div:first-child { justify-content: flex-start; gap: var(--secgap, 5.4mm); --in1: 1.8mm; --in2: 3mm; --in3: 2.2mm; --entry: 5.6mm; --entry-pad: 3.8mm; }
+.sa .tools ul { flex-wrap: nowrap; gap: 1.1mm; }
+.sa .tools li { padding-inline: 1.6mm; }
+.xb .cv-when { margin-bottom: var(--in1, 1mm); }
+.xb .cv-row h3 + .cv-place { margin-top: var(--in1, 1mm); }
+.xb .cv-row ul { margin-top: var(--in2, 2mm) !important; gap: var(--in3, 1.4mm) !important; }
+.xb .cv-row + .cv-row { margin-top: var(--entry, 4mm) !important; padding-top: var(--entry-pad, 3mm) !important; }
 .cv-cols section + section { margin-top: 0 !important; }
 .cv-cols > div:last-child > section:first-child { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .cv-cols > div:last-child h2 { margin-bottom: 0; }
@@ -73,7 +80,7 @@ h1 { font-size: 36pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .xa .cv-row + .cv-row, .xb .cv-row + .cv-row { margin-top: 4.4mm !important; }
 .xa .cv-row, .xb .cv-row { padding-top: 2mm !important; }
 .xa .cv-row ul, .xb .cv-row ul { margin-top: 1.4mm; gap: 1mm; }
-.xb .cv-row li { line-height: 1.5; }
+.xb .cv-row li { line-height: 1.55; }
 .xa .cv-place, .xb .cv-place { margin-top: .4mm; }
 
 .cv-cols { display: grid; grid-template-columns: .92fr 1.08fr; gap: 8mm; flex: 1; }
