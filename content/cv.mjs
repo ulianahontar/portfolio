@@ -25,7 +25,7 @@ export default {
     skills: [
       ['UX & research', ['Brief analysis', 'UX audit', 'Usability tests', 'Competitor analysis', 'Audience analysis', 'Desk research', 'User personas', 'User scenarios', 'Problem framing', 'Heuristic evaluation', 'Value proposition', 'Prioritization']],
       ['UX & structure', ['Information architecture', 'User flows', 'Sitemaps', 'Task flows', 'Navigation & content structure', 'Edge cases & error states', 'UX writing basics', 'Accessibility basics', 'CRO basics', 'Design rationale']],
-      ['Interface', ['Sketching', 'Wireframing', 'Lo-fi → hi-fi wireframes', 'Prototyping', 'Visual hierarchy', 'Typography', 'Color', 'Grids & layout', 'Responsive design', 'Mobile UI', 'Web & landing pages', 'Forms']],
+      ['Interface', ['Sketching', 'Wireframing', 'Lo-fi → hi-fi wireframes', 'Prototyping', 'Visual hierarchy', 'Typography', 'Color', 'Grids & layout', 'Responsive design', 'Mobile UI', 'Web & landing pages', 'Forms', 'Interface states']],
       ['Systems', ['Components & variants', 'Auto Layout', 'UI kits', 'Design systems basics', 'Styles & tokens (learning)']],
       ['AI workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research'], 'accent'],
       ['Collaboration', ['Client communication', 'Presenting design work', 'Iterating on feedback']],

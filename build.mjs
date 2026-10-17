@@ -285,52 +285,46 @@ ${t.finding ? `
 }
 
 // ---------- CV (A4 page; the PDF is printed from it) ----------
-// Minimal card graphics (inline SVG / text, CV palette only). Index: variant → slug → markup.
+// Minimal card graphics: thin lines, CV palette only (greys, ink, lime, the card's dot colour).
 const cvG = (() => {
   const L = '#CFCFCA', P = '#E3E3DE', K = '#0B0B0B', Y = '#C6F24E';
-  const svg = (body, cls = '') => `<svg class="g-svg ${cls}" viewBox="0 0 200 80" preserveAspectRatio="${cls ? 'xMidYMax slice' : 'xMidYMax meet'}" aria-hidden="true">${body}</svg>`;
+  const svg = (body) => `<svg class="g-svg" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${body}</svg>`;
   const scatter = [[12,14],[26,8],[40,20],[18,32],[34,40],[52,12],[60,30],[8,52],[24,60],[44,54],[58,66],[70,46],[14,72],[36,74],[66,10],[50,42],[76,24],[30,24],[64,58],[80,62],[20,44],[46,30],[74,72]];
+  const box = (x, y, w, h, lid, stroke = L, lidFill = 'none') => {
+    const lh = Math.max(4, h * .26);
+    return `<rect x="${x}" y="${y + lh}" width="${w}" height="${h - lh}" rx="1.5" fill="none" stroke="${stroke}" stroke-width="1.2"/>` +
+      `<rect x="${x - w * .06}" y="${y}" width="${w * 1.12}" height="${lh}" rx="1.5" fill="${lidFill}" stroke="${stroke}" stroke-width="1.2"/>` +
+      `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="${stroke}" stroke-width="1.2"/>` +
+      (lid ? `<path d="M${x + w / 2} ${y}c-3-6-12-7-12-2s8 2 12 2Zm0 0c3-6 12-7 12-2s-8 2-12 2Z" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-linejoin="round"/>` : '');
+  };
   return {
-    1: {
-      'parking-app': `<span class="g-num"><span class="g-row"><s>60+</s><i>→</i><b>1</b></span></span>`,
-      'rc-pto': `<span class="g-num"><span class="g-row"><s>23</s><i>→</i><b>7</b></span></span>`,
-      'nova-sweets': `<span class="g-num sm"><span class="g-row"><s>Brief</s><i>→</i><b>Landing</b></span></span>`,
-    },
-    2: {
-      'parking-app': svg(`<line x1="14" y1="44" x2="170" y2="44" stroke="${L}" stroke-width="1.2"/>${[14,62,110].map((x) => `<circle cx="${x}" cy="44" r="4.5" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/>`).join('')}<circle cx="170" cy="44" r="8" fill="${Y}"/><text x="170" y="70" text-anchor="middle" font-size="11" font-weight="500" fill="${K}">Pay</text>`),
-      'rc-pto': svg(`${scatter.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${L}"/>`).join('')}<path d="M96 40h24m-5-5 5 5-5 5" fill="none" stroke="${K}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map((i) => `<rect x="136" y="${10 + i * 9.6}" width="${i === 0 ? 56 : 56 - (i % 3) * 8}" height="4" rx="2" fill="${i === 0 ? 'var(--case)' : L}"/>`).join('')}`),
-      'nova-sweets': svg(`<rect x="40" y="4" width="120" height="24" rx="3" fill="none" stroke="var(--case)" stroke-width="1.4"/><rect x="40" y="34" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="50" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="40" y="66" width="120" height="10" rx="2.5" fill="none" stroke="${L}" stroke-width="1.2"/>`),
-    },
-    3: {
-      'parking-app': svg(`<rect x="76" y="3" width="48" height="74" rx="8" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/><rect x="84" y="14" width="24" height="4" rx="2" fill="${P}"/><rect x="84" y="24" width="32" height="4" rx="2" fill="${P}"/><rect x="84" y="34" width="28" height="4" rx="2" fill="${P}"/><rect x="83" y="58" width="34" height="11" rx="5.5" fill="${Y}"/>`),
-      'rc-pto': svg(`<rect x="10" y="4" width="26" height="8" rx="4" fill="var(--case)"/><rect x="40" y="4" width="26" height="8" rx="4" fill="none" stroke="${L}"/><rect x="70" y="4" width="26" height="8" rx="4" fill="none" stroke="${L}"/>${[0,1,2].flatMap((c) => [0,1].map((r) => `<rect x="${10 + c * 62}" y="${22 + r * 30}" width="56" height="24" rx="3" fill="${P}"/>`)).join('')}`),
-      'nova-sweets': svg(`<rect x="10" y="3" width="180" height="73" rx="4" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="22" y="20" width="96" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="38" width="58" height="12" rx="2" fill="#D9D9D4"/><rect x="22" y="58" width="40" height="4" rx="2" fill="${L}"/><circle cx="152" cy="44" r="22" fill="var(--case)" opacity=".85"/>`),
-    },
-    4: {
-      'parking-app': `<svg class="g-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M15.5 28V12h6a5 5 0 0 1 0 10h-6" fill="none" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="33" cy="7" r="3" fill="var(--case)"/></svg>`,
-      'rc-pto': `<svg class="g-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11c-4-3-9-3.5-15-3v23c6-.5 11 0 15 3 4-3 9-3.5 15-3V8c-6-.5-11 0-15 3Z" fill="none" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 11v23" stroke="${K}" stroke-width="1.5"/><circle cx="33" cy="7" r="3" fill="var(--case)"/></svg>`,
-      'nova-sweets': `<svg class="g-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" width="28" height="18" rx="1.5" fill="none" stroke="${K}" stroke-width="1.5"/><rect x="4" y="11" width="32" height="6" rx="1.5" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M20 11v23M20 11c-2-5-9-6-9-2s6 2 9 2Zm0 0c2-5 9-6 9-2s-6 2-9 2Z" fill="none" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="35" cy="5" r="3" fill="var(--case)"/></svg>`,
-    },
-    5: {
-      'parking-app': svg(`<circle cx="150" cy="86" r="44" fill="var(--case)"/><rect x="40" y="46" width="70" height="60" rx="14" fill="${P}"/><circle cx="104" cy="40" r="9" fill="${K}"/>`, 'bleed'),
-      'rc-pto': svg(`<path d="M30 92a46 46 0 0 1 92 0Z" fill="${P}"/><rect x="118" y="30" width="54" height="70" rx="10" fill="var(--case)"/><circle cx="96" cy="30" r="7" fill="none" stroke="${K}" stroke-width="1.4"/>`, 'bleed'),
-      'nova-sweets': svg(`<circle cx="70" cy="92" r="46" fill="var(--case)"/><rect x="112" y="44" width="62" height="60" rx="30" fill="${P}"/><circle cx="146" cy="26" r="6" fill="${Y}"/>`, 'bleed'),
-    },
+    'park-flow': svg(`<line x1="14" y1="40" x2="170" y2="40" stroke="${L}" stroke-width="1.2"/>${[14,62,110].map((x) => `<circle cx="${x}" cy="40" r="4.5" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/>`).join('')}<circle cx="170" cy="40" r="8" fill="${Y}"/><text x="170" y="66" text-anchor="middle" font-size="11" font-weight="500" fill="${K}">Pay</text>`),
+    'park-phone': svg(`<rect x="76" y="3" width="48" height="74" rx="8" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="84" y="14" width="24" height="4" rx="2" fill="${P}"/><rect x="84" y="24" width="32" height="4" rx="2" fill="${P}"/><rect x="84" y="34" width="28" height="4" rx="2" fill="${P}"/><rect x="83" y="58" width="34" height="11" rx="5.5" fill="${Y}"/>`),
+    'rc': svg(`${scatter.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${L}"/>`).join('')}<path d="M96 40h24m-5-5 5 5-5 5" fill="none" stroke="${K}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map((i) => `<rect x="136" y="${10 + i * 9.6}" width="${i === 0 ? 56 : 56 - (i % 3) * 8}" height="4" rx="2" fill="${i === 0 ? 'var(--case)' : L}"/>`).join('')}`),
+    'nova-1': svg(`${box(22, 22, 40, 40, true, 'var(--case)')}${[8, 26, 44, 62].map((y) => `<path d="M66 44C100 44 104 ${y + 7} 136 ${y + 7}" fill="none" stroke="${L}" stroke-width="1.2"/>${box(142, y, 14, 14, false)}`).join('')}`),
+    'nova-2': svg(`${box(78, 18, 44, 56, true, L, 'var(--case)')}`),
+    'nova-3': svg(`<rect x="16" y="16" width="96" height="11" rx="2" fill="#D9D9D4"/><rect x="16" y="33" width="62" height="11" rx="2" fill="#D9D9D4"/><rect x="16" y="56" width="34" height="11" rx="5.5" fill="${Y}"/><circle cx="152" cy="40" r="23" fill="var(--case)"/>`),
   };
 })();
-function cvCards(c, variant) {
-  return `<div class="cv-cards g${variant}">${c.projects.map(([t, m, d, slug]) => {
-    const k = cases.find((x) => x.slug === slug);
-    return `<a class="cv-card" href="${site.url}/work/${slug}/" style="--case:${k.slug === 'nova-sweets' ? '#C9A27A' : k.slug === 'rc-pto' ? '#FFD600' : k.accent}">
-      <span class="cv-g" aria-hidden="true">${cvG[variant][slug]}</span>
+const CV_SETS = {
+  A: { 'parking-app': 'park-flow', 'rc-pto': 'rc', 'nova-sweets': 'nova-1' },
+  B: { 'parking-app': 'park-phone', 'rc-pto': 'rc', 'nova-sweets': 'nova-1' },
+};
+function cvCard(c, slug, g, extra = '') {
+  const [t, m, d] = c.projects.find((p) => p[3] === slug);
+  const k = cases.find((x) => x.slug === slug);
+  return `<a class="cv-card" href="${site.url}/work/${slug}/" style="--case:${slug === 'nova-sweets' ? '#C9A27A' : slug === 'rc-pto' ? '#FFD600' : k.accent}">${extra}
+      <span class="cv-g" aria-hidden="true">${cvG[g]}</span>
       <span class="cv-body"><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></span>
       <span class="cv-foot"><span class="cv-dot" aria-hidden="true"></span><span class="cv-meta">${esc(m)}</span></span>
       <span class="cv-view" aria-hidden="true">View case ↗</span></a>`;
-  }).join('')}</div>`;
 }
-const CV_VARIANT = 1;
+function cvCards(c, set) {
+  return `<div class="cv-cards">${c.projects.map((p) => cvCard(c, p[3], CV_SETS[set][p[3]])).join('')}</div>`;
+}
+const CV_VARIANT = 'A';
 const CV_EXP = 'a';
-const CV_SK = 'a';
+const CV_SK = 'b';
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
   const proj = cvCards(c, variant);
@@ -368,7 +362,7 @@ function cvPage(key, variant = CV_VARIANT) {
     </div>
   </div>
 </main>
-<section class="cv-compare" aria-hidden="true">${[1, 2, 3, 4, 5].map((v) => `<div class="var"><p class="var-label">Variant ${v}</p>${cvCards(c, v)}</div>`).join('')}</section></body></html>`;
+<section class="cv-compare" aria-hidden="true">${['A', 'B'].map((v) => `<div class="var"><p class="var-label">Set ${v}</p>${cvCards(c, v)}</div>`).join('')}<div class="var"><p class="var-label">NOVA options</p><div class="cv-cards">${['nova-1', 'nova-2', 'nova-3'].map((g) => `<div><p class="var-sub">${g.toUpperCase()}</p>${cvCard(c, 'nova-sweets', g)}</div>`).join('')}</div></div></section></body></html>`;
 }
 
 function notFound(L) {
