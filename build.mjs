@@ -301,13 +301,12 @@ const cvG = (() => {
     'park-flow': svg(`<line x1="14" y1="40" x2="170" y2="40" stroke="${L}" stroke-width="1.2"/>${[14,62,110].map((x) => `<circle cx="${x}" cy="40" r="4.5" fill="#F7F7F5" stroke="${L}" stroke-width="1.2"/>`).join('')}<circle cx="170" cy="40" r="8" fill="${Y}"/><text x="170" y="66" text-anchor="middle" font-size="11" font-weight="500" fill="${K}">Pay</text>`),
     'park-phone': svg(`<rect x="76" y="3" width="48" height="74" rx="8" fill="none" stroke="${L}" stroke-width="1.2"/><rect x="84" y="14" width="24" height="4" rx="2" fill="${P}"/><rect x="84" y="24" width="32" height="4" rx="2" fill="${P}"/><rect x="84" y="34" width="28" height="4" rx="2" fill="${P}"/><rect x="83" y="58" width="34" height="11" rx="5.5" fill="${Y}"/>`),
     'rc': svg(`${scatter.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${L}"/>`).join('')}<path d="M96 40h24m-5-5 5 5-5 5" fill="none" stroke="${K}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2,3,4,5,6].map((i) => `<rect x="136" y="${10 + i * 9.6}" width="${i === 0 ? 56 : 56 - (i % 3) * 8}" height="4" rx="2" fill="${i === 0 ? 'var(--case)' : L}"/>`).join('')}`),
-    'nova-1': svg(`${box(22, 22, 40, 40, true, 'var(--case)')}${[8, 26, 44, 62].map((y) => `<path d="M66 44C100 44 104 ${y + 7} 136 ${y + 7}" fill="none" stroke="${L}" stroke-width="1.2"/>${box(142, y, 14, 14, false)}`).join('')}`),
+    'nova-1': svg(`<g transform="translate(12 0)">${box(22, 22, 40, 40, true, 'var(--case)')}${[8, 26, 44, 62].map((y) => `<path d="M66 44C100 44 104 ${y + 7} 136 ${y + 7}" fill="none" stroke="${L}" stroke-width="1.2"/>${box(142, y, 14, 14, false)}`).join('')}</g>`),
     'nova-2': svg(`${box(78, 18, 44, 56, true, L, 'var(--case)')}`),
     'nova-3': svg(`<rect x="16" y="16" width="96" height="11" rx="2" fill="#D9D9D4"/><rect x="16" y="33" width="62" height="11" rx="2" fill="#D9D9D4"/><rect x="16" y="56" width="34" height="11" rx="5.5" fill="${Y}"/><circle cx="152" cy="40" r="23" fill="var(--case)"/>`),
   };
 })();
 const CV_SETS = {
-  A: { 'parking-app': 'park-flow', 'rc-pto': 'rc', 'nova-sweets': 'nova-1' },
   B: { 'parking-app': 'park-phone', 'rc-pto': 'rc', 'nova-sweets': 'nova-1' },
 };
 function cvCard(c, slug, g, extra = '') {
@@ -322,8 +321,8 @@ function cvCard(c, slug, g, extra = '') {
 function cvCards(c, set) {
   return `<div class="cv-cards">${c.projects.map((p) => cvCard(c, p[3], CV_SETS[set][p[3]])).join('')}</div>`;
 }
-const CV_VARIANT = 'A';
-const CV_EXP = 'a';
+const CV_VARIANT = 'B';
+const CV_EXP = 'b';
 const CV_SK = 'b';
 function cvPage(key, variant = CV_VARIANT) {
   const c = cv[key], lang = 'en', pre = '';
@@ -361,8 +360,7 @@ function cvPage(key, variant = CV_VARIANT) {
 
     </div>
   </div>
-</main>
-<section class="cv-compare" aria-hidden="true">${['A', 'B'].map((v) => `<div class="var"><p class="var-label">Set ${v}</p>${cvCards(c, v)}</div>`).join('')}<div class="var"><p class="var-label">NOVA options</p><div class="cv-cards">${['nova-1', 'nova-2', 'nova-3'].map((g) => `<div><p class="var-sub">${g.toUpperCase()}</p>${cvCard(c, 'nova-sweets', g)}</div>`).join('')}</div></div></section></body></html>`;
+</main></body></html>`;
 }
 
 function notFound(L) {
