@@ -55,21 +55,25 @@ h1 { font-size: 36pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 
 
 /* lower columns */
-/* Skills, A: airier pills; B: plain text lines */
-.sa .cv-skill + .cv-skill { margin-top: 3.8mm; }
-.sb .cv-skill + .cv-skill { margin-top: 4.4mm; }
-.sa .cv-skill ul { gap: 1.3mm; }
-.sa .cv-skill h3, .sb .cv-skill h3 { margin-bottom: 1.6mm; }
-.cv-sktext { font-size: 8.2pt; line-height: 1.5; color: var(--grey); }
-.sa section + section, .sb section + section { margin-top: 6mm; }
-
+/* Skills, A: pills (all grey); B: plain text lines */
+.sa .cv-skill ul { gap: 1.6mm; }
+.sa .cv-skill.acc li { background: var(--soft); border-color: var(--line); color: var(--text); }
+.sa .cv-skill h3, .sb .cv-skill h3 { margin-bottom: 1.8mm; }
+.cv-sktext { font-size: 8.2pt; line-height: 1.65; color: var(--grey); }
+/* both columns fill the page height: extra space is shared between blocks */
+.cv-cols > div { display: flex; flex-direction: column; justify-content: space-between; gap: 6mm; }
+.cv-cols section + section { margin-top: 0 !important; }
+.cv-cols > div:last-child > section:first-child { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.cv-cols > div:last-child h2 { margin-bottom: 0; }
+.cv-skill + .cv-skill { margin-top: 0 !important; }
 /* Experience & education, A: narrow date column; B: date as a small line above the title */
 .xa .cv-row { grid-template-columns: 22.5mm 1fr !important; gap: 1.5mm !important; }
 .xb .cv-row { display: block !important; }
 .xb .cv-when { display: block; font-size: 7.6pt; padding-top: 0; margin-bottom: .5mm; }
-.xa .cv-row + .cv-row, .xb .cv-row + .cv-row { margin-top: 3.6mm !important; }
+.xa .cv-row + .cv-row, .xb .cv-row + .cv-row { margin-top: 4.4mm !important; }
 .xa .cv-row, .xb .cv-row { padding-top: 2mm !important; }
-.xa .cv-row ul, .xb .cv-row ul { margin-top: 1mm; gap: .6mm; }
+.xa .cv-row ul, .xb .cv-row ul { margin-top: 1.4mm; gap: 1mm; }
+.xb .cv-row li { line-height: 1.5; }
 .xa .cv-place, .xb .cv-place { margin-top: .4mm; }
 
 .cv-cols { display: grid; grid-template-columns: .92fr 1.08fr; gap: 8mm; flex: 1; }
