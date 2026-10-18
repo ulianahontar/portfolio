@@ -200,7 +200,7 @@ function caseVisual(v) {
   if (v.type === 'image') return `<figure class="cv-img">${img(v.img, v.alt, v.w, v.h)}</figure>`;
   if (v.type === 'pair') return `<div class="cv-pair">${v.items.map(([im, w, h, alt]) => `<figure class="cv-img">${img(im, alt, w, h)}</figure>`).join('')}</div>`;
   if (v.type === 'screens')
-    return `<div class="cv-card cv-screens n${v.items.length}${v.small ? ' small' : ''}">${v.items.map(([im, h, p, alt]) => `<figure>${img(im, alt, 786, 1704, 'scr')}${h || p ? `<figcaption>${h ? `<b>${esc(h)}</b>` : ''}${p ? `<span>${esc(p)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    return `<div class="cv-card cv-screens n${v.items.length}${v.small ? ' small' : ''}">${v.items.map(([im, h, p, alt]) => `<figure>${img(im, alt, 786, 1704, 'scr')}${h || p ? `<figcaption>${h ? `<b>${esc(h)}</b>` : ''}${p ? `<span>${esc(p)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}${v.items.some((x) => x[2]) ? `<ul class="cv-notes">${v.items.map(([, h, p]) => `<li><b>${esc(h)}</b> — ${esc(p)}</li>`).join('')}</ul>` : ''}</div>`;
   return '';
 }
 function bento(b) {
