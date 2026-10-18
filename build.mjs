@@ -53,6 +53,7 @@ function trio(v, alt, eager = false) {
 }
 function visual(v, title) {
   if (v.type === 'trio') return trio(v, `${title}: three app screens`);
+  if (v.type === 'image') return `<figure class="card-img"><img src="/img/${v.image}.webp" alt="${esc(v.alt || title)}" width="${v.w}" height="${v.h}" loading="lazy" decoding="async"></figure>`;
   if (v.type === 'laptop') return laptop(v.images[0], `${title} website`);
   if (v.type === 'phones')
     return `<div class="phones n${v.images.length}">${v.images.map((im, i) => phone(im, `${title} screen`, `ph${i}`)).join('')}</div>`;

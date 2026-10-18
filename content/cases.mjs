@@ -26,7 +26,7 @@ export default [
     slug: 'rc-pto',
     num: '02',
     bg: '#062653', fg: '#FFFFFF', muted: '#B9C2E8', accent: '#FFD600', line: '#2B4A86',
-    card: { type: 'browser', images: ['rc-home'] },
+    card: { type: 'image', image: 'rc2-cover', w: 2400, h: 1800, alt: 'MacBook on a dark rock showing the new RC PTO No.1 home page' },
     cover: { type: 'image', image: 'rc2-cover', w: 2400, h: 1800 },
     protos: [
       ['Desktop prototype', 'https://www.figma.com/proto/1XfpQodohpwd7njpMEu27Y/RC-PTO-case-study?node-id=20-4727&page-id=4%3A4&starting-point-node-id=20%3A4727&scaling=scale-down-width&content-scaling=fixed'],

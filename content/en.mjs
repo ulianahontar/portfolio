@@ -217,7 +217,7 @@ export default {
       meta: 'Website redesign · Course project · Real client · 2026',
       coverMeta: 'Website redesign · Real client',
       tags: ['UX audit', 'Information architecture', 'Responsive design'],
-      summary: 'Restructuring a content-heavy vocational centre website so applicants find what they need fast.',
+      summary: 'Redesign of a vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
       lead: 'Redesign of a vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
       facts: { role: 'UX/UI designer, end to end', format: 'Website · desktop + mobile', tools: 'Figma, FigJam, Claude, ChatGPT', year: '2026' },
       coverAlt: 'MacBook on a dark rock showing the new RC PTO No.1 home page: “Choose a profession and master it in practice”',

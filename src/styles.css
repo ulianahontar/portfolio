@@ -682,7 +682,8 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
 .ia-act p { font-size: 13px; color: var(--grey); margin-top: 10px; max-width: 16ch; }
 
 /* one flow: white step panels on the case colour */
-.cv-flow { display: grid; gap: 0; }
+.cv-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cv-flow > li, .fl-head > div { min-width: 0; }
 .cv-flow > li:not(.fl-arr) { background: #fff; color: var(--ink); border-radius: 20px; padding: 28px 32px 32px; }
 .fl-arr { color: rgba(255,255,255,.7); font-size: 22px; line-height: 1; padding: 8px 0 8px 50px; }
 .fl-head { display: flex; gap: 16px; align-items: flex-start; }
@@ -767,4 +768,28 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .cv-stack img { border-radius: 10px; }
   .cv-stage.header .st-img { border-radius: 6px; }
   .bc-phones { inset: 18px 10px auto; }
+}
+
+/* RC PTO mobile: crop instead of shrinking */
+@media (max-width: 600px) {
+  /* Decision 01: only the right end of the header — last menu items and the yellow button */
+  .cv-stage.header { display: block; padding: 28px 0 72px; }
+  .cv-stage.header .st-img { width: 250%; max-width: none; margin-left: -152%; border-radius: 0; }
+  /* one-flow steps: wide elements at ~0.7 of their size, cut at the panel edge */
+  .fl-img { overflow: hidden; }
+  .fl-img img { width: 546px; max-width: none; }
+  /* bento: the phones card grows with its content */
+  .bento.rc .big { grid-row: auto; justify-content: flex-start; }
+  .bento.rc .big .bc-phones { position: relative; inset: auto; margin: 0 0 20px; }
+  .bento.rc .big::after { height: 30%; }
+}
+/* home card with the cover photo, as in the case hero */
+.card-img { width: 100%; max-width: 640px; overflow: hidden; border-radius: var(--r-card); align-self: center; margin-bottom: 40px; }
+.card-img img { width: 100%; aspect-ratio: 660 / 560; object-fit: cover; }
+.case-card:hover .card-img { transform: translateY(-8px); }
+.case-card .card-img { transition: transform .6s var(--ease); }
+@media (max-width: 900px) {
+  .case-card .card-visual:has(.card-img) { align-items: center; padding-top: 20px; }
+  .card-img { margin-bottom: 0; height: 100%; }
+  .card-img img { height: 100%; aspect-ratio: auto; }
 }
