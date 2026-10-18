@@ -48,7 +48,11 @@ function webPhone(img, alt, start = 0) {
 function laptop(img, alt) {
   return `<figure class="laptop"><div class="screen"><img src="/img/${img}.webp" alt="${esc(alt)}" width="1440" height="900" loading="lazy" decoding="async"></div><div class="base" aria-hidden="true"></div></figure>`;
 }
+function trio(v, alt, eager = false) {
+  return `<div class="trio"><img class="trio-map" src="/img/${v.map}.svg" alt="" aria-hidden="true" width="1110" height="720"><img class="trio-img" src="/img/${v.image}.webp" alt="${esc(alt)}" width="2400" height="1494"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></div>`;
+}
 function visual(v, title) {
+  if (v.type === 'trio') return trio(v, `${title}: three app screens`);
   if (v.type === 'laptop') return laptop(v.images[0], `${title} website`);
   if (v.type === 'phones')
     return `<div class="phones n${v.images.length}">${v.images.map((im, i) => phone(im, `${title} screen`, `ph${i}`)).join('')}</div>`;
@@ -116,7 +120,7 @@ function caseCard(L, c, i) {
   return `<article class="case-card" style="--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line};--i:${i}${c.glow ? `;--glow:${c.glow}` : ''}">
     <a class="card-link" href="${L.prefix}/work/${c.slug}/" aria-label="${esc(t.title)} — ${esc(L.t.ui.viewCase)}"></a>
     <div class="card-text">
-      <p class="card-meta">${esc(t.meta)}</p>
+      <p class="card-meta">${esc(t.coverMeta || t.meta)}</p>
       <h3 class="card-title">${esc(t.title)}</h3>
       <p class="card-sum">${esc(t.summary)}</p>
       <ul class="tags">${t.tags.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
@@ -280,7 +284,7 @@ function casePage(L, c, idx) {
   const navList = S.map((s, i) => `<li><a href="#${id(s)}"><i aria-hidden="true"></i><span class="n">${num(i)}</span> ${esc(s.name)}</a></li>`).join('');
 
   const coverVisual = c.cover.type === 'trio'
-    ? `<div class="trio"><img class="trio-map" src="/img/${c.cover.map}.svg" alt="" aria-hidden="true" width="1110" height="720"><img class="trio-img" src="/img/${c.cover.image}.webp" alt="${esc(t.coverAlt)}" width="2400" height="1494" fetchpriority="high"></div>`
+    ? trio(c.cover, t.coverAlt, true)
     : visual(c.cover, t.title);
 
   const body = `

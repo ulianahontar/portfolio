@@ -106,7 +106,7 @@ export default {
       meta: 'Mobile app · Course project · 2026',
       coverMeta: 'Course project · Mobile app',
       tags: ['User flows', 'Interactive prototype', 'Usability testing'],
-      summary: 'A parking app where drivers see the price before paying and pay from one screen.',
+      summary: 'One app for paid parking across Ukraine — calm until you need to act.',
       lead: 'One app for paid parking across Ukraine — calm until you need to act.',
       facts: { role: 'UI/UX designer, end to end', format: 'iOS app · 49 screens', tools: 'Figma, FigJam, Figma Make, Claude', year: '2026' },
       coverAlt: 'Three Parking App screens: parking setup, the map with price pins and the active parking timer',
