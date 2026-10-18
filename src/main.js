@@ -68,6 +68,51 @@ if (sections.length && 'IntersectionObserver' in window) {
   sections.forEach((s) => io.observe(s));
 }
 
+// Case page: the section list follows the scroll (IntersectionObserver), clicks scroll smoothly
+const cnav = document.querySelector('.case-nav');
+if (cnav) {
+  const links = [...cnav.querySelectorAll('a[href^="#"]')];
+  const secs = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const strip = matchMedia('(max-width: 1100px)');
+  let current = '';
+  const setActive = (id) => {
+    if (!id || id === current) return;
+    current = id;
+    links.forEach((a) => {
+      const on = a.hash === '#' + id;
+      a.classList.toggle('on', on);
+      on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+      if (on && strip.matches) cnav.scrollTo({ left: a.offsetLeft - 16, behavior: still.matches ? 'auto' : 'smooth' });
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const pick = () => {
+      const vis = secs.filter((s) => seen.has(s.id));
+      if (vis.length) setActive(vis[vis.length - 1].id);
+      else if (secs[0] && secs[0].getBoundingClientRect().top > innerHeight * 0.35) setActive(secs[0].id);
+    };
+    const spy = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+      pick();
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    secs.forEach((s) => spy.observe(s));
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
+  }
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    const t = document.getElementById(a.hash.slice(1));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.hash);
+    setActive(t.id);
+    t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+  }));
+}
+
 // Card click: short press + ripple, then go to the case (the view transition takes over)
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.case-card .card-link').forEach((a) => {
@@ -112,7 +157,7 @@ if (!calm && 'IntersectionObserver' in window) {
 
 // Sections ease in as they enter the screen
 if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
-  const sel = '.sec .label, .sec .h2, .sec .lead, .ctx-card, .approach li, .process li, .feat-row, .feat-phones > div, .more-desk > div, .more-mob > div, .decision, .result > div, .quote, .nexts li, .bring, .skill-group, .steps li, .timeline li, .teaser > div, .work .h2';
+  const sel = '.cs .label, .cs-h, .cs-p, .cols li, .cv-img, .cv-card, .dec, .bento-c, .feat, .sec .label, .sec .h2, .sec .lead, .ctx-card, .approach li, .process li, .feat-row, .feat-phones > div, .more-desk > div, .more-mob > div, .decision, .result > div, .quote, .nexts li, .bring, .skill-group, .steps li, .timeline li, .teaser > div, .work .h2';
   const els = [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().top > innerHeight * 0.9);
   els.forEach((el) => {
     const sibs = [...el.parentElement.children].filter((x) => x.matches(sel));
