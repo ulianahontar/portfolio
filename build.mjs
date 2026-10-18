@@ -219,6 +219,7 @@ function casePage(L, c, idx) {
         <p class="card-meta">${esc(t.meta)}</p>
         <h1 class="case-title">${esc(t.title)}</h1>
         <p class="case-lead">${esc(t.lead)}</p>
+        ${c.prototype || c.coded ? `<div class="cover-protos">${c.prototype ? `<a class="btn on-cover" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>` : ''}${c.coded ? `<a class="btn ghost-cover" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>` : ''}</div>` : ''}
         <dl class="facts">
           <div><dt>${esc(u.role)}</dt><dd>${esc(t.facts.role)}</dd></div>
           <div><dt>${esc(u.format)}</dt><dd>${esc(t.facts.format)}</dd></div>

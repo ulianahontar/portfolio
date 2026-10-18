@@ -140,7 +140,7 @@ export default {
       features: {
         title: 'Find parking, pay and keep it under control',
         items: [
-          ['park-map', 'Find on the map', 'The map of Lviv is the main workspace. A pin opens a compact card with zone, price, distance and free spots.'],
+          ['park-map', 'Find on the map', 'The map is the main workspace. Every pin shows its hourly price, so drivers compare at a glance; the selected one becomes the only bright spot on the map.'],
           ['park-setup', 'Set & pay on one screen', 'Hourly or daily, any time plus +1/+2/+3 chips. Vehicle, card and total stay in view; a native-style sheet confirms payment.'],
           ['park-warning', 'Control the session', 'A large timer leads. 15 minutes before the end Extend becomes the main action; when time is up — a receipt and “Park again”.'],
           ['park-fines', 'History & fines', 'Past sessions with receipts. Fines split into Unpaid and Paid and are paid through the same confirmation sheet.'],
