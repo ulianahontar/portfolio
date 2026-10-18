@@ -185,40 +185,113 @@ function about(L) {
 }
 
 // ---------- Case ----------
+// One template for every case: cover, then numbered sections with a sticky list on the left (desktop).
+// Each section: label, heading, optional paragraph, visuals below at full column width.
+const img = (name, alt, w, h, cls = '') =>
+  `<img${cls ? ` class="${cls}"` : ''} src="/img/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+function protoBtns(c, u, cls = '') {
+  const b = [];
+  if (c.prototype) b.push(`<a class="btn pbtn fill ${cls}" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>`);
+  if (c.coded) b.push(`<a class="btn pbtn line ${cls}" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>`);
+  return b.length ? `<div class="pbtns">${b.join('')}</div>` : '';
+}
+function caseVisual(v) {
+  if (!v) return '';
+  if (v.type === 'image') return `<figure class="cv-img">${img(v.img, v.alt, v.w, v.h)}</figure>`;
+  if (v.type === 'pair') return `<div class="cv-pair">${v.items.map(([im, w, h, alt]) => `<figure class="cv-img">${img(im, alt, w, h)}</figure>`).join('')}</div>`;
+  if (v.type === 'screens')
+    return `<div class="cv-card cv-screens n${v.items.length}${v.small ? ' small' : ''}">${v.items.map(([im, h, p, alt]) => `<figure>${img(im, alt, 786, 1704, 'scr')}${h || p ? `<figcaption>${h ? `<b>${esc(h)}</b>` : ''}${p ? `<span>${esc(p)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>`;
+  return '';
+}
+function bento(b) {
+  const card = (cls, inner, k) => `<div class="bento-c ${cls}">${inner}<div class="bc-txt"><h3>${esc(k.title)}</h3><p>${esc(k.text)}</p></div></div>`;
+  const pin = (p, cls = '') => `<span class="pin ${cls}">₴${p}</span>`;
+  return `<div class="bento">
+    ${card('dark big', `<div class="bc-wall">${img(b.screens.img, b.screens.alt, 960, 1040)}</div><span class="bc-num" aria-hidden="true">${esc(b.screens.num)}</span>`, { title: b.screens.title, text: b.screens.text }).replace('<h3>', `<h3><span class="sr-only">${esc(b.screens.num)} </span>`)}
+    ${card('light', `<span class="bc-out" aria-hidden="true">${esc(b.wireframes.num)}</span>`, b.wireframes).replace('<h3>', `<h3><span class="sr-only">${esc(b.wireframes.num)} </span>`)}
+    ${card('dark', `<div class="bc-timers" aria-hidden="true"><span>01:24:36</span><span class="t-act">00:15:00</span><span class="t-over">00:00:00</span></div>`, b.states)}
+    ${card('light wide', `<div class="bc-colour" aria-hidden="true"><div class="bar"><i class="c60"></i><i class="c30"></i><i class="c10"></i></div><div class="bar-k"><span class="c60">Base · 60%</span><span class="c30">Surfaces · 30%</span><span class="c10">Action</span></div><div class="dots"><span><i class="urgent"></i>Urgent</span><span><i class="success"></i>Success</span></div></div>`, b.colour)}
+    ${card('dark', `<div class="bc-pins" aria-hidden="true">${pin(30, 'p1')}${pin(35, 'p2')}${pin(40, 'p3')}${pin(45, 'sel')}</div>`, b.pins)}
+    ${card('light wide', `<div class="bc-push">${img(b.reminder.img, b.reminder.alt, 975, 240)}</div>`, b.reminder)}
+    ${card('dark', `<span class="bc-out" aria-hidden="true">${esc(b.prototypes.num)}</span>`, b.prototypes).replace('<h3>', `<h3><span class="sr-only">${esc(b.prototypes.num)} </span>`)}
+  </div>`;
+}
 function casePage(L, c, idx) {
   const t = L.t.cases[c.slug], u = L.t.ui;
   const next = cases[(idx + 1) % cases.length];
   const nt = L.t.cases[next.slug];
   const vars = `--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line}`;
-  const f = t.features;
-  const more = f.more
-    ? `<div class="more"><h3 class="more-title">${esc(f.more.title)}</h3>
-      <p class="more-k">${esc(f.more.desktopLabel)}</p>
-      <div class="more-desk n${f.more.desktop.length}">${f.more.desktop.map(([im, cap]) => `<div>${laptop(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
-      <p class="more-k">${esc(f.more.mobileLabel)} <span class="hint"><svg class="scroll-ic" viewBox="0 0 16 26" aria-hidden="true"><rect x="1" y="1" width="14" height="24" rx="7"/><circle class="wheel" cx="8" cy="8" r="2"/></svg>${esc(f.more.mobileHint)}</span></p>
-      <div class="more-mob">${f.more.mobile.map(([im, cap, st]) => `<div>${webPhone(im, cap, st)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>`
-    : '';
-  const featureBlock = f.laptop
-    ? `<div class="feat-rows">${f.items.map((it, i) => `<div class="feat-row${i % 2 ? ' rev' : ''}">${laptop(it[0], it[1])}<div class="feat-txt"><span class="n">0${i + 1}</span><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div></div>`).join('')}</div>${more}`
-    : `<div class="feat-phones">${f.items.map((it) => `<div>${phone(it[0], it[1])}<h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>`).join('')}</div>${f.gallery ? `<div class="more"><h3 class="more-title">${esc(f.gallery.title)}</h3><div class="more-mob gal">${f.gallery.items.map(([im, cap]) => `<div>${phone(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div></div>` : ''}`;
-  const dec = t.decisions.items.map((d, i) => `
-    <article class="decision">
-      <div class="dec-head"><span class="outline-num md" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(d.title)}</h3></div>
-      <dl class="dec-body">
-        <div><dt>${esc(u.problem)}</dt><dd>${esc(d.problem)}</dd></div>
-        ${d.feedback ? `<div><dt>${esc(u.feedback)}</dt><dd>${esc(d.feedback)}</dd></div>` : `<div><dt>${esc(u.hypothesis)}</dt><dd>${esc(d.hypothesis)}</dd></div>`}
-        <div><dt>${esc(u.solution)}</dt><dd>${esc(d.solution)}</dd></div>
-        <div class="proof ${d.validated ? 'yes' : 'no'}"><dt>${esc(u.proof)}</dt><dd>${esc(d.proof)}</dd></div>
-      </dl>
-    </article>`).join('');
+  const S = [];
+  const add = (name, html) => S.push({ name, html });
+  const names = t.secNames || [u.sec[0], u.sec[1], u.sec[2], u.sec[3], u.sec[4], u.testSec, u.sec[5], u.sec[6]];
+  const head = (title, text, cls = '') => `<h2 class="h2 cs-h">${esc(title)}</h2>${text ? `<p class="lead cs-p ${cls}">${esc(text)}</p>` : ''}`;
+  const cols = (items, n) => `<ol class="cols n${n}">${items.map((k) => `<li><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></li>`).join('')}</ol>`;
+
+  // 01 Context
+  add(names[0], head(t.context.title, t.context.text) + cols(t.context.cards, Math.min(t.context.cards.length, 3)));
+  // 02 Approach
+  add(names[1], head(t.approach.title, t.approach.text) +
+    (t.approach.steps ? `<ol class="approach">${t.approach.steps.map((s, i) => `<li class="${i === t.approach.steps.length - 1 ? 'final' : ''}" style="${vars}"><span class="k">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('')}</ol>` : '') +
+    (t.approach.visuals || []).map(caseVisual).join(''));
+  // 03 Process
+  add(names[2], head(t.process.title) + cols(t.process.steps, t.process.steps.length));
+  // 04 Key feature(s)
+  if (t.feature) add(names[3], head(t.feature.title, t.feature.text) + caseVisual(t.feature.visual));
+  else if (t.features) {
+    const f = t.features;
+    const items = f.items.map((it, i) => `<div class="feat">
+      <div class="feat-head"><span class="n">0${i + 1}</span><h3>${esc(it[1])}</h3><p>${esc(it[2])}</p></div>
+      <div class="cv-card themed" style="${vars}">${f.laptop ? laptop(it[0], it[1]) : phone(it[0], it[1])}</div></div>`).join('');
+    const m = f.more;
+    const more = m ? `<div class="feat more2"><div class="feat-head"><h3>${esc(m.title)}</h3></div>
+      <div class="cv-card themed" style="${vars}">
+        <p class="more-k">${esc(m.desktopLabel)}</p>
+        <div class="more-desk n${m.desktop.length}">${m.desktop.map(([im, cap]) => `<div>${laptop(im, cap)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
+        <p class="more-k">${esc(m.mobileLabel)} <span class="hint"><svg class="scroll-ic" viewBox="0 0 16 26" aria-hidden="true"><rect x="1" y="1" width="14" height="24" rx="7"/><circle class="wheel" cx="8" cy="8" r="2"/></svg>${esc(m.mobileHint)}</span></p>
+        <div class="more-mob">${m.mobile.map(([im, cap, st]) => `<div>${webPhone(im, cap, st)}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>
+      </div></div>` : '';
+    add(names[3], head(f.title) + `<div class="feats">${items}${more}</div>`);
+  }
+  // 05 Key decisions
+  const dec = t.decisions.items.map((d, i) => {
+    const mid = [[u.problem, d.problem], d.feedback ? [u.feedback, d.feedback] : d.hypothesis ? [u.hypothesis, d.hypothesis] : null].filter(Boolean);
+    const right = [[u.solution, d.solution], d.proof ? [u.proof, d.proof, d.validated ? 'yes' : 'no'] : null].filter(Boolean);
+    const dl = (rows) => `<dl>${rows.map(([k, v, p]) => `<div${p ? ` class="proof ${p}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    return `<article class="dec">
+      <div class="dec-row"><div class="dec-name"><p class="k">${esc(u.decision)} 0${i + 1}</p><h3>${esc(d.title)}</h3></div>${dl(mid)}${dl(right)}</div>
+      ${caseVisual(d.visual)}
+    </article>`;
+  }).join('');
+  add(names[4], head(t.decisions.title.replace('‖', '')) + `<div class="decs">${dec}</div>`);
+  // 06 Testing (only when the case has a test)
+  if (t.finding) add(names[5], head(t.finding.title) + `<div class="decisions"><article class="decision finding"><dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></article></div>`);
+  // Result
+  const rn = t.secNames ? names[6] : u.sec[5];
+  if (t.result.bento) add(rn, head(t.result.title) + bento(t.result.bento));
+  else add(rn, head(t.result.title) + `<ol class="cols n${t.result.items.length} result">${t.result.items.map((r) => `<li><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('')}</ol>${t.result.quote ? `<p class="quote">${esc(t.result.quote)}</p>` : ''}`);
+  // Reflection / Next steps
+  const ln = t.secNames ? names[7] : u.sec[6];
+  if (t.reflection) add(ln, head(t.reflection.title, t.reflection.text));
+  else if (t.next) add(ln, head(t.next.title) + cols(t.next.items, Math.min(t.next.items.length, 4)));
+
+  const id = (s) => 's-' + s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+  const num = (i) => String(i + 1).padStart(2, '0');
+  const sections = S.map((s, i) => `<section class="cs" id="${id(s)}" aria-labelledby="${id(s)}-h">${label(`${num(i)} · ${s.name}`).replace('<p class="label', `<p id="${id(s)}-h" class="label`)}${s.html}</section>`).join('\n');
+  const navList = S.map((s, i) => `<li><a href="#${id(s)}"><i aria-hidden="true"></i><span class="n">${num(i)}</span> ${esc(s.name)}</a></li>`).join('');
+
+  const coverVisual = c.cover.type === 'trio'
+    ? `<div class="trio"><img class="trio-map" src="/img/${c.cover.map}.svg" alt="" aria-hidden="true" width="1110" height="720"><img class="trio-img" src="/img/${c.cover.image}.webp" alt="${esc(t.coverAlt)}" width="2400" height="1494" fetchpriority="high"></div>`
+    : visual(c.cover, t.title);
+
   const body = `
   <section class="cover" style="${vars}">
     <div class="wrap cover-grid">
       <div class="cover-text">
         <a class="back" href="${L.prefix}/#work">← ${esc(u.allWork)}</a><span class="count">${c.num} / 0${cases.length}</span>
-        <p class="card-meta">${esc(t.meta)}</p>
+        <p class="card-meta">${esc(t.coverMeta || t.meta)}</p>
         <h1 class="case-title">${esc(t.title)}</h1>
         <p class="case-lead">${esc(t.lead)}</p>
+        ${protoBtns(c, u)}
         <dl class="facts">
           <div><dt>${esc(u.role)}</dt><dd>${esc(t.facts.role)}</dd></div>
           <div><dt>${esc(u.format)}</dt><dd>${esc(t.facts.format)}</dd></div>
@@ -226,61 +299,25 @@ function casePage(L, c, idx) {
           <div><dt>${esc(u.year)}</dt><dd>${esc(t.facts.year)}</dd></div>
         </dl>
       </div>
-      <div class="cover-visual" style="view-transition-name: v-${c.slug}">${visual(c.cover, t.title)}</div>
+      <div class="cover-visual" style="view-transition-name: v-${c.slug}">${coverVisual}</div>
     </div>
   </section>
 
-  <section class="sec"><div class="wrap ctx">
-    <div>${label(`01 · ${u.sec[0]}`)}<h2 class="h2">${esc(t.context.title)}</h2><p class="lead">${esc(t.context.text)}</p></div>
-    <div class="ctx-cards">${t.context.cards.map((k) => `<div class="ctx-card"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div>`).join('')}</div>
-  </div></section>
-
-  <section class="sec soft"><div class="wrap">
-    ${label(`02 · ${u.sec[1]}`)}<h2 class="h2">${esc(t.approach.title)}</h2><p class="lead narrow">${esc(t.approach.text)}</p>
-    <ol class="approach">${t.approach.steps.map((s, i) => `<li class="${i === t.approach.steps.length - 1 ? 'final' : ''}" style="${vars}"><span class="k">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('')}</ol>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    ${label(`03 · ${u.sec[2]}`)}<h2 class="h2">${esc(t.process.title)}</h2>
-    <ol class="process">${t.process.steps.map((s, i) => `<li><span class="n">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
-  </div></section>
-
-  <section class="sec themed" style="${vars}"><div class="wrap">
-    ${label(`04 · ${u.sec[3]}`, 'on-dark')}<h2 class="h2">${esc(f.title)}</h2>
-    ${featureBlock}
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    ${label(`05 · ${u.sec[4]}`)}<h2 class="h2">${two(t.decisions.title)}</h2>
-    <div class="decisions">${dec}</div>
-  </div></section>
-
-${t.finding ? `
-  <section class="sec"><div class="wrap">
-    ${label(`06 · ${u.testSec}`)}<h2 class="h2">${esc(t.finding.title)}</h2>
-    <div class="decisions"><article class="decision finding">
-      <dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
-    </article></div>
-  </div></section>` : ''}
-
-  <section class="sec soft"><div class="wrap">
-    ${label(`${t.finding ? '07' : '06'} · ${u.sec[5]}`)}<h2 class="h2">${esc(t.result.title)}</h2>
-    <div class="grid3 result">${t.result.items.map((r) => `<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('')}</div>
-    <p class="quote">${esc(t.result.quote)}</p>
-    ${c.prototype || c.coded ? `<div class="row protos">${c.prototype ? `<a class="btn dark" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>` : ''}${c.coded ? `<a class="btn light" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>` : ''}</div>${c.coded ? `<p class="proto-note">${esc(u.codedNote)}</p>` : ''}` : ''}
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    ${label(`${t.finding ? '08' : '07'} · ${u.sec[6]}`)}<h2 class="h2">${esc(t.next.title)}</h2>
-    <ol class="grid3 nexts">${t.next.items.map((r, i) => `<li><span class="n">0${i + 1}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('')}</ol>
-  </div></section>
-
-  <section class="sec next-sec"><div class="wrap">
-    <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}${next.glow ? `;--glow:${next.glow}` : ''}${next.halo ? `;--halo:${next.halo}` : ''}">
-      <span class="k">${esc(u.nextCase)}</span><span class="next-title">${esc(nt.title)} ${arrow}</span><span class="next-meta">${esc(nt.meta)}</span>
-      <span class="outline-num" aria-hidden="true" data-n="${next.num}">${next.num}</span>
-    </a>
-  </div></section>`;
+  <div class="wrap case-body">
+    <nav class="case-nav" aria-label="${esc(u.caseNav)}">
+      <ol>${navList}</ol>
+      ${protoBtns(c, u, 'sm')}
+    </nav>
+    <div class="case-main">
+${sections}
+      <div class="next-wrap">
+        <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}${next.glow ? `;--glow:${next.glow}` : ''}${next.halo ? `;--halo:${next.halo}` : ''}">
+          <span class="k">${esc(u.nextCase)}</span><span class="next-title">${esc(nt.title)} ${arrow}</span><span class="next-meta">${esc(nt.meta)}</span>
+          <span class="outline-num" aria-hidden="true" data-n="${next.num}">${next.num}</span>
+        </a>
+      </div>
+    </div>
+  </div>`;
   return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
 }
 
