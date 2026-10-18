@@ -194,20 +194,54 @@ function about(L) {
 const img = (name, alt, w, h, cls = '') =>
   `<img${cls ? ` class="${cls}"` : ''} src="/img/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
 function protoBtns(c, u, cls = '') {
-  const b = [];
-  if (c.prototype) b.push(`<a class="btn pbtn fill ${cls}" href="${c.prototype}" target="_blank" rel="noopener">${esc(u.openPrototype)} ${ext}</a>`);
-  if (c.coded) b.push(`<a class="btn pbtn line ${cls}" href="${c.coded}" target="_blank" rel="noopener">${esc(u.openCoded)} ${ext}</a>`);
-  return b.length ? `<div class="pbtns">${b.join('')}</div>` : '';
+  const list = c.protos || [c.prototype && [u.openPrototype, c.prototype], c.coded && [u.openCoded, c.coded]].filter(Boolean);
+  if (!list.length) return '';
+  return `<div class="pbtns">${list.map(([txt, href], i) => `<a class="btn pbtn ${i ? 'line' : 'fill'} ${cls}" href="${href}" target="_blank" rel="noopener">${esc(txt)} ${ext}</a>`).join('')}</div>`;
 }
+const arches = (list) => `<div class="arches" aria-hidden="true">${list.map(([cls, l, t, w, h]) => `<i class="${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></i>`).join('')}</div>`;
 function caseVisual(v) {
   if (!v) return '';
   if (v.type === 'image') return `<figure class="cv-img">${img(v.img, v.alt, v.w, v.h)}</figure>`;
   if (v.type === 'pair') return `<div class="cv-pair">${v.items.map(([im, w, h, alt]) => `<figure class="cv-img">${img(im, alt, w, h)}</figure>`).join('')}</div>`;
   if (v.type === 'screens')
     return `<div class="cv-card cv-screens n${v.items.length}${v.small ? ' small' : ''}">${v.items.map(([im, h, p, alt]) => `<figure>${img(im, alt, 786, 1704, 'scr')}${h || p ? `<figcaption>${h ? `<b>${esc(h)}</b>` : ''}${p ? `<span>${esc(p)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}${v.items.some((x) => x[2]) ? `<ul class="cv-notes">${v.items.map(([, h, p]) => `<li><b>${esc(h)}</b> — ${esc(p)}</li>`).join('')}</ul>` : ''}</div>`;
+  if (v.type === 'note') return `<div class="cv-note"><span class="chip">${esc(v.chip)}</span><p>${esc(v.text)}</p></div>`;
+  if (v.type === 'ia') {
+    const ol = (n, cls) => `<span class="ia-num ${cls}" aria-hidden="true">${n}</span>`;
+    return `<div class="cv-card cv-ia">
+      <div class="ia-col"><p class="ia-k"><span class="sr-only">${esc(v.before.num)} </span>${ol(esc(v.before.num), '')}${esc(v.before.label)}</p><ul class="ia-old">${v.before.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="ia-col"><p class="ia-k"><span class="sr-only">${esc(v.after.num)} </span>${ol(esc(v.after.num), 'blue')}${esc(v.after.label)}</p>
+        <div class="ia-new"><ul>${v.after.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="ia-act"><span class="apply">${esc(v.after.action)}</span><p>${esc(v.after.note)}</p></div></div></div>
+    </div>`;
+  }
+  if (v.type === 'flow')
+    return `<ol class="cv-card case cv-flow">${v.steps.map(([n, h, p, im, w, ht, alt]) => `<li><div class="fl-head"><span class="fl-n">${esc(n)}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div><div class="fl-img">${img(im, alt, w, ht)}</div></li>`).join('<li class="fl-arr" aria-hidden="true">↓</li>')}</ol>`;
+  if (v.type === 'devices')
+    return `<div class="cv-card case cv-devices">${v.items.map(([im, cap, alt]) => `<figure>${phone(im, alt)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+  if (v.type === 'stage')
+    return `<figure class="cv-card case cv-stage ${v.cls || ''}">${v.arches ? arches(v.arches) : ''}${img(v.img, v.alt, v.w, v.h, 'st-img')}</figure>`;
+  if (v.type === 'panels')
+    return `<div class="cv-card case cv-panels">${v.arches ? arches(v.arches) : ''}${v.items.map(([cap, im, w, h, alt, cls]) => `<figure class="pn ${cls || ''}"><figcaption>${esc(cap)}</figcaption>${img(im, alt, w, h)}</figure>`).join('')}</div>`;
+  if (v.type === 'stack')
+    return `<div class="cv-card cv-stack">${v.items.map(([cap, im, w, h, alt]) => `<figure><figcaption>${esc(cap)}</figcaption>${img(im, alt, w, h)}</figure>`).join('')}</div>`;
+  if (v.type === 'wall')
+    return `<figure class="cv-card case cv-wall">${img(v.img, v.alt, v.w, v.h)}<figcaption>${esc(v.caption)}</figcaption></figure>`;
   return '';
 }
+function rcBento(b) {
+  const card = (cls, inner, k) => `<div class="bento-c ${cls}">${inner}<div class="bc-txt">${k.title ? `<h3>${esc(k.title)}</h3>` : ''}${k.text ? `<p>${esc(k.text)}</p>` : ''}</div></div>`;
+  return `<div class="bento rc">
+    ${card('case big', `${arches([['blue', 62, 50, 42, 70]])}<div class="bc-phones">${b.mobile.screens.map(([im, alt], i) => `<div class="bp bp${i}">${phone(im, alt)}</div>`).join('')}</div>`, b.mobile)}
+    ${card('light', `<span class="bc-big" aria-hidden="true">${esc(b.ia.big)}</span>`, b.ia).replace('<h3>', `<h3><span class="sr-only">${esc(b.ia.big)}: </span>`)}
+    ${card('blue', `<span class="bc-out" aria-hidden="true">${esc(b.catalog.num)}</span>`, { title: b.catalog.title }).replace('<h3>', `<h3><span class="sr-only">${esc(b.catalog.num)} </span>`)}
+    ${card('light wide', `<div class="bc-sw" aria-hidden="true">${b.palette.colours.map(([n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</div>`, b.palette)}
+    ${card('light', `<div class="bc-bases" aria-hidden="true">${b.bases.pills.map((p, i) => `<span class="${i ? '' : 'on'}">${esc(p)}</span>`).join('')}</div>`, b.bases)}
+    ${card('case wide', `<div class="bc-arches" aria-hidden="true"><i class="blue" style="height:60%"></i><i class="yellow" style="height:84%"></i><i class="white" style="height:46%"></i><i class="blue" style="height:72%"></i></div>`, b.arches)}
+    ${card('light', `<span class="bc-aa" aria-hidden="true">Aa</span>`, b.type)}
+  </div>`;
+}
 function bento(b) {
+  if (b.kind === 'rc') return rcBento(b);
   const card = (cls, inner, k) => `<div class="bento-c ${cls}">${inner}<div class="bc-txt"><h3>${esc(k.title)}</h3><p>${esc(k.text)}</p></div></div>`;
   const pin = (p, cls = '') => `<span class="pin ${cls}">₴${p}</span>`;
   return `<div class="bento">
@@ -240,7 +274,7 @@ function casePage(L, c, idx) {
   // 03 Process
   add(names[2], head(t.process.title) + cols(t.process.steps, t.process.steps.length));
   // 04 Key feature(s)
-  if (t.feature) add(names[3], head(t.feature.title, t.feature.text) + caseVisual(t.feature.visual));
+  if (t.feature) add(names[3], head(t.feature.title, t.feature.text) + (t.feature.visuals || [t.feature.visual]).map(caseVisual).join(''));
   else if (t.features) {
     const f = t.features;
     const items = f.items.map((it, i) => `<div class="feat">
@@ -271,7 +305,7 @@ function casePage(L, c, idx) {
   if (t.finding) add(names[5], head(t.finding.title) + `<div class="decisions"><article class="decision finding"><dl class="dec-body">${t.finding.items.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></article></div>`);
   // Result
   const rn = t.secNames ? names[6] : u.sec[5];
-  if (t.result.bento) add(rn, head(t.result.title) + bento(t.result.bento));
+  if (t.result.bento) add(rn, head(t.result.title) + (t.result.visuals || []).map(caseVisual).join('') + bento(t.result.bento));
   else add(rn, head(t.result.title) + `<ol class="cols n${t.result.items.length} result">${t.result.items.map((r) => `<li><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('')}</ol>${t.result.quote ? `<p class="quote">${esc(t.result.quote)}</p>` : ''}`);
   // Reflection / Next steps
   const ln = t.secNames ? names[7] : u.sec[6];
@@ -285,6 +319,7 @@ function casePage(L, c, idx) {
 
   const coverVisual = c.cover.type === 'trio'
     ? trio(c.cover, t.coverAlt, true)
+    : c.cover.type === 'image' ? `<figure class="cover-img">${img(c.cover.image, t.coverAlt, c.cover.w, c.cover.h).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>`
     : visual(c.cover, t.title);
 
   const body = `
@@ -307,7 +342,7 @@ function casePage(L, c, idx) {
     </div>
   </section>
 
-  <div class="wrap case-body">
+  <div class="wrap case-body" style="--case:${c.bg}">
     <nav class="case-nav" aria-label="${esc(u.caseNav)}">
       <ol>${navList}</ol>
       ${protoBtns(c, u, 'sm')}

@@ -27,8 +27,11 @@ export default [
     num: '02',
     bg: '#062653', fg: '#FFFFFF', muted: '#B9C2E8', accent: '#FFD600', line: '#2B4A86',
     card: { type: 'browser', images: ['rc-home'] },
-    cover: { type: 'laptop', images: ['rc-home'] },
-    prototype: '',
+    cover: { type: 'image', image: 'rc2-cover', w: 2400, h: 1800 },
+    protos: [
+      ['Desktop prototype', 'https://www.figma.com/proto/1XfpQodohpwd7njpMEu27Y/RC-PTO-case-study?node-id=20-4727&page-id=4%3A4&starting-point-node-id=20%3A4727&scaling=scale-down-width&content-scaling=fixed'],
+      ['Mobile prototype', 'https://www.figma.com/proto/1XfpQodohpwd7njpMEu27Y/RC-PTO-case-study?node-id=27-8111&page-id=4%3A4&starting-point-node-id=27%3A8111&scaling=scale-down&content-scaling=fixed'],
+    ],
   },
   {
     slug: 'nova-sweets',
