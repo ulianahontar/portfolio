@@ -339,49 +339,78 @@ export default {
       meta: 'B2B landing page · Concept · 2026',
       coverMeta: 'Concept · B2B landing page',
       tags: ['Business model', 'Interactive builder', '3D motion'],
-      summary: 'A concept B2B landing for a premium sugar-free confectionery brand — for companies, boutique hotels, cafés and events.',
-      lead: 'A concept B2B landing for a premium sugar-free confectionery brand — for companies, boutique hotels, cafés and events.',
+      summary: 'A concept B2B landing for premium sugar-free sweets with the client’s logo — for companies first, boutique hotels and cafés second.',
+      lead: 'A concept B2B landing for premium sugar-free sweets with the client’s logo — for companies first, boutique hotels and cafés second.',
       facts: { role: 'UI/UX designer', format: 'Landing page · desktop + mobile', tools: 'Figma, Spline, Claude, Vercel', year: '2026' },
-      coverAlt: 'NOVA Sweets hero: “Sweets your clients will remember” with the gift box and floating sweets',
+      coverAlt: 'Three iPhones with the NOVA Sweets landing: the box builder, the hero with the gift box and the hotels section',
       secNames: ['Context', 'Approach', 'Process', 'Key feature', 'Key decisions', 'Testing', 'Result', 'Reflection'],
       context: {
         title: 'The goal is a partnership, not a sale',
         cards: [
           ['Product', 'Premium sugar-free sweets with the client’s logo on the box.'],
-          ['Audience', 'Companies first; boutique hotels, cafés and events second.'],
-          ['Format', 'A concept landing, built as a coded prototype on Vercel.'],
+          ['Main audience', 'Companies that order gifts for clients and teams.'],
+          ['Second audience', 'Boutique hotels and cafés.'],
+        ],
+      },
+      business: {
+        name: 'Business',
+        title: 'The business came before the design',
+        text: 'I defined the business before designing, so every section answers a real buyer question.',
+        visuals: [
+          { type: 'cols', n: 3, items: [
+            ['Box sizes and prices', '€18 / €32 / €55.'],
+            ['Minimum order', '20 boxes, or 50 with the client’s logo.'],
+            ['Volume discounts', 'The price per box drops as the order grows.'],
+            ['Delivery', 'To one office or to each address.'],
+            ['Payment terms', 'By invoice, with terms for new and regular clients.'],
+          ] },
+          { type: 'image', img: 'nv-faq', w: 1960, h: 1334, alt: 'FAQ with minimum order, lead times, delivery to each employee’s home and payment terms' },
+        ],
+      },
+      approach: {
+        title: 'Quiet luxury',
+        text: 'One chocolate colour on cream, Instrument Serif with Instrument Sans, large background words — and no second accent colour.',
+        visuals: [
+          { type: 'image', img: 'nv2-air', w: 2400, h: 1800, alt: 'MacBook Air with the NOVA hero: “Sweets your clients will remember”, the gift box and floating sweets' },
+          {
+            type: 'kit', bg: '#FBF6F1', ink: '#3A2214', serif: '"Instrument Serif", Georgia, serif', sans: '"Instrument Sans", Arial, sans-serif',
+            colours: [['Cream', '#FBF6F1'], ['Surface', '#F3E9DF'], ['Card', '#FFFFFF'], ['Chocolate', '#3A2214'], ['Deep', '#24150C']],
+            serifName: 'Instrument Serif', serifUse: 'Headlines', sansName: 'Instrument Sans', sansUse: 'Interface and body text',
+          },
+        ],
+      },
+      process: {
+        title: 'From a reference to a coded prototype',
+        steps: [
+          ['Reference concept', 'The mood and the main ideas on one page.'],
+          ['UI kit', 'Tokens and components.'],
+          ['Layout in Figma', 'Desktop and mobile.'],
+          ['Coded prototype', 'Built and deployed on Vercel.'],
+        ],
+        visuals: [{ type: 'note', chip: 'Feedback rounds', text: 'I removed the audience switch because the audiences were not equal, unified the shapes and fixed mobile.' }],
+      },
+      feature: {
+        title: 'One box tells the whole story',
+        text: 'One 3D box, built in Spline, travels through the page on scroll: it rotates in the hero, then opens to show nine sweets.',
+        visuals: [
+          { type: 'image', img: 'nv2-hand', w: 2400, h: 1800, alt: 'A hand holding an iPhone with the “Nine sweets. Zero sugar.” section and the open 3D box' },
+          { type: 'note', chip: 'Box builder', text: 'Choose a size, sweets, packaging and quantity — the price updates live, with volume discounts.' },
+          { type: 'image', img: 'nv2-macbook', w: 2400, h: 1800, alt: 'MacBook with the box builder: a tray to fill, size, sweets and packaging options' },
         ],
       },
       decisions: {
-        title: 'Six decisions behind the page',
+        title: 'Four decisions behind the page',
         items: [
           {
-            title: 'Business first',
-            text: 'I invented a realistic business model — prices, minimums, volume discounts, delivery and payment terms — so every section answers a buyer’s real question.',
-            visual: { type: 'image', img: 'nv-faq', w: 1960, h: 1334, alt: 'FAQ with minimum order, lead times, delivery to each employee’s home and payment terms' },
-          },
-          {
-            title: 'One audience focus',
-            text: 'Companies are the main audience. Hotels and cafés moved to a secondary section instead of a switch in the header — the two audiences were not equal.',
-            visual: { type: 'image', img: 'nv-hotels', w: 1960, h: 1282, alt: 'Secondary section for boutique hotels and cafés: welcome chocolates, room boxes, minibar bars and espresso pairing with prices' },
-          },
-          {
-            title: 'The box tells the story',
-            text: 'One 3D box, built in Spline, travels through the page on scroll: it rotates in the hero, swaps to the client’s logo and opens to show nine sweets.',
-            visual: { type: 'image', img: 'nv-hero', w: 1960, h: 1451, alt: 'Hero with the NOVA gift box between floating sweets and the headline “Sweets your clients will remember”' },
-          },
-          {
-            title: 'Interactive builder',
-            text: 'Choose a size, sweets, packaging and quantity. The price updates live, with volume discounts and a count-up animation.',
-            visual: { type: 'image', img: 'nv-builder', w: 1960, h: 2449, alt: 'Box builder: a tray filled with twelve sweets, size, sweets, packaging and quantity options, and the estimated total' },
+            title: 'Companies first',
+            text: 'Hotels and cafés have their own secondary section instead of an equal switch in the header.',
+            visual: { type: 'image', light: true, img: 'nv2-imac', w: 2400, h: 2194, alt: 'iMac with the section for boutique hotels and cafés: welcome chocolates, room boxes, minibar bars and espresso pairing with prices' },
           },
           {
             title: 'One shape system',
             text: 'Controls are pills, surfaces have a 16px radius, marks have 6px — the same tokens in Figma and in code.',
             visual: {
               type: 'kit', bg: '#FBF6F1', ink: '#3A2214', serif: '"Instrument Serif", Georgia, serif', sans: '"Instrument Sans", Arial, sans-serif',
-              colours: [['Cream', '#FBF6F1'], ['Surface', '#F3E9DF'], ['Card', '#FFFFFF'], ['Chocolate', '#3A2214'], ['Deep', '#24150C']],
-              serifName: 'Instrument Serif', serifUse: 'Headlines', sansName: 'Instrument Sans', sansUse: 'Interface and body text',
               shapes: [
                 ['pill', ['Controls', 'pill'], '<span class="k-btn">Request a quote</span><span class="k-chip on">Classic</span><span class="k-chip">Mini</span>'],
                 ['card', ['Surfaces', '16px'], '<span class="k-card"><i></i><i></i></span>'],
@@ -390,8 +419,13 @@ export default {
             },
           },
           {
-            title: 'Mobile pass',
-            text: 'On touch devices I removed sticky elements and scroll smoothing to stop the jitter, added a burger menu and kept the price layout stable while the numbers change.',
+            title: 'Price visible before contact',
+            text: 'Prices are open on the page, and the builder shows the total before the buyer requests a quote.',
+            visual: { type: 'image', img: 'nv-builder', w: 1960, h: 2449, alt: 'Box builder with a filled tray, options and the estimated total with a Request a quote button' },
+          },
+          {
+            title: 'Mobile without jitter',
+            text: 'No sticky elements, native scroll and a stable price layout while the numbers change.',
             visual: { type: 'devices', items: [
               ['nv-m-hero', 'Hero and burger menu', 'Mobile hero with the box, a Request a quote button and the burger menu'],
               ['nv-m-builder', 'Builder', 'Mobile box builder with a filled tray'],
@@ -401,8 +435,19 @@ export default {
         ],
       },
       result: {
-        title: 'Live as a coded prototype',
-        visuals: [{ type: 'image', img: 'nv-moments', w: 1960, h: 1456, alt: 'Moments section: photos of NOVA boxes at a team event, in a café and at a hotel turndown' }],
+        title: 'Live, responsive and documented',
+        visuals: [
+          { type: 'cols', n: 3, items: [
+            ['Live coded prototype', 'Deployed on Vercel.'],
+            ['UI kit in Figma', 'Tokens and components.'],
+            ['Responsive', 'Desktop and mobile.'],
+          ] },
+          { type: 'image', img: 'nv-moments', w: 1960, h: 1448, alt: 'Moments section: photos of NOVA boxes at a team event, in a café and at a hotel turndown' },
+        ],
+      },
+      reflection: {
+        title: 'What I’d do next',
+        text: 'Real product photography for the collections, and a usability test of the builder with 3–5 buyers.',
       },
     },
   },

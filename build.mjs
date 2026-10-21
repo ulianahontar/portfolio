@@ -53,6 +53,7 @@ function trio(v, alt, eager = false) {
 }
 function visual(v, title) {
   if (v.type === 'trio') return trio(v, `${title}: three app screens`);
+  if (v.type === 'cut') return `<figure class="card-cut"><img src="/img/${v.image}.webp" alt="${esc(v.alt || title)}" width="${v.w}" height="${v.h}" loading="lazy" decoding="async"></figure>`;
   if (v.type === 'image') return `<figure class="card-img"><img src="/img/${v.image}.webp" alt="${esc(v.alt || title)}" width="${v.w}" height="${v.h}" loading="lazy" decoding="async"></figure>`;
   if (v.type === 'laptop') return laptop(v.images[0], `${title} website`);
   if (v.type === 'phones')
@@ -200,9 +201,11 @@ function protoBtns(c, u, cls = '') {
   return `<div class="pbtns">${list.map(([txt, href], i) => `<a class="btn pbtn ${i ? 'line' : 'fill'} ${cls}" href="${href}" target="_blank" rel="noopener">${esc(txt)} ${ext}</a>`).join('')}</div>`;
 }
 const arches = (list) => `<div class="arches" aria-hidden="true">${list.map(([cls, l, t, w, h]) => `<i class="${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></i>`).join('')}</div>`;
+const cols = (items, n) => `<ol class="cols n${n}">${items.map((k) => `<li><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></li>`).join('')}</ol>`;
 function caseVisual(v) {
   if (!v) return '';
-  if (v.type === 'image') return `<figure class="cv-img">${img(v.img, v.alt, v.w, v.h)}</figure>`;
+  if (v.type === 'image') return `<figure class="cv-img${v.light ? ' light' : ''}">${img(v.img, v.alt, v.w, v.h)}</figure>`;
+  if (v.type === 'cols') return cols(v.items, v.n || Math.min(v.items.length, 3));
   if (v.type === 'pair') return `<div class="cv-pair">${v.items.map(([im, w, h, alt]) => `<figure class="cv-img">${img(im, alt, w, h)}</figure>`).join('')}</div>`;
   if (v.type === 'screens')
     return `<div class="cv-card cv-screens n${v.items.length}${v.small ? ' small' : ''}">${v.items.map(([im, h, p, alt]) => `<figure>${img(im, alt, 786, 1704, 'scr')}${h || p ? `<figcaption>${h ? `<b>${esc(h)}</b>` : ''}${p ? `<span>${esc(p)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}${v.items.some((x) => x[2]) ? `<ul class="cv-notes">${v.items.map(([, h, p]) => `<li><b>${esc(h)}</b> — ${esc(p)}</li>`).join('')}</ul>` : ''}</div>`;
@@ -227,9 +230,9 @@ function caseVisual(v) {
     return `<div class="cv-card cv-stack">${v.items.map(([cap, im, w, h, alt]) => `<figure><figcaption>${esc(cap)}</figcaption>${img(im, alt, w, h)}</figure>`).join('')}</div>`;
   if (v.type === 'kit')
     return `<div class="cv-card cv-kit" style="--k-bg:${v.bg};--k-ink:${v.ink};--k-serif:${v.serif};--k-sans:${v.sans}">
-      <div class="kit-row kit-colours">${v.colours.map(([n, c]) => `<span><i style="background:${c}"></i><b>${esc(n)}</b><small>${c}</small></span>`).join('')}</div>
-      <div class="kit-row kit-type"><div><span class="kt-serif">Aa</span><b>${esc(v.serifName)}</b><small>${esc(v.serifUse)}</small></div><div><span class="kt-sans">Aa</span><b>${esc(v.sansName)}</b><small>${esc(v.sansUse)}</small></div></div>
-      <div class="kit-row kit-shapes">${v.shapes.map(([k, cap, demo]) => `<div class="ks ks-${k}"><div class="ks-demo">${demo}</div><b>${esc(cap[0])}</b><small>${esc(cap[1])}</small></div>`).join('')}</div>
+      ${v.colours ? `<div class="kit-row kit-colours">${v.colours.map(([n, c]) => `<span><i style="background:${c}"></i><b>${esc(n)}</b><small>${c}</small></span>`).join('')}</div>` : ''}
+      ${v.serifName ? `<div class="kit-row kit-type"><div><span class="kt-serif">Aa</span><b>${esc(v.serifName)}</b><small>${esc(v.serifUse)}</small></div><div><span class="kt-sans">Aa</span><b>${esc(v.sansName)}</b><small>${esc(v.sansUse)}</small></div></div>` : ''}
+      ${v.shapes ? `<div class="kit-row kit-shapes">${v.shapes.map(([k, cap, demo]) => `<div class="ks ks-${k}"><div class="ks-demo">${demo}</div><b>${esc(cap[0])}</b><small>${esc(cap[1])}</small></div>`).join('')}</div>` : ''}
     </div>`;
   if (v.type === 'wall')
     return `<figure class="cv-card case cv-wall">${img(v.img, v.alt, v.w, v.h)}<figcaption>${esc(v.caption)}</figcaption></figure>`;
@@ -270,16 +273,16 @@ function casePage(L, c, idx) {
   const add = (name, html) => S.push({ name, html });
   const names = t.secNames || [u.sec[0], u.sec[1], u.sec[2], u.sec[3], u.sec[4], u.testSec, u.sec[5], u.sec[6]];
   const head = (title, text, cls = '') => `<h2 class="h2 cs-h">${esc(title)}</h2>${text ? `<p class="lead cs-p ${cls}">${esc(text)}</p>` : ''}`;
-  const cols = (items, n) => `<ol class="cols n${n}">${items.map((k) => `<li><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></li>`).join('')}</ol>`;
 
   // 01 Context
   add(names[0], head(t.context.title, t.context.text) + cols(t.context.cards, Math.min(t.context.cards.length, 3)));
   // 02 Approach
+  if (t.business) add(t.business.name, head(t.business.title, t.business.text) + (t.business.visuals || []).map(caseVisual).join(''));
   if (t.approach) add(names[1], head(t.approach.title, t.approach.text) +
     (t.approach.steps ? `<ol class="approach">${t.approach.steps.map((s, i) => `<li class="${i === t.approach.steps.length - 1 ? 'final' : ''}" style="${vars}"><span class="k">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('')}</ol>` : '') +
     (t.approach.visuals || []).map(caseVisual).join(''));
   // 03 Process
-  if (t.process) add(names[2], head(t.process.title) + cols(t.process.steps, t.process.steps.length));
+  if (t.process) add(names[2], head(t.process.title, t.process.text) + cols(t.process.steps, t.process.steps.length) + (t.process.visuals || []).map(caseVisual).join(''));
   // 04 Key feature(s)
   if (t.feature) add(names[3], head(t.feature.title, t.feature.text) + (t.feature.visuals || [t.feature.visual]).map(caseVisual).join(''));
   else if (t.features) {
@@ -327,6 +330,7 @@ function casePage(L, c, idx) {
 
   const coverVisual = c.cover.type === 'trio'
     ? trio(c.cover, t.coverAlt, true)
+    : c.cover.type === 'cut' ? `<figure class="cover-cut">${img(c.cover.image, t.coverAlt, c.cover.w, c.cover.h).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>`
     : c.cover.type === 'image' ? `<figure class="cover-img">${img(c.cover.image, t.coverAlt, c.cover.w, c.cover.h).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>`
     : visual(c.cover, t.title);
 

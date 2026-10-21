@@ -836,3 +836,16 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .kit-type span { font-size: 52px; }
   .kit-type > div, .ks { padding: 16px; }
 }
+/* NOVA v2 */
+.cv-img.light { background: var(--white); }
+.cs .cv-img + .cols, .cs .cols + .cv-img { margin-top: clamp(40px, 5vw, 56px); }
+.cover-cut { margin-inline: -6% -8%; }
+.cover-cut img { width: 100%; }
+.card-cut { width: 100%; max-width: 760px; align-self: center; }
+.card-cut img { width: 100%; }
+.case-card:hover .card-cut { transform: translateY(-8px); }
+.case-card .card-cut { transition: transform .6s var(--ease); }
+@media (max-width: 900px) {
+  .case-card .card-visual:has(.card-cut) { align-items: center; padding-top: 12px; }
+  .cover-cut { margin-inline: -4%; }
+}
