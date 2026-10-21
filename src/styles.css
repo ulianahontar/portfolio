@@ -849,3 +849,5 @@ body.case .nav { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0
   .case-card .card-visual:has(.card-cut) { align-items: center; padding-top: 12px; }
   .cover-cut { margin-inline: -4%; }
 }
+.cover-cut:has(img[src*="nv2-duo"]) { margin-inline: 0 -2%; max-width: 620px; margin-left: auto; }
+.card-cut:has(img[src*="nv2-duo"]) { max-width: 540px; padding-block: 24px; }
