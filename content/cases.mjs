@@ -37,8 +37,9 @@ export default [
     slug: 'nova-sweets',
     num: '03',
     bg: '#362110', fg: '#FFF7EE', muted: '#C9B3A0', accent: '#E9C9A6', glow: '#F2B97A', line: '#5A4130',
-    card: { type: 'browser', images: ['nova-home'] },
-    cover: { type: 'laptop', images: ['nova-home'] },
-    prototype: '',
+    card: { type: 'image', image: 'nv-cover', w: 1400, h: 1432, alt: 'NOVA Sweets hero with the gift box' },
+    cover: { type: 'image', image: 'nv-cover', w: 1400, h: 1432 },
+    protos: [['Coded prototype', 'https://novasweets.vercel.app']],
+    fonts: 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap',
   },
 ];

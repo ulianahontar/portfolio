@@ -218,13 +218,19 @@ function caseVisual(v) {
   if (v.type === 'flow')
     return `<ol class="cv-card case cv-flow">${v.steps.map(([n, h, p, im, w, ht, alt]) => `<li><div class="fl-head"><span class="fl-n">${esc(n)}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div><div class="fl-img">${img(im, alt, w, ht)}</div></li>`).join('<li class="fl-arr" aria-hidden="true">↓</li>')}</ol>`;
   if (v.type === 'devices')
-    return `<div class="cv-card case cv-devices">${v.items.map(([im, cap, alt]) => `<figure>${phone(im, alt)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+    return `<div class="cv-card case cv-devices n${v.items.length}">${v.items.map(([im, cap, alt]) => `<figure>${phone(im, alt)}<figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
   if (v.type === 'stage')
     return `<figure class="cv-card case cv-stage ${v.cls || ''}">${v.arches ? arches(v.arches) : ''}${img(v.img, v.alt, v.w, v.h, 'st-img')}</figure>`;
   if (v.type === 'panels')
     return `<div class="cv-card case cv-panels">${v.arches ? arches(v.arches) : ''}${v.items.map(([cap, im, w, h, alt, cls]) => `<figure class="pn ${cls || ''}"><figcaption>${esc(cap)}</figcaption>${img(im, alt, w, h)}</figure>`).join('')}</div>`;
   if (v.type === 'stack')
     return `<div class="cv-card cv-stack">${v.items.map(([cap, im, w, h, alt]) => `<figure><figcaption>${esc(cap)}</figcaption>${img(im, alt, w, h)}</figure>`).join('')}</div>`;
+  if (v.type === 'kit')
+    return `<div class="cv-card cv-kit" style="--k-bg:${v.bg};--k-ink:${v.ink};--k-serif:${v.serif};--k-sans:${v.sans}">
+      <div class="kit-row kit-colours">${v.colours.map(([n, c]) => `<span><i style="background:${c}"></i><b>${esc(n)}</b><small>${c}</small></span>`).join('')}</div>
+      <div class="kit-row kit-type"><div><span class="kt-serif">Aa</span><b>${esc(v.serifName)}</b><small>${esc(v.serifUse)}</small></div><div><span class="kt-sans">Aa</span><b>${esc(v.sansName)}</b><small>${esc(v.sansUse)}</small></div></div>
+      <div class="kit-row kit-shapes">${v.shapes.map(([k, cap, demo]) => `<div class="ks ks-${k}"><div class="ks-demo">${demo}</div><b>${esc(cap[0])}</b><small>${esc(cap[1])}</small></div>`).join('')}</div>
+    </div>`;
   if (v.type === 'wall')
     return `<figure class="cv-card case cv-wall">${img(v.img, v.alt, v.w, v.h)}<figcaption>${esc(v.caption)}</figcaption></figure>`;
   return '';
@@ -269,11 +275,11 @@ function casePage(L, c, idx) {
   // 01 Context
   add(names[0], head(t.context.title, t.context.text) + cols(t.context.cards, Math.min(t.context.cards.length, 3)));
   // 02 Approach
-  add(names[1], head(t.approach.title, t.approach.text) +
+  if (t.approach) add(names[1], head(t.approach.title, t.approach.text) +
     (t.approach.steps ? `<ol class="approach">${t.approach.steps.map((s, i) => `<li class="${i === t.approach.steps.length - 1 ? 'final' : ''}" style="${vars}"><span class="k">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join('')}</ol>` : '') +
     (t.approach.visuals || []).map(caseVisual).join(''));
   // 03 Process
-  add(names[2], head(t.process.title) + cols(t.process.steps, t.process.steps.length));
+  if (t.process) add(names[2], head(t.process.title) + cols(t.process.steps, t.process.steps.length));
   // 04 Key feature(s)
   if (t.feature) add(names[3], head(t.feature.title, t.feature.text) + (t.feature.visuals || [t.feature.visual]).map(caseVisual).join(''));
   else if (t.features) {
@@ -293,11 +299,11 @@ function casePage(L, c, idx) {
   }
   // 05 Key decisions
   const dec = t.decisions.items.map((d, i) => {
-    const mid = [[u.problem, d.problem], d.feedback ? [u.feedback, d.feedback] : d.hypothesis ? [u.hypothesis, d.hypothesis] : null].filter(Boolean);
-    const right = [[u.solution, d.solution], d.proof ? [u.proof, d.proof, d.validated ? 'yes' : 'no'] : null].filter(Boolean);
+    const mid = [d.problem && [u.problem, d.problem], d.feedback ? [u.feedback, d.feedback] : d.hypothesis ? [u.hypothesis, d.hypothesis] : null].filter(Boolean);
+    const right = [d.solution && [u.solution, d.solution], d.proof ? [u.proof, d.proof, d.validated ? 'yes' : 'no'] : null].filter(Boolean);
     const dl = (rows) => `<dl>${rows.map(([k, v, p]) => `<div${p ? ` class="proof ${p}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     return `<article class="dec">
-      <div class="dec-row"><div class="dec-name"><p class="k">${esc(u.decision)} 0${i + 1}</p><h3>${esc(d.title)}</h3></div>${dl(mid)}${dl(right)}</div>
+      <div class="dec-row${d.text ? ' one' : ''}"><div class="dec-name"><p class="k">${esc(u.decision)} 0${i + 1}</p><h3>${esc(d.title)}</h3></div>${d.text ? `<p class="dec-text">${esc(d.text)}</p>` : dl(mid) + dl(right)}</div>
       ${caseVisual(d.visual)}
     </article>`;
   }).join('');
@@ -307,6 +313,7 @@ function casePage(L, c, idx) {
   // Result
   const rn = t.secNames ? names[6] : u.sec[5];
   if (t.result.bento) add(rn, head(t.result.title) + (t.result.visuals || []).map(caseVisual).join('') + bento(t.result.bento));
+  else if (!t.result.items) add(rn, head(t.result.title, t.result.text) + (t.result.visuals || []).map(caseVisual).join(''));
   else add(rn, head(t.result.title) + `<ol class="cols n${t.result.items.length} result">${t.result.items.map((r) => `<li><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('')}</ol>${t.result.quote ? `<p class="quote">${esc(t.result.quote)}</p>` : ''}`);
   // Reflection / Next steps
   const ln = t.secNames ? names[7] : u.sec[6];
@@ -358,7 +365,8 @@ ${sections}
       </div>
     </div>
   </div>`;
-  return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case' });
+  const extraHead = c.fonts ? `\n<link rel="stylesheet" href="${c.fonts}">` : '';
+  return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case', head: extraHead });
 }
 
 // ---------- CV (A4 page; the PDF is printed from it) ----------
