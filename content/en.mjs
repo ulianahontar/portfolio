@@ -341,7 +341,7 @@ export default {
       tags: ['Business model', 'Interactive builder', '3D motion'],
       summary: 'A concept B2B landing for premium sugar-free sweets with the client’s logo — for companies first, boutique hotels and cafés second.',
       lead: 'A concept B2B landing for premium sugar-free sweets with the client’s logo — for companies first, boutique hotels and cafés second.',
-      facts: { role: 'UI/UX designer', format: 'Landing page · desktop + mobile', tools: 'Figma, Spline, Claude, Vercel', year: '2026' },
+      facts: { role: 'UI/UX designer', format: 'Landing page · desktop + mobile', tools: 'Figma, Spline, Claude, ChatGPT, Vercel', year: '2026' },
       coverAlt: 'MacBook and iPhone with the NOVA Sweets hero: “Sweets your clients will remember” and the gift box',
       secNames: ['Context', 'Approach', 'Process', 'Key feature', 'Key decisions', 'Testing', 'Result', 'Reflection'],
       context: {
