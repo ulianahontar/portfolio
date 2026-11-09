@@ -61,9 +61,17 @@ function visual(v, title) {
   return browser(v.images[0], `${title} website`);
 }
 
+// Arrow icons: inline SVG so they don't depend on the font and sit the same way in every button
+const ICON = {
+  up: '<path d="M4.5 11.5l7-7M5.5 4.5h6v6"/>',
+  right: '<path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/>',
+  down: '<path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/>',
+};
+const icon = (dir) => `<span class="ar ${dir}" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[dir]}</svg></span>`;
+const DIR = { '↗': 'up', '→': 'right', '↓': 'down' };
 const roll = (txt, arr = '', dir = '') => {
-  // text rolls up on hover (two identical lines in an overflow box); the arrow sits outside so its shift is not clipped
-  return `<span class="roll"><span>${esc(txt)}</span><span aria-hidden="true">${esc(txt)}</span></span>${arr ? `<i class="ar ${dir}" aria-hidden="true">${arr}</i>` : ''}`;
+  // only the words roll (two copies in a one-line window); the arrow is a separate icon that just shifts on hover
+  return `<span class="roll"><span>${esc(txt)}</span><span aria-hidden="true">${esc(txt)}</span></span>${arr ? icon(dir || DIR[arr]) : ''}`;
 };
 // The picture each case uses on its home card, its cover and the "Next case" block
 const pics = { 'parking-app': ['pv-trio', 2400, 1494], 'rc-pto': ['rc2-catalog', 2400, 1683], 'nova-sweets': ['nv2-duo', 1970, 1800] };
@@ -268,7 +276,7 @@ function about(L) {
 <section class="ab-sec wrap last" aria-label="${esc(a.timelineLabel)}">
   ${secHead(a.timelineLabel, a.timelineTitle)}
   <ul class="tl">
-    ${a.timeline.map((r) => `<li><span class="tl-when">${esc(r[0])}</span><div class="tl-mid"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="ul-link cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])}<i class="ar up" aria-hidden="true">↗</i></a>` : ''}</div><span class="tl-kind">${esc(r[3])}</span></li>`).join('\n    ')}
+    ${a.timeline.map((r) => `<li><span class="tl-when">${esc(r[0])}</span><div class="tl-mid"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="ul-link cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])}${icon('up')}</a>` : ''}</div><span class="tl-kind">${esc(r[3])}</span></li>`).join('\n    ')}
   </ul>
 </section>`;
   return doc(L, { title: a.title, description: L.t.meta.description, page: 'about', body, js: [`/page.js?v=${V.pjs}`], bodyClass: 'pg-about' });

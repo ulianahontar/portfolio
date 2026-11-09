@@ -50,9 +50,10 @@ body { background: var(--bg); color: var(--paper); font-family: var(--sans); -we
 .pb { display: inline-flex; align-items: center; border-radius: 999px; font: inherit; font-family: var(--sans); font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; padding: 11px 20px; transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), transform .12s var(--ease); }
 .pb.main { background-color: var(--paper); color: var(--ink); border: 1px solid var(--paper); }
 .pb.sec { background-color: transparent; color: var(--paper); border: 1px solid rgba(236,236,230,.3); }
-.roll { position: relative; display: inline-grid; overflow: hidden; line-height: 1.25; height: 1.25em; }
-.roll > span { display: block; white-space: nowrap; transition: transform .45s var(--ease); }
-.ar { display: inline-block; margin-left: .35em; font-style: normal; transition: transform .45s var(--ease); }
+.roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.2; height: 1.2em; vertical-align: middle; }
+.roll > span { display: block; height: 1.2em; white-space: nowrap; transition: transform .45s var(--ease); }
+.ar { display: inline-flex; flex: none; width: 14px; height: 14px; margin-left: .45em; vertical-align: middle; transition: transform .45s var(--ease); }
+.ar svg { display: block; width: 14px; height: 14px; }
 .pb:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) {
   .pb:hover .roll > span { transform: translateY(-100%); }
@@ -73,7 +74,7 @@ body { background: var(--bg); color: var(--paper); font-family: var(--sans); -we
 /* text link with an underline drawn left to right */
 .ul-link { position: relative; text-decoration: none; color: inherit; }
 .ul-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background-color: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.ul-link .ar { margin-left: .25em; }
+.ul-link .ar { margin-left: .3em; }
 @media (hover: hover) and (pointer: fine) { .ul-link:hover::after { transform: scaleX(1); } .ul-link:hover .ar.up { transform: translate(3px, -3px); } }
 .ul-link:focus-visible::after { transform: scaleX(1); }
 
@@ -90,16 +91,16 @@ body { background: var(--bg); color: var(--paper); font-family: var(--sans); -we
 .contact .links { display: flex; gap: 10px; flex-wrap: wrap; }
 .contact .links .pb { position: relative; }
 .contact .links .pb.cv { background-color: var(--ink); color: var(--paper); border-color: var(--ink); }
-.contact .links .pb .roll::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background-color: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.contact .links .pb .roll { padding-bottom: 2px; height: calc(1.25em + 2px); }
+/* underline drawn left to right under the visible copy of the word (no extra height on the rolling window) */
+.contact .links .pb .roll > span { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: transform .45s var(--ease), background-size .45s var(--ease); }
 .contact .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #6b6b64; border-top: 1px solid rgba(13,13,12,.12); padding-top: 20px; margin-top: 24px; }
 @media (hover: hover) and (pointer: fine) {
-  .contact .links .pb:hover .roll::after { transform: scaleX(1); }
+  .contact .links .pb:hover .roll > span { background-size: 100% 1px; }
   .contact .links .pb.cv:hover { background-color: var(--lime); border-color: var(--lime); color: var(--ink); }
   .contact .mail .pb:hover { background-color: var(--ink); color: var(--paper); border-color: var(--ink); }
   .mail strong:hover::after { background-color: var(--lime); transform: scaleY(1.5); }
 }
-.contact .links .pb:focus-visible .roll::after { transform: scaleX(1); }
+.contact .links .pb:focus-visible .roll > span { background-size: 100% 1px; }
 .contact .pb:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* page transitions: soft crossfade; cards on home morph into the case cover (shared names case-<slug>) */
@@ -115,7 +116,7 @@ body { background: var(--bg); color: var(--paper); font-family: var(--sans); -we
   @view-transition { navigation: none; }
   .rl.wait > span, .mo .rl.rl-in:not(.in) > span { transform: none; opacity: 1; }
   .cur { display: none; }
-  .roll > span, .ar, .ul-link::after, .contact .links .pb .roll::after, .mail strong::after { transition: none !important; transform: none !important; }
+  .roll > span, .ar, .ul-link::after, .mail strong::after { transition: none !important; transform: none !important; }
   .pb:active { transform: none; }
-  .ul-link:hover::after, .contact .links .pb:hover .roll::after { transform: scaleX(1) !important; }
+  .ul-link:hover::after { transform: scaleX(1) !important; }
 }
