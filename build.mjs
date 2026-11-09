@@ -261,7 +261,7 @@ function about(L) {
   ${secHead(a.skillsLabel, a.skillsTitle)}
   <div class="sk">
     ${a.skills.map(([g, list, acc]) => `<div class="sk-row"><h3${acc ? ' class="acc"' : ''}>${esc(g)}</h3><ul class="tg">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('\n    ')}
-    <div class="sk-row learn"><h3>${esc(a.learningLabel)}</h3><ul class="tg quiet">${a.learning.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+    ${a.learning.length ? `<div class="sk-row learn"><h3>${esc(a.learningLabel)}</h3><ul class="tg quiet">${a.learning.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
   </div>
 </section>
 

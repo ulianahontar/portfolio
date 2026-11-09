@@ -72,16 +72,19 @@ export default {
     ],
     skillsLabel: 'Skills',
     skillsTitle: 'What I work with',
+    // Same groups and order as the CV (public/cv/Uliana-Hontar-CV.pdf)
     skills: [
-      ['Research & UX', ['Brief analysis', 'Audience analysis', 'Competitor analysis', 'UX audit', 'Quick usability tests', 'Value proposition', 'Prioritization']],
-      ['Structure', ['Information architecture', 'Sitemaps', 'User flows', 'Task flows', 'Navigation', 'Content hierarchy']],
-      ['Interface', ['Sketching', 'Wireframing', 'Prototyping (Figma)', 'Visual hierarchy', 'Typography', 'Color', 'Grids', 'Responsive design', 'Web & landing pages', 'Forms']],
-      ['Systems & collaboration', ['Components & variants', 'Auto Layout', 'Styles', 'UI kits', 'Design reviews & feedback', 'Team coordination', 'Presentations']],
-      ['AI-assisted workflow', ['AI prototyping', 'Vibe coding', 'AI-assisted research'], 'accent'],
-      ['Tools', ['Figma', 'FigJam', 'Figma Make', 'Figma plugins', 'Claude / ChatGPT', 'Midjourney', 'Notion']],
+      ['Research', ['UX audit', 'Usability testing', 'Competitor analysis', 'Audience analysis', 'User personas', 'Brief analysis']],
+      ['Strategy', ['Problem framing', 'Value proposition', 'Prioritization', 'CRO basics']],
+      ['UX', ['Information architecture', 'User flows', 'Sitemaps', 'Wireframing', 'Prototyping', 'Edge cases & error states', 'UX writing basics', 'Accessibility']],
+      ['UI', ['Sketching', 'Visual hierarchy', 'Typography & color', 'Grids & layout', 'Responsive design', 'Mobile UI', 'Web & landing pages', 'Interface states', 'Auto Layout', 'Components & variables', 'UI kits & design systems']],
+      ['Collaboration', ['Client communication', 'Presenting design work', 'Iterating on feedback', 'Design rationale']],
+      ['Tools', ['Figma', 'FigJam', 'Figma Make', 'Spline', 'Claude', 'Claude Code', 'ChatGPT', 'GitHub', 'Notion', 'Vercel']],
+      ['AI', ['AI-assisted prototyping (Claude, Claude Code)', 'Vibe coding', 'AI-assisted research'], 'accent'],
     ],
     learningLabel: 'Currently learning',
-    learning: ['Variables & tokens', 'Interface states', 'WCAG & contrast', 'UX writing', 'Card sorting', 'Design rationale'],
+    // The CV has no "currently learning" list, so none is shown on About
+    learning: [],
     processLabel: 'How I work',
     processTitle: 'What happens in every project',
     process: [
