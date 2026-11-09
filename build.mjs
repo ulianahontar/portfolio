@@ -5,9 +5,9 @@ import en from './content/en.mjs';
 import cases, { screens } from './content/cases.mjs';
 import cv, { phone as cvPhone } from './content/cv.mjs';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const ver = f => createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8);
-const V = { css: ver('src/styles.css'), js: ver('src/main.js'), hcss: ver('src/home.css'), hjs: ver('src/home.js') };
+const V = { css: ver('src/styles.css'), hcss: ver('src/home.css'), hjs: ver('src/home.js'), scss: ver('src/site.css'), sjs: ver('src/site.js'), dcss: ver('src/dark.css'), pjs: ver('src/page.js') };
 
 const OUT = 'dist';
 const LANGS = [
@@ -61,100 +61,102 @@ function visual(v, title) {
   return browser(v.images[0], `${title} website`);
 }
 
-function nav(L, page, path) {
-  const n = L.t.ui.nav;
-  const link = (key, href, txt) =>
-    `<a href="${L.prefix}${href}" class="${page === key ? 'on' : ''}"${page === key ? ' aria-current="page"' : ''}>${esc(txt)}</a>`;
-  return `<header class="nav-wrap"><nav class="nav" aria-label="Main">
-    <a class="nav-home" href="/" aria-label="Home">UH</a>${link('home', '/#work', n.work).replace('<a ', '<a data-sec="work" ')}${link('about', '/about/', n.about)}<a href="#contact" data-sec="contact">${esc(n.contact)}</a>
-  </nav></header>`;
-}
-
-function footer(L) {
-  const u = L.t.ui;
-  const btn = (href, txt, cls = '') => (href ? `<a class="btn ghost-d ${cls}" href="${href}" target="_blank" rel="noopener">${esc(txt)} ${ext}</a>` : '');
-  return `<footer class="footer" id="contact"><div class="wrap">
-    <div class="foot-top">${label(u.footerLabel, 'on-dark')}<p class="avail"><span class="pulse" aria-hidden="true"></span>${esc(u.available)}</p></div>
-    <h2 class="foot-title">${two(u.footerTitle)}</h2>
-    <div class="mail"><a href="mailto:${site.email}" class="mail-link">${site.email}</a><button class="copy" type="button" data-copy="${site.email}" data-done="${esc(u.copied)}">${esc(u.copy)}</button></div>
-    <div class="row">${btn(site.links.telegram, 'Telegram')}${btn(site.links.linkedin, 'LinkedIn')}<a class="btn lime" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} (PDF) ${ext}</a></div>
-    <div class="foot-bottom"><span>© 2026 ${site.name}</span><span class="sig">${esc(u.signature)}</span></div>
-  </div></footer>
-  <a class="to-top" href="#top" aria-label="${esc(u.backToTop)}"><span aria-hidden="true">↑</span></a>`;
-}
-
-function layout(L, { title, description, page, path, body, theme = '', head = '' }) {
-  return `<!doctype html>
-<html lang="${L.t.lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">${head}
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="${site.url}/img/og.png">
-<meta name="theme-color" content="#EDEDEB">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<script>try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&!sessionStorage.getItem('scrollRatio')){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
-document.documentElement.className=('onpagereveal' in window?'vt':'no-vt')+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');
-addEventListener('pagereveal',function(){var h=location.hash,t=h.length>1&&document.getElementById(h.slice(1)),r=document.documentElement;if(t){r.style.scrollBehavior='auto';t.scrollIntoView();r.style.scrollBehavior=''}})</script>
-<link rel="stylesheet" href="/styles.css?v=${V.css}">
-<link rel="expect" href="#contact" blocking="render">
-<script src="/main.js?v=${V.js}" defer></script>
-</head>
-<body class="${theme}" id="top">
-<a class="skip" href="#main">${esc(L.t.ui.skipLink)}</a>
-${nav(L, page, path)}
-<main id="main">${body}</main>
-${footer(L)}
-</body>
-</html>`;
-}
-
-// ---------- Home ----------
-function caseCard(L, c, i) {
-  const t = L.t.cases[c.slug];
-  return `<article class="case-card" style="--bg:${c.bg};--fg:${c.fg};--muted:${c.muted};--accent:${c.accent};--line:${c.line};--i:${i}${c.glow ? `;--glow:${c.glow}` : ''}">
-    <a class="card-link" href="${L.prefix}/work/${c.slug}/" aria-label="${esc(t.title)} — ${esc(L.t.ui.viewCase)}"></a>
-    <div class="card-text">
-      <p class="card-meta">${esc(t.coverMeta || t.meta)}</p>
-      <h3 class="card-title">${esc(t.title)}</h3>
-      <p class="card-sum">${esc(t.summary)}</p>
-      <ul class="tags">${t.tags.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
-      <span class="btn on-card">${esc(L.t.ui.viewCase)} ${arrow}</span>
-    </div>
-    <span class="outline-num" aria-hidden="true" data-n="${c.num}">${c.num}</span>
-    <div class="card-visual" style="view-transition-name: v-${c.slug}">${visual(c.card, t.title)}</div>
-  </article>`;
-}
-
 const roll = (txt, arr = '', dir = '') => {
   // text rolls up on hover (two identical lines in an overflow box); the arrow sits outside so its shift is not clipped
   return `<span class="roll"><span>${esc(txt)}</span><span aria-hidden="true">${esc(txt)}</span></span>${arr ? `<i class="ar ${dir}" aria-hidden="true">${arr}</i>` : ''}`;
 };
+// The picture each case uses on its home card, its cover and the "Next case" block
+const pics = { 'parking-app': ['pv-trio', 2400, 1494], 'rc-pto': ['rc2-catalog', 2400, 1683], 'nova-sweets': ['nv2-duo', 1970, 1800] };
+const alts = { 'parking-app': 'Three Parking App screens: parking setup, map of Lviv, active session timer', 'rc-pto': 'Laptop with the new professions catalog of RC PTO No.1', 'nova-sweets': 'MacBook and iPhone with the NOVA Sweets hero and gift box' };
+const casePic = (slug, eager = false) => {
+  const [im, w, h] = pics[slug];
+  return `<img src="/img/${im}.webp" alt="${esc(alts[slug])}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+};
+const cvars = (c) => `--c-bg:${c.bg};--c-fg:${c.fg};--c-mu:${c.muted};--c-ac:${c.accent};--c-line:${c.line}`;
+// "first line‖ second line" → two masked lines for the line-by-line reveal; the second one muted
+const lines = (s, cls = '') => String(s).split('‖').map((p, i) => `<span class="rl${cls ? ' ' + cls : ''}"><span${i ? ' class="mu"' : ''}>${esc(p.trim())}</span></span>`).join('');
+
+// ---------- Shared dark shell (every page) ----------
+function pnav(L, page) {
+  const n = L.t.ui.nav;
+  if (page === 'home') return `<nav class="pnav" aria-label="Main">
+  <a class="nav-home" href="#top" aria-label="Back to top">UH</a>
+  <a href="#work" data-sec="work">${esc(n.work)}</a>
+  <a href="#about" data-sec="about">${esc(n.about)}</a>
+  <a href="#contact" data-sec="contact">${esc(n.contact)}</a>
+</nav>`;
+  return `<nav class="pnav" aria-label="Main">
+  <a class="nav-home" href="${L.prefix}/" aria-label="Home">UH</a>
+  <a href="${L.prefix}/#work"${page === 'case' ? ' data-page class="on"' : ''}>${esc(n.work)}</a>
+  <a href="${L.prefix}/about/"${page === 'about' ? ' data-page class="on" aria-current="page"' : ''}>${esc(n.about)}</a>
+  <a href="#contact" data-sec="contact">${esc(n.contact)}</a>
+</nav>`;
+}
+function contact(L) {
+  const u = L.t.ui, ln = site.links;
+  const ext = (href, txt, cls = '') => (href ? `<a class="pb${cls}" href="${href}" target="_blank" rel="noopener">${roll(txt, '↗', 'up')}</a>` : '');
+  return `<footer class="contact" id="contact">
+  <div class="ct-wrap">
+    <p class="ct-eyebrow">Get in touch · open to work</p>
+    <h2 class="ct-h">${lines(u.footerTitle)}</h2>
+    <div class="mail"><strong id="email">${site.email}</strong><button type="button" id="copy" class="pb">${roll(u.copy)}</button></div>
+    <div class="links">${ext(ln.telegram, 'Telegram')}${ext(ln.linkedin, 'LinkedIn')}${ext(ln.cv, 'CV (PDF)', ' cv')}</div>
+    <div class="foot"><span>© 2026 ${site.name}</span><span>${esc(u.signature)}</span></div>
+  </div>
+</footer>`;
+}
+function doc(L, { title, description, page, body, css = [], js = [], head = '', bodyClass = '' }) {
+  return `<!doctype html>
+<html lang="${L.t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${site.url}/img/og.png">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=[].slice.call(document.querySelectorAll('[style*="view-transition-name"]'));a.forEach(function(el){var b=el.closest('[data-cursor],.ccover')||el,r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){el.dataset.vtn=el.style.viewTransitionName;el.style.viewTransitionName='none'}});e.viewTransition.finished.finally(function(){a.forEach(function(el){if(el.dataset.vtn)el.style.viewTransitionName=el.dataset.vtn})})})</script>${head}
+${page === 'home' ? '' : `<link rel="stylesheet" href="/styles.css?v=${V.css}">\n`}<link rel="stylesheet" href="/site.css?v=${V.scss}">
+${page === 'home' ? css.map((f) => `<link rel="stylesheet" href="${f}">`).join('\n') : `<link rel="stylesheet" href="/dark.css?v=${V.dcss}">`}
+</head>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<a class="skip" href="#main">${esc(L.t.ui.skipLink)}</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><span>View</span></div>
+${pnav(L, page)}
+<main id="main">${body}</main>
+${contact(L)}
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/site.js?v=${V.sjs}" defer></script>
+${js.map((f) => `<script src="${f}" defer></script>`).join('\n')}
+</body>
+</html>`;
+}
+
 function home(L) {
-  // Dark home page (own CSS/JS): hero story → stacked case cards → about → contacts.
-  const h = L.t.home, u = L.t.ui;
-  const pics = { 'parking-app': ['pv-trio', 2400, 1494], 'rc-pto': ['rc2-catalog', 2400, 1683], 'nova-sweets': ['nv2-duo', 1970, 1800] };
-  const alts = { 'parking-app': 'Three Parking App screens: parking setup, map of Lviv, active session timer', 'rc-pto': 'Laptop with the new professions catalog of RC PTO No.1', 'nova-sweets': 'MacBook and iPhone with the NOVA Sweets hero and gift box' };
+  // Dark home page: hero story → stacked case cards → about → contacts.
+  const u = L.t.ui;
   const card = (c, i) => {
-    const t = L.t.cases[c.slug], [im, w, ht] = pics[c.slug];
+    const t = L.t.cases[c.slug];
     return `<div class="slot" style="--i:${i}">
-      <a class="case" href="${L.prefix}/work/${c.slug}/" data-cursor style="--c-bg:${c.bg};--c-fg:${c.fg};--c-mu:${c.muted};--c-ac:${c.accent};--c-line:${c.line}">
+      <a class="case" href="${L.prefix}/work/${c.slug}/" data-cursor style="${cvars(c)};view-transition-name:case-${c.slug}">
         <span class="glow" aria-hidden="true"></span>
         <div class="txt">
           <p class="kick">${esc(t.homeKick || t.coverMeta || t.meta)}</p>
-          <h3>${esc(t.title)}</h3>
+          <h3 style="view-transition-name:case-title-${c.slug}">${esc(t.title)}</h3>
           <p class="d">${esc(t.summary)}</p>
           <div class="chips">${t.tags.map((g) => `<span>${esc(g)}</span>`).join('')}</div>
           <span class="view pb">${roll(u.viewCase, '→', 'right')}</span>
         </div>
-        <div class="pic"><span class="pz"><img src="/img/${im}.webp" alt="${esc(alts[c.slug])}" width="${w}" height="${ht}" loading="lazy" decoding="async"></span></div>
+        <div class="pic"><span class="pz" style="view-transition-name:case-pic-${c.slug}">${casePic(c.slug)}</span></div>
       </a>
     </div>`;
   };
@@ -170,40 +172,8 @@ function home(L) {
     ['67,74,27,20', '34,6,-10,1', '.18', 'note', 'send it to the director first', 'card'],
   ].map(([to, from, d, cls, txt, ui]) => `<div class="piece" data-to="${to}" data-from="${from}" data-d="${d}">
           <div class="${cls}">${cls.includes('sketch') ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L100 100 M100 0 L0 100" stroke="rgba(236,236,230,.35)" stroke-width=".6" fill="none" vector-effect="non-scaling-stroke"/></svg><span>hero photo?</span>' : esc(txt)}</div><div class="ui ${ui}"></div></div>`).join('\n        ');
-  const n = u.nav;
   const cta = `<a class="pb main" href="#work">${roll('See work', '↓', 'down')}</a><a class="pb sec" href="${site.links.cv}" target="_blank" rel="noopener">${roll('CV', '↗', 'up')}</a>`;
-  return `<!doctype html>
-<html lang="${L.t.lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(L.t.meta.title)}</title>
-<meta name="description" content="${esc(L.t.meta.description)}">
-<meta property="og:title" content="${esc(L.t.meta.title)}">
-<meta property="og:description" content="${esc(L.t.meta.description)}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="${site.url}/img/og.png">
-<meta name="theme-color" content="#0D0D0C">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="/img/nv-hero.webp">
-<link rel="stylesheet" href="/home.css?v=${V.hcss}">
-</head>
-<body>
-<a class="skip" href="#work">${esc(u.skipLink)}</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="cur" aria-hidden="true"><span>View</span></div>
-
-<nav class="nav" aria-label="Main">
-  <a class="nav-home" href="#top" aria-label="Back to top">UH</a>
-  <a href="#work" data-sec="work">${esc(n.work)}</a>
-  <a href="#about" data-sec="about">${esc(n.about)}</a>
-  <a href="#contact" data-sec="contact">${esc(n.contact)}</a>
-</nav>
-
-<main>
+  const body = `
 <section class="story" id="top">
   <div class="stage">
     <div class="wrap head">
@@ -218,7 +188,6 @@ function home(L) {
       <div>
         <p class="side">Clients bring notes, wishes and deadlines. <b>I turn them into calm, usable products</b> — research first, then structure, then visuals.</p>
         <div class="cta cta-d">${cta}</div>
-        <span class="hint" aria-hidden="true"><i></i>Scroll to tidy it up</span>
       </div>
     </div>
 
@@ -235,7 +204,7 @@ function home(L) {
 
 <section class="work wrap" id="work">
   <div class="sec-head">
-    <h2 class="h2"><span class="rv"><span>Selected <em>work</em></span></span></h2>
+    <h2 class="h2"><span class="rl"><span>Selected <em>work</em></span></span></h2>
     <span class="count">Three cases · 2026</span>
   </div>
   <div class="stack" id="stack">
@@ -244,57 +213,65 @@ function home(L) {
 </section>
 
 <section class="wrap about" id="about">
-  <h2 class="h2"><span class="rv"><span>From working with people</span></span><span class="rv"><span><em>to designing for them</em></span></span></h2>
+  <h2 class="h2"><span class="rl"><span>From working with people</span></span><span class="rl"><span><em>to designing for them</em></span></span></h2>
   <div><p>Before UI/UX I worked in sales and communication — <b>talking to clients every day</b>, handling objections and coordinating a team for nine months.</p><a class="more" href="${L.prefix}/about/">${esc(u.moreAbout)} →</a></div>
-</section>
-</main>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow" style="color:#6b6b64">Get in touch · open to work</p>
-    <h2 class="h2"><span class="rv"><span>Great things start</span></span><span class="rv"><span><em>with a hello</em></span></span></h2>
-    <div class="mail"><strong id="email">${site.email}</strong><button type="button" id="copy" class="pb">${roll('Copy')}</button></div>
-    <div class="links">${site.links.telegram ? `<a class="pb ul" href="${site.links.telegram}" target="_blank" rel="noopener">${roll('Telegram', '↗', 'up')}</a>` : ''}${site.links.linkedin ? `<a class="pb ul" href="${site.links.linkedin}" target="_blank" rel="noopener">${roll('LinkedIn', '↗', 'up')}</a>` : ''}<a class="cv pb ul" href="${site.links.cv}" target="_blank" rel="noopener">${roll('CV (PDF)', '↗', 'up')}</a></div>
-    <div class="foot"><span>© 2026 ${site.name}</span><span>${esc(u.signature)}</span></div>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="/home.js?v=${V.hjs}" defer></script>
-</body>
-</html>`;
+</section>`;
+  return doc(L, {
+    title: L.t.meta.title, description: L.t.meta.description, page: 'home', body,
+    head: '\n<link rel="preload" as="image" href="/img/nv-hero.webp">',
+    css: [`/home.css?v=${V.hcss}`], js: [`/home.js?v=${V.hjs}`],
+  });
 }
 
 // ---------- About ----------
+// Phrases in the story that stay bright (--paper); the rest of the paragraph is muted. Text itself is unchanged.
+const KEYS = ['junior UI/UX designer from Lviv', 'talked to clients every day', 'coordinated a team for nine months', 'listen first, structure second', 'three projects, each with reviews and iterations'];
+const keyed = (p) => KEYS.reduce((h, k) => h.replace(esc(k), `<b>${esc(k)}</b>`), esc(p));
+const secHead = (lab, title) => `<div class="sh"><p class="eyebrow">${esc(lab)}</p><h2 class="sh-h split">${esc(title)}</h2></div>`;
 function about(L) {
   const a = L.t.about, u = L.t.ui;
+  const photo = existsSync('public/cv/photo.jpg');
   const body = `
-  <section class="about-hero wrap">
-    ${label(a.label)}
-    <h1 class="h1">${two(a.headline)}</h1>
-    <div class="about-row">
-      <div class="story">${a.story.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      <div class="row"><a class="btn dark" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.downloadCv)} ${ext}</a><a class="btn light" href="#contact">${esc(u.getInTouch)}</a></div>
-    </div>
-  </section>
-  <section class="sec soft"><div class="wrap">
-    ${label(`01 · ${a.bringLabel}`)}<h2 class="h2">${esc(a.bringTitle)}</h2>
-    <div class="grid3">${a.bring.map((b, i) => `<div class="bring"><span class="outline-num sm" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
-  </div></section>
-  <section class="sec dark"><div class="wrap">
-    ${label(`02 · ${a.skillsLabel}`, 'on-dark')}<h2 class="h2">${esc(a.skillsTitle)}</h2>
-    <div class="skills">${a.skills.map(([g, list, acc]) => `<div class="skill-group"><h3 class="${acc ? 'acc' : ''}">${esc(g)}</h3><ul class="chips">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="learning"><h3>${esc(a.learningLabel)}</h3><ul class="chips quiet">${a.learning.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    ${label(`03 · ${a.processLabel}`)}<h2 class="h2">${esc(a.processTitle)}</h2>
-    <ol class="steps">${a.process.map((s, i) => `<li><span class="n outline-num st" aria-hidden="true" data-n="0${i + 1}">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('')}</ol>
-  </div></section>
-  <section class="sec soft"><div class="wrap">
-    ${label(`04 · ${a.timelineLabel}`)}<h2 class="h2">${esc(a.timelineTitle)}</h2>
-    <ul class="timeline">${a.timeline.map((r) => `<li><span class="when">${esc(r[0])}</span><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])} ${ext}</a>` : ''}</div><span class="kind">${esc(r[3])}</span></li>`).join('')}</ul>
-  </div></section>`;
-  return layout(L, { title: a.title, description: L.t.meta.description, page: 'about', path: '/about/', body });
+<section class="ab-hero wrap">
+  <div class="ab-txt">
+    <p class="eyebrow">${esc(a.label)}</p>
+    <h1 class="ab-h1">${lines(a.headline, 'rl-in')}</h1>
+    <div class="ab-story">${a.story.map((p) => `<p>${keyed(p)}</p>`).join('')}</div>
+    <div class="cta"><a class="pb main" href="${site.links.cv}" target="_blank" rel="noopener">${roll(u.downloadCv, '↗', 'up')}</a><a class="pb sec" href="#contact">${roll(u.getInTouch)}</a></div>
+  </div>
+  ${photo
+    ? `<figure class="ab-photo"><span class="pz" data-par="40"><img src="/cv/photo.jpg" alt="${site.name}" width="800" height="600" fetchpriority="high"></span></figure>`
+    : `<figure class="ab-photo empty" aria-hidden="true"><span>photo</span></figure>`}
+</section>
+
+<section class="ab-sec wrap" aria-label="${esc(a.bringLabel)}">
+  ${secHead(a.bringLabel, a.bringTitle)}
+  <div class="bring3" data-reveal>${a.bring.map((b, i) => `<div class="b3" style="--d:${(i * 0.12).toFixed(2)}s"><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div>
+</section>
+
+<section class="ab-sec wrap" aria-label="${esc(a.skillsLabel)}">
+  ${secHead(a.skillsLabel, a.skillsTitle)}
+  <div class="sk">
+    ${a.skills.map(([g, list, acc]) => `<div class="sk-row"><h3${acc ? ' class="acc"' : ''}>${esc(g)}</h3><ul class="tg">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('\n    ')}
+    <div class="sk-row learn"><h3>${esc(a.learningLabel)}</h3><ul class="tg quiet">${a.learning.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+  </div>
+</section>
+
+<section class="ab-sec wrap" aria-label="${esc(a.processLabel)}">
+  ${secHead(a.processLabel, a.processTitle)}
+  <ol class="pr" data-proc>
+    <li class="pr-line" aria-hidden="true"><i></i></li>
+    ${a.process.map((s, i) => `<li class="pr-step"><span class="pr-dot" aria-hidden="true"></span><span class="pr-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></li>`).join('\n    ')}
+  </ol>
+</section>
+
+<section class="ab-sec wrap last" aria-label="${esc(a.timelineLabel)}">
+  ${secHead(a.timelineLabel, a.timelineTitle)}
+  <ul class="tl">
+    ${a.timeline.map((r) => `<li><span class="tl-when">${esc(r[0])}</span><div class="tl-mid"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p>${r[4] && site.links.certificate ? `<a class="ul-link cert" href="${site.links.certificate}" target="_blank" rel="noopener">${esc(r[4])}<i class="ar up" aria-hidden="true">↗</i></a>` : ''}</div><span class="tl-kind">${esc(r[3])}</span></li>`).join('\n    ')}
+  </ul>
+</section>`;
+  return doc(L, { title: a.title, description: L.t.meta.description, page: 'about', body, js: [`/page.js?v=${V.pjs}`], bodyClass: 'pg-about' });
 }
 
 // ---------- Case ----------
@@ -305,7 +282,7 @@ const img = (name, alt, w, h, cls = '') =>
 function protoBtns(c, u, cls = '') {
   const list = c.protos || [c.prototype && [u.openPrototype, c.prototype], c.coded && [u.openCoded, c.coded]].filter(Boolean);
   if (!list.length) return '';
-  return `<div class="pbtns">${list.map(([txt, href], i) => `<a class="btn pbtn ${i ? 'line' : 'fill'} ${cls}" href="${href}" target="_blank" rel="noopener">${esc(txt)} ${ext}</a>`).join('')}</div>`;
+  return `<div class="pbtns ${cls}">${list.map(([txt, href], i) => `<a class="pb ${i ? 'sec' : 'main'}" href="${href}" target="_blank" rel="noopener">${roll(txt, '↗', 'up')}</a>`).join('')}</div>`;
 }
 const arches = (list) => `<div class="arches" aria-hidden="true">${list.map(([cls, l, t, w, h]) => `<i class="${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></i>`).join('')}</div>`;
 const cols = (items, n) => `<ol class="cols n${n}">${items.map((k) => `<li><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></li>`).join('')}</ol>`;
@@ -379,7 +356,7 @@ function casePage(L, c, idx) {
   const S = [];
   const add = (name, html) => S.push({ name, html });
   const names = t.secNames || [u.sec[0], u.sec[1], u.sec[2], u.sec[3], u.sec[4], u.testSec, u.sec[5], u.sec[6]];
-  const head = (title, text, cls = '') => `<h2 class="h2 cs-h">${esc(title)}</h2>${text ? `<p class="lead cs-p ${cls}">${esc(text)}</p>` : ''}`;
+  const head = (title, text, cls = '') => `<h2 class="cs-h split">${esc(title)}</h2>${text ? `<p class="lead cs-p ${cls}">${esc(text)}</p>` : ''}`;
 
   // 01 Context
   add(names[0], head(t.context.title, t.context.text) + cols(t.context.cards, Math.min(t.context.cards.length, 3)));
@@ -408,12 +385,17 @@ function casePage(L, c, idx) {
     add(names[3], head(f.title) + `<div class="feats">${items}${more}</div>`);
   }
   // 05 Key decisions
+  // Problem → (hypothesis / feedback) → Solution → Proof; Proof carries a validated / not validated pill
   const dec = t.decisions.items.map((d, i) => {
-    const mid = [d.problem && [u.problem, d.problem], d.feedback ? [u.feedback, d.feedback] : d.hypothesis ? [u.hypothesis, d.hypothesis] : null].filter(Boolean);
-    const right = [d.solution && [u.solution, d.solution], d.proof ? [u.proof, d.proof, d.validated ? 'yes' : 'no'] : null].filter(Boolean);
-    const dl = (rows) => `<dl>${rows.map(([k, v, p]) => `<div${p ? ` class="proof ${p}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    const steps = [
+      d.problem && [u.problem, d.problem],
+      d.feedback ? [u.feedback, d.feedback] : d.hypothesis ? [u.hypothesis, d.hypothesis] : null,
+      d.solution && [u.solution, d.solution],
+      d.proof ? [u.proof, d.proof, d.validated ? 'validated' : 'not validated'] : null,
+    ].filter(Boolean);
+    const flow = `<ol class="psp n${steps.length}">${steps.map(([k, v, pill], j) => `<li><p class="k">${j ? '<i aria-hidden="true">→</i>' : ''}${esc(k)}${pill ? ` <span class="vpill ${pill === 'validated' ? 'yes' : 'no'}">${pill}</span>` : ''}</p><p class="v">${esc(v)}</p></li>`).join('')}</ol>`;
     return `<article class="dec">
-      <div class="dec-row${d.text ? ' one' : ''}"><div class="dec-name"><p class="k">${esc(u.decision)} 0${i + 1}</p><h3>${esc(d.title)}</h3></div>${d.text ? `<p class="dec-text">${esc(d.text)}</p>` : dl(mid) + dl(right)}</div>
+      <div class="dec-row${d.text ? ' one' : ''}"><div class="dec-name"><p class="k">${esc(u.decision)} 0${i + 1}</p><h3>${esc(d.title)}</h3></div>${d.text ? `<p class="dec-text">${esc(d.text)}</p>` : flow}</div>
       ${caseVisual(d.visual)}
     </article>`;
   }).join('');
@@ -435,49 +417,51 @@ function casePage(L, c, idx) {
   const sections = S.map((s, i) => `<section class="cs" id="${id(s)}" aria-labelledby="${id(s)}-h">${label(`${num(i)} · ${s.name}`).replace('<p class="label', `<p id="${id(s)}-h" class="label`)}${s.html}</section>`).join('\n');
   const navList = S.map((s, i) => `<li><a href="#${id(s)}"><i aria-hidden="true"></i><span class="n">${num(i)}</span> ${esc(s.name)}</a></li>`).join('');
 
-  const coverVisual = c.cover.type === 'trio'
-    ? trio(c.cover, t.coverAlt, true)
-    : c.cover.type === 'cut' ? `<figure class="cover-cut">${img(c.cover.image, t.coverAlt, c.cover.w, c.cover.h).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>`
-    : c.cover.type === 'image' ? `<figure class="cover-img">${img(c.cover.image, t.coverAlt, c.cover.w, c.cover.h).replace(' loading="lazy"', ' fetchpriority="high"')}</figure>`
-    : visual(c.cover, t.title);
-
   const body = `
-  <section class="cover" style="${vars}">
-    <div class="wrap cover-grid">
-      <div class="cover-text">
-        <a class="back" href="${L.prefix}/#work">← ${esc(u.allWork)}</a><span class="count">${c.num} / 0${cases.length}</span>
-        <p class="card-meta">${esc(t.coverMeta || t.meta)}</p>
-        <h1 class="case-title">${esc(t.title)}</h1>
-        <p class="case-lead">${esc(t.lead)}</p>
-        ${protoBtns(c, u)}
-        <dl class="facts">
-          <div><dt>${esc(u.role)}</dt><dd>${esc(t.facts.role)}</dd></div>
-          <div><dt>${esc(u.format)}</dt><dd>${esc(t.facts.format)}</dd></div>
-          <div><dt>${esc(u.tools)}</dt><dd>${esc(t.facts.tools)}</dd></div>
-          <div><dt>${esc(u.year)}</dt><dd>${esc(t.facts.year)}</dd></div>
-        </dl>
-      </div>
-      <div class="cover-visual" style="view-transition-name: v-${c.slug}">${coverVisual}</div>
+<header class="ccover" style="${cvars(c)};view-transition-name:case-${c.slug}">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="wrap cc-grid">
+    <div class="cc-txt">
+      <p class="cc-top"><a class="ul-link" href="${L.prefix}/#work">← ${esc(u.allWork)}</a><span>${c.num} / 0${cases.length}</span></p>
+      <p class="cc-kick">${esc(t.homeKick || t.coverMeta || t.meta)}</p>
+      <h1 class="cc-title"><span style="view-transition-name:case-title-${c.slug}">${esc(t.title)}</span></h1>
+      <p class="cc-lead">${esc(t.lead)}</p>
+      ${protoBtns(c, u)}
     </div>
-  </section>
+    <div class="cc-pic"><span class="pz" data-par="30" style="view-transition-name:case-pic-${c.slug}">${casePic(c.slug, true)}</span></div>
+    <dl class="cc-meta">
+      <div><dt>${esc(u.role)}</dt><dd>${esc(t.facts.role)}</dd></div>
+      <div><dt>${esc(u.format)}</dt><dd>${esc(t.facts.format)}</dd></div>
+      <div><dt>${esc(u.tools)}</dt><dd>${esc(t.facts.tools)}</dd></div>
+      <div><dt>${esc(u.year)}</dt><dd>${esc(t.facts.year)}</dd></div>
+    </dl>
+  </div>
+</header>
 
-  <div class="wrap case-body" style="--case:${c.bg}">
-    <nav class="case-nav" aria-label="${esc(u.caseNav)}">
-      <ol>${navList}</ol>
-      ${protoBtns(c, u, 'sm')}
-    </nav>
-    <div class="case-main">
+<div class="wrap case-body" style="--case:${c.bg};--ac:${c.accent}">
+  <nav class="case-nav" aria-label="${esc(u.caseNav)}">
+    <div class="cn-list"><span class="cn-prog" aria-hidden="true"><i></i></span><ol>${navList}</ol></div>
+    ${protoBtns(c, u, 'sm')}
+  </nav>
+  <div class="case-main">
 ${sections}
-      <div class="next-wrap">
-        <a class="next-card" href="${L.prefix}/work/${next.slug}/" style="--bg:${next.bg};--fg:${next.fg};--muted:${next.muted};--accent:${next.accent}${next.glow ? `;--glow:${next.glow}` : ''}${next.halo ? `;--halo:${next.halo}` : ''}">
-          <span class="k">${esc(u.nextCase)}</span><span class="next-title">${esc(nt.title)} ${arrow}</span><span class="next-meta">${esc(nt.meta)}</span>
-          <span class="outline-num" aria-hidden="true" data-n="${next.num}">${next.num}</span>
-        </a>
-      </div>
+  </div>
+</div>
+
+<a class="nx" href="${L.prefix}/work/${next.slug}/" data-cursor style="${cvars(next)};view-transition-name:case-${next.slug}">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="nx-in wrap">
+    <div class="nx-txt">
+      <p class="nx-k">${esc(u.nextCase)} · ${next.num} / 0${cases.length}</p>
+      <h2 class="nx-title"><span style="view-transition-name:case-title-${next.slug}">${esc(nt.title)}</span></h2>
+      <p class="nx-d">${esc(nt.summary)}</p>
+      <span class="pb nx-btn">${roll(u.viewCase, '→', 'right')}</span>
     </div>
-  </div>`;
+    <div class="nx-pic"><span style="view-transition-name:case-pic-${next.slug}">${casePic(next.slug)}</span></div>
+  </div>
+</a>`;
   const extraHead = c.fonts ? `\n<link rel="stylesheet" href="${c.fonts}">` : '';
-  return layout(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', path: `/work/${c.slug}/`, body, theme: 'case', head: extraHead });
+  return doc(L, { title: `${t.title} — ${site.name}`, description: t.lead, page: 'case', body, head: extraHead, js: [`/page.js?v=${V.pjs}`], bodyClass: 'pg-case' });
 }
 
 // ---------- CV (A4 page; the PDF is printed from it) ----------
@@ -561,8 +545,8 @@ function cvPage(key, variant = CV_VARIANT) {
 }
 
 function notFound(L) {
-  const body = `<section class="nf wrap"><span class="outline-num xl" aria-hidden="true" data-n="404">404</span><h1 class="h2">${esc(L.t.ui.notFound)}</h1><a class="btn dark" href="${L.prefix}/#work">${esc(L.t.ui.notFoundLink)} ${arrow}</a></section>`;
-  return layout(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '', path: '/', body });
+  const body = `<section class="nf wrap"><p class="nf-n" aria-hidden="true">404</p><h1 class="nf-h">${esc(L.t.ui.notFound)}</h1><a class="pb main" href="${L.prefix}/#work">${roll(L.t.ui.notFoundLink, '→', 'right')}</a></section>`;
+  return doc(L, { title: `404 — ${site.name}`, description: L.t.meta.description, page: '404', body, js: [`/page.js?v=${V.pjs}`] });
 }
 
 // ---------- Write ----------
@@ -575,9 +559,9 @@ async function out(path, html) {
 await rm(OUT, { recursive: true, force: true });
 await cp('public', OUT, { recursive: true });
 await cp('src/styles.css', `${OUT}/styles.css`);
-await cp('src/main.js', `${OUT}/main.js`);
 await cp('src/home.css', `${OUT}/home.css`);
 await cp('src/home.js', `${OUT}/home.js`);
+for (const f of ['site.css', 'site.js', 'dark.css', 'page.js']) await cp(`src/${f}`, `${OUT}/${f}`);
 for (const L of LANGS) {
   await out(`${L.prefix}/`, home(L));
   await out(`${L.prefix}/about/`, about(L));
