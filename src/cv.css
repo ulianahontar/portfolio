@@ -111,19 +111,3 @@ h1 { font-size: 36pt; font-weight: 700; letter-spacing: -.05em; line-height: .95
 .dl .cv-cols > div:first-child { --entry: 4.8mm; --in2: 2.6mm; }
 .dn .cv-cols > div:first-child { --entry: 7.2mm; --in1: 2.2mm; --in2: 3.4mm; --secgap: 6.2mm; }
 .dn .cv-cols section > .cv-row:first-of-type { border-top: 0; padding-top: 0 !important; }
-/* Nov 2026: project bullets inside the cards */
-.cv-list { display: grid; gap: 1.2mm; margin-top: 1.6mm; }
-.cv-list span { position: relative; padding-left: 2.8mm; font-size: 7.6pt; line-height: 1.38; color: var(--text); }
-.cv-list span::before { content: '—'; position: absolute; left: 0; color: var(--grey); }
-.cv-card .cv-g { height: 10mm; margin: 0 0 2.4mm; }
-.cv-skill li { font-size: 7pt; padding: .45mm 1.8mm; }
-.sheet { padding: 11mm 14mm 7mm; gap: 4.6mm; }
-.cv-profile p { font-size: 9.6pt; line-height: 1.45; max-width: 175mm; }
-.cv-meta { white-space: normal; line-height: 1.3; }
-.cv-card { padding: 4mm; }
-.cv-card .cv-g { height: 8mm; margin: 0 0 2mm; }
-.cv-cols { grid-template-columns: .78fr 1.22fr; gap: 7mm; }
-.cv-skill ul { gap: .8mm; }
-.cv-skill li { font-size: 6.9pt; padding: .35mm 1.7mm; }
-.cv-skill h3 { margin-bottom: .8mm; }
-.cv-cols > div:last-child > section:first-child { gap: 1.6mm; }

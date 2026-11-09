@@ -403,7 +403,7 @@ function cvCard(c, slug, g, extra = '') {
   const k = cases.find((x) => x.slug === slug);
   return `<a class="cv-card" href="${site.url}/work/${slug}/" style="--case:${slug === 'nova-sweets' ? '#C9A27A' : slug === 'rc-pto' ? '#FFD600' : k.accent}">${extra}
       <span class="cv-g" aria-hidden="true">${cvG[g]}</span>
-      <span class="cv-body"><span class="cv-title">${esc(t)} <i>↗</i></span>${Array.isArray(d) ? `<span class="cv-list">${d.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : `<span class="cv-text">${esc(d)}</span>`}</span>
+      <span class="cv-body"><span class="cv-title">${esc(t)} <i>↗</i></span><span class="cv-text">${esc(d)}</span></span>
       <span class="cv-foot"><span class="cv-dot" aria-hidden="true"></span><span class="cv-meta">${esc(m)}</span></span>
       <span class="cv-view" aria-hidden="true">View case ↗</span></a>`;
 }
@@ -446,7 +446,7 @@ function cvPage(key, variant = CV_VARIANT) {
       <section><h2>${esc(c.labels.languages)}</h2><ul class="cv-langs">${c.languages.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul></section>
     </div>
     <div>
-      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}"><h3>${esc(g)}</h3>${CV_SK === 'b' ? `<p class="cv-sktext">${list.map(esc).join('\u00a0· ')}</p>` : `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`).join('')}</section>
+      <section><h2>${esc(c.labels.skills)}</h2>${c.skills.map(([g, list, acc]) => `<div class="cv-skill${acc ? ' acc' : ''}${g === 'Tools' ? ' tools' : ''}"><h3>${esc(g)}</h3>${CV_SK === 'b' ? `<p class="cv-sktext">${list.map(esc).join('\u00a0· ')}</p>` : `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}</div>`).join('')}</section>
 
     </div>
   </div>
