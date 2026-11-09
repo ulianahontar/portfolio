@@ -216,6 +216,7 @@ export default {
       title: 'RC PTO No.1',
       meta: 'Website redesign · Course project · Real client · 2026',
       coverMeta: 'Website redesign · Real client',
+      homeKick: 'Website redesign · Course project, real client',
       tags: ['UX audit', 'Information architecture', 'Responsive design'],
       summary: 'Redesign of a vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',
       lead: 'Redesign of a vocational education centre website in Kremenchuk — from an overloaded site to a clear system.',

@@ -7,7 +7,7 @@ import cv, { phone as cvPhone } from './content/cv.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 const ver = f => createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8);
-const V = { css: ver('src/styles.css'), js: ver('src/main.js') };
+const V = { css: ver('src/styles.css'), js: ver('src/main.js'), hcss: ver('src/home.css'), hjs: ver('src/home.js') };
 
 const OUT = 'dist';
 const LANGS = [
@@ -134,28 +134,128 @@ function caseCard(L, c, i) {
 }
 
 function home(L) {
+  // Dark home page (own CSS/JS): hero story → stacked case cards → about → contacts.
   const h = L.t.home, u = L.t.ui;
-  const marq = h.marquee.map((m) => `<span>${esc(m)}</span><i aria-hidden="true"></i>`).join('');
-  const body = `
-  <section class="hero wrap">
-    ${label(h.label)}
-    <h1 class="name">${site.name}</h1>
-    <div class="hero-row">
-      <p class="intro">${two(h.intro)}</p>
-      <div class="row"><a class="btn dark" href="#work">${esc(u.seeWork)} <span class="arr">↓</span></a><a class="btn light" href="/cv/${cv.en.file}" target="_blank" rel="noopener">${esc(u.cv)} ${ext}</a></div>
+  const pics = { 'parking-app': ['pv-trio', 2400, 1494], 'rc-pto': ['rc2-catalog', 2400, 1683], 'nova-sweets': ['nv2-duo', 1970, 1800] };
+  const alts = { 'parking-app': 'Three Parking App screens: parking setup, map of Lviv, active session timer', 'rc-pto': 'Laptop with the new professions catalog of RC PTO No.1', 'nova-sweets': 'MacBook and iPhone with the NOVA Sweets hero and gift box' };
+  const card = (c, i) => {
+    const t = L.t.cases[c.slug], [im, w, ht] = pics[c.slug];
+    return `<div class="slot" style="--i:${i}">
+      <a class="case" href="${L.prefix}/work/${c.slug}/" data-cursor style="--c-bg:${c.bg};--c-fg:${c.fg};--c-mu:${c.muted};--c-ac:${c.accent};--c-line:${c.line}">
+        <span class="glow" aria-hidden="true"></span>
+        <div class="txt">
+          <p class="kick">${esc(t.homeKick || t.coverMeta || t.meta)}</p>
+          <h3>${esc(t.title)}</h3>
+          <p class="d">${esc(t.summary)}</p>
+          <div class="chips">${t.tags.map((g) => `<span>${esc(g)}</span>`).join('')}</div>
+          <span class="view">${esc(u.viewCase)} →</span>
+        </div>
+        <div class="pic"><img src="/img/${im}.webp" alt="${esc(alts[c.slug])}" width="${w}" height="${ht}" loading="lazy" decoding="async"></div>
+      </a>
+    </div>`;
+  };
+  const pieces = [
+    ['4,6,92,6', '-4,24,-5,1', '0', 'note', 'Client: “make it modern. and make it pop.”', 'bar'],
+    ['6,19,46,15', '-26,4,7,1', '.04', 'note hand', 'Where is the CTA??', 'title'],
+    ['6,38,36,5', '40,30,-6,1.05', '.08', 'note', '3 audiences, 1 homepage', 'line'],
+    ['6,45,26,5', '-38,20,11,1.1', '.1', 'note tag', 'logo bigger', 'line'],
+    ['6,55,16,8', '30,26,-14,1.15', '.12', 'note lime', 'Deadline: Fri', 'btn'],
+    ['56,17,38,50', '18,-8,6,.9', '.02', 'note sketch', '', 'img'],
+    ['6,74,27,20', '-20,30,-8,1', '.14', 'note', 'hotels? cafés? companies?', 'card'],
+    ['36.5,74,27,20', '8,34,12,1.05', '.16', 'note hand', 'Price → ?', 'card'],
+    ['67,74,27,20', '34,6,-10,1', '.18', 'note', 'send it to the director first', 'card'],
+  ].map(([to, from, d, cls, txt, ui]) => `<div class="piece" data-to="${to}" data-from="${from}" data-d="${d}">
+          <div class="${cls}">${cls.includes('sketch') ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L100 100 M100 0 L0 100" stroke="rgba(236,236,230,.35)" stroke-width=".6" fill="none" vector-effect="non-scaling-stroke"/></svg><span>hero photo?</span>' : esc(txt)}</div><div class="ui ${ui}"></div></div>`).join('\n        ');
+  const n = u.nav;
+  return `<!doctype html>
+<html lang="${L.t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(L.t.meta.title)}</title>
+<meta name="description" content="${esc(L.t.meta.description)}">
+<meta property="og:title" content="${esc(L.t.meta.title)}">
+<meta property="og:description" content="${esc(L.t.meta.description)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${site.url}/img/og.png">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="/img/nv-hero.webp">
+<link rel="stylesheet" href="/home.css?v=${V.hcss}">
+</head>
+<body>
+<a class="skip" href="#work">${esc(u.skipLink)}</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><span>View</span></div>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav-home" href="#top" aria-label="Back to top">UH</a>
+  <a href="#work" data-sec="work">${esc(n.work)}</a>
+  <a href="#about" data-sec="about">${esc(n.about)}</a>
+  <a href="#contact" data-sec="contact">${esc(n.contact)}</a>
+</nav>
+
+<main>
+<section class="story" id="top">
+  <div class="stage">
+    <div class="wrap head">
+      <div>
+        <p class="who"><span class="nm">${site.name}</span><span class="role">Junior UI/UX designer · Lviv / Remote</span></p>
+        <h1 class="h1">Messy briefs,
+          <span class="l2" aria-hidden="true">clear interfaces.<span class="fill">clear interfaces.</span></span>
+          <span class="sr">clear interfaces.</span>
+        </h1>
+      </div>
+      <div>
+        <p class="side">Clients bring notes, wishes and deadlines. <b>I turn them into calm, usable products</b> — research first, then structure, then visuals.</p>
+        <span class="hint" aria-hidden="true"><i></i>Scroll to tidy it up</span>
+      </div>
     </div>
-  </section>
-  <section class="work wrap" id="work">
-    ${label(`01 · ${h.workLabel}`)}
-    ${pills(h.pills, 'big work-pills')}
-    <div class="cards">${cases.map((c, i) => caseCard(L, c, i)).join('')}</div>
-  </section>
-  <section class="marquee" aria-label="${esc(h.marquee.join(', '))}"><div class="band"><div class="track">${marq}${marq}</div></div></section>
-  <section class="teaser wrap">
-    <div>${label(`02 · ${h.aboutLabel}`)}<h2 class="h2">${two(h.aboutTitle)}</h2></div>
-    <div class="teaser-text"><p class="lead">${esc(h.aboutText)}</p><a class="btn dark" href="${L.prefix}/about/">${esc(u.moreAbout)} ${arrow}</a></div>
-  </section>`;
-  return layout(L, { title: L.t.meta.title, description: L.t.meta.description, page: 'home', path: '/', body });
+
+    <div class="canvas wrap">
+      <div class="frame" id="frame" aria-hidden="true">
+        <div class="chrome" id="chrome"></div>
+        ${pieces}
+        <div class="shot" id="shot"><img src="/img/nv-hero.webp" alt="" width="1960" height="1451"></div>
+      </div>
+      <p class="caption" id="caption"><b>NOVA Sweets</b> — a long B2B brief turned into one calm landing page.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work wrap" id="work">
+  <div class="sec-head">
+    <h2 class="h2"><span class="rv"><span>Selected <em>work</em></span></span></h2>
+    <span class="count">Three cases · 2026</span>
+  </div>
+  <div class="stack" id="stack">
+    ${cases.map(card).join('\n    ')}
+  </div>
+</section>
+
+<section class="wrap about" id="about">
+  <h2 class="h2"><span class="rv"><span>From working with people</span></span><span class="rv"><span><em>to designing for them</em></span></span></h2>
+  <div><p>Before UI/UX I worked in sales and communication — <b>talking to clients every day</b>, handling objections and coordinating a team for nine months.</p><a class="more" href="${L.prefix}/about/">${esc(u.moreAbout)} →</a></div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#6b6b64">Get in touch · open to work</p>
+    <h2 class="h2"><span class="rv"><span>Great things start</span></span><span class="rv"><span><em>with a hello</em></span></span></h2>
+    <div class="mail"><strong id="email">${site.email}</strong><button type="button" id="copy">Copy</button></div>
+    <div class="links">${site.links.telegram ? `<a href="${site.links.telegram}" target="_blank" rel="noopener">Telegram ↗</a>` : ''}${site.links.linkedin ? `<a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}<a class="cv" href="${site.links.cv}" target="_blank" rel="noopener">CV (PDF) ↗</a></div>
+    <div class="foot"><span>© 2026 ${site.name}</span><span>${esc(u.signature)}</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/home.js?v=${V.hjs}" defer></script>
+</body>
+</html>`;
 }
 
 // ---------- About ----------
@@ -469,6 +569,8 @@ await rm(OUT, { recursive: true, force: true });
 await cp('public', OUT, { recursive: true });
 await cp('src/styles.css', `${OUT}/styles.css`);
 await cp('src/main.js', `${OUT}/main.js`);
+await cp('src/home.css', `${OUT}/home.css`);
+await cp('src/home.js', `${OUT}/home.js`);
 for (const L of LANGS) {
   await out(`${L.prefix}/`, home(L));
   await out(`${L.prefix}/about/`, about(L));
