@@ -62,7 +62,7 @@
   const desk = () => innerWidth > 760 && !reduce;
   function cardsFrame() {
     slots.forEach((slot, i) => {
-      const card = slot.firstElementChild, img = card.querySelector('.pic img');
+      const card = slot.firstElementChild, img = card.querySelector('.pic .pz');
       const r = slot.getBoundingClientRect();
       if (desk()) {
         const next = slots[i + 1];
@@ -113,7 +113,8 @@
   // copy email
   document.getElementById('copy').addEventListener('click', e => {
     const b = e.currentTarget, t = document.getElementById('email').textContent;
-    const done = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); };
+    const set = (txt) => b.querySelectorAll('.roll > span').forEach(s => (s.textContent = txt));
+    const done = () => { set('Copied ✓'); clearTimeout(b._t); b._t = setTimeout(() => set('Copy'), 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { getSelection().selectAllChildren(document.getElementById('email')); });
     else getSelection().selectAllChildren(document.getElementById('email'));
   });

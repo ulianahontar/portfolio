@@ -133,6 +133,10 @@ function caseCard(L, c, i) {
   </article>`;
 }
 
+const roll = (txt, arr = '', dir = '') => {
+  // text rolls up on hover (two identical lines in an overflow box); the arrow sits outside so its shift is not clipped
+  return `<span class="roll"><span>${esc(txt)}</span><span aria-hidden="true">${esc(txt)}</span></span>${arr ? `<i class="ar ${dir}" aria-hidden="true">${arr}</i>` : ''}`;
+};
 function home(L) {
   // Dark home page (own CSS/JS): hero story → stacked case cards → about → contacts.
   const h = L.t.home, u = L.t.ui;
@@ -148,9 +152,9 @@ function home(L) {
           <h3>${esc(t.title)}</h3>
           <p class="d">${esc(t.summary)}</p>
           <div class="chips">${t.tags.map((g) => `<span>${esc(g)}</span>`).join('')}</div>
-          <span class="view">${esc(u.viewCase)} →</span>
+          <span class="view pb">${roll(u.viewCase, '→', 'right')}</span>
         </div>
-        <div class="pic"><img src="/img/${im}.webp" alt="${esc(alts[c.slug])}" width="${w}" height="${ht}" loading="lazy" decoding="async"></div>
+        <div class="pic"><span class="pz"><img src="/img/${im}.webp" alt="${esc(alts[c.slug])}" width="${w}" height="${ht}" loading="lazy" decoding="async"></span></div>
       </a>
     </div>`;
   };
@@ -167,6 +171,7 @@ function home(L) {
   ].map(([to, from, d, cls, txt, ui]) => `<div class="piece" data-to="${to}" data-from="${from}" data-d="${d}">
           <div class="${cls}">${cls.includes('sketch') ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L100 100 M100 0 L0 100" stroke="rgba(236,236,230,.35)" stroke-width=".6" fill="none" vector-effect="non-scaling-stroke"/></svg><span>hero photo?</span>' : esc(txt)}</div><div class="ui ${ui}"></div></div>`).join('\n        ');
   const n = u.nav;
+  const cta = `<a class="pb main" href="#work">${roll('See work', '↓', 'down')}</a><a class="pb sec" href="${site.links.cv}" target="_blank" rel="noopener">${roll('CV', '↗', 'up')}</a>`;
   return `<!doctype html>
 <html lang="${L.t.lang}">
 <head>
@@ -208,9 +213,11 @@ function home(L) {
           <span class="l2" aria-hidden="true">clear interfaces.<span class="fill">clear interfaces.</span></span>
           <span class="sr">clear interfaces.</span>
         </h1>
+        <div class="cta cta-m">${cta}</div>
       </div>
       <div>
         <p class="side">Clients bring notes, wishes and deadlines. <b>I turn them into calm, usable products</b> — research first, then structure, then visuals.</p>
+        <div class="cta cta-d">${cta}</div>
         <span class="hint" aria-hidden="true"><i></i>Scroll to tidy it up</span>
       </div>
     </div>
@@ -246,8 +253,8 @@ function home(L) {
   <div class="wrap">
     <p class="eyebrow" style="color:#6b6b64">Get in touch · open to work</p>
     <h2 class="h2"><span class="rv"><span>Great things start</span></span><span class="rv"><span><em>with a hello</em></span></span></h2>
-    <div class="mail"><strong id="email">${site.email}</strong><button type="button" id="copy">Copy</button></div>
-    <div class="links">${site.links.telegram ? `<a href="${site.links.telegram}" target="_blank" rel="noopener">Telegram ↗</a>` : ''}${site.links.linkedin ? `<a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}<a class="cv" href="${site.links.cv}" target="_blank" rel="noopener">CV (PDF) ↗</a></div>
+    <div class="mail"><strong id="email">${site.email}</strong><button type="button" id="copy" class="pb">${roll('Copy')}</button></div>
+    <div class="links">${site.links.telegram ? `<a class="pb ul" href="${site.links.telegram}" target="_blank" rel="noopener">${roll('Telegram', '↗', 'up')}</a>` : ''}${site.links.linkedin ? `<a class="pb ul" href="${site.links.linkedin}" target="_blank" rel="noopener">${roll('LinkedIn', '↗', 'up')}</a>` : ''}<a class="cv pb ul" href="${site.links.cv}" target="_blank" rel="noopener">${roll('CV (PDF)', '↗', 'up')}</a></div>
     <div class="foot"><span>© 2026 ${site.name}</span><span>${esc(u.signature)}</span></div>
   </div>
 </footer>
