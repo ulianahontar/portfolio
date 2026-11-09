@@ -238,7 +238,7 @@ const keyed = (p) => KEYS.reduce((h, k) => h.replace(esc(k), `<b>${esc(k)}</b>`)
 const secHead = (lab, title) => `<div class="sh"><p class="eyebrow">${esc(lab)}</p><h2 class="sh-h split">${esc(title)}</h2></div>`;
 function about(L) {
   const a = L.t.about, u = L.t.ui;
-  const photo = existsSync('public/cv/photo.jpg');
+  const photo = existsSync('public/img/about-photo.webp');
   const body = `
 <section class="ab-hero wrap">
   <div class="ab-txt">
@@ -248,7 +248,7 @@ function about(L) {
     <div class="cta"><a class="pb main" href="${site.links.cv}" target="_blank" rel="noopener">${roll(u.downloadCv, '↗', 'up')}</a><a class="pb sec" href="#contact">${roll(u.getInTouch)}</a></div>
   </div>
   ${photo
-    ? `<figure class="ab-photo"><span class="pz" data-par="40"><img src="/cv/photo.jpg" alt="${site.name}" width="800" height="600" fetchpriority="high"></span></figure>`
+    ? `<figure class="ab-photo"><span class="pz" data-par="40"><img src="/img/about-photo.webp" alt="${site.name}" width="852" height="1057" fetchpriority="high"></span></figure>`
     : `<figure class="ab-photo empty" aria-hidden="true"><span>photo</span></figure>`}
 </section>
 
